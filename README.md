@@ -1,17 +1,39 @@
-# histoires_prophetes
+# APK Prophets Stories
 
-A new Flutter project.
+A comprehensive application dedicated to sharing stories of the Prophets, featuring a cross-platform mobile frontend, a backend service, and LLM integration.
+
+## Project Structure
+
+The project is organized into the following modules:
+
+###  Frontend (`/frontend`)
+A **Flutter** application responsible for the user interface and mobile experience.
+- **Framework**: Flutter (Dart)
+- **Features**: Data visualization, media playback (audio/text-to-speech), and localization.
+- **Dependencies**: `provider`, `hive`, `audioplayers`, `easy_localization`.
+
+###  Backend (`/backend`)
+The server-side component of the application.
+- **Status**: Initialized (Python).
+
+###  LLM (`/LLM`)
+Contains the Large Language Model components for the application.
+- **LLM-Client**: Client-side logic for interacting with LLM services.
+- **LLM-Server**: Server-side logic for hosting or managing LLM operations.
 
 ## Getting Started
 
-This project is a starting point for a Flutter application.
+### Prerequisites
+- **Flutter SDK**: For running the frontend.
+- **Python**: For backend and LLM services.
 
-A few resources to get you started if this is your first Flutter project:
+### Running the Frontend
+Navigate to the frontend directory:
+```bash
+cd frontend
+flutter pub get
+flutter run
+```
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
-"# histoires_prophetes" 
+### Running the Backend
+*Instructions to be added as backend development progresses.*
