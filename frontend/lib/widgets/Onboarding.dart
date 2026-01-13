@@ -5,17 +5,33 @@ class Onboarding extends StatelessWidget {
   final String imagePath;
   final String title;
   final String subtitle;
-  final int activeIndex; 
-  final VoidCallback onContinue;
-  final VoidCallback onSkip;
+  final int activeIndex;
 
-  Onboarding({
+  final String buttonText;
+  final Widget? LoginButton;
+  final VoidCallback onContinue;
+
+  final bool showSkip;
+  final VoidCallback? onSkip;
+
+  final bool showDots;
+
+  final String? bottomLinkText;
+  final VoidCallback? onBottomLinkPressed;
+
+  const Onboarding({
     required this.imagePath,
     required this.title,
     required this.subtitle,
     required this.activeIndex,
     required this.onContinue,
-    required this.onSkip,
+    this.buttonText = 'Continue',
+    this.LoginButton,
+    this.showSkip = true,
+    this.onSkip,
+    this.showDots = true,
+    this.bottomLinkText,
+    this.onBottomLinkPressed,
   });
 
   @override
@@ -25,37 +41,31 @@ class Onboarding extends StatelessWidget {
       body: Stack(
         children: [
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 24.0),
+            padding: const EdgeInsets.symmetric(horizontal: 24),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Image.asset(
-                  imagePath,
-                  height: 350,
-                  fit: BoxFit.contain,
-                ),
-                SizedBox(height: 32),
+                Image.asset(imagePath, height: 350),
+                const SizedBox(height: 32),
 
                 Text(
                   title,
                   textAlign: TextAlign.center,
-                  style: TextStyle(
+                  style: const TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
-                    color: Colors.black,
                   ),
                 ),
-                SizedBox(height: 16),
+
+                const SizedBox(height: 16),
 
                 Text(
                   subtitle,
                   textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 16,
-                    color: Colors.black,
-                  ),
+                  style: const TextStyle(fontSize: 16),
                 ),
-                SizedBox(height: 40),
+
+                const SizedBox(height: 40),
 
                 SizedBox(
                   width: double.infinity,
@@ -63,50 +73,65 @@ class Onboarding extends StatelessWidget {
                     onPressed: onContinue,
                     style: ElevatedButton.styleFrom(
                       backgroundColor: AppColors.yellowColor,
-                      padding: EdgeInsets.symmetric(vertical: 14),
+                      padding: const EdgeInsets.symmetric(vertical: 14),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(30),
                       ),
                     ),
-                    child: Text(
-                      'Continue',
-                      style: TextStyle(fontSize: 16),
-                    ),
+                    child: Text(buttonText),
                   ),
                 ),
 
-                SizedBox(height: 24),
+                if (LoginButton != null) ...[
+                  const SizedBox(height: 16),
+                  LoginButton!,
+                ],
 
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: List.generate(3, (index) {
-                    return Row(
-                      children: [
-                        _buildDot(index == activeIndex),
-                        if (index < 2) SizedBox(width: 8),
-                      ],
-                    );
-                  }),
-                ),
+                if (bottomLinkText != null) ...[
+                  const SizedBox(height: 16),
+                  TextButton(
+                    onPressed: onBottomLinkPressed,
+                    child: Text(
+                      bottomLinkText!,
+                      style: const TextStyle(
+                        decoration: TextDecoration.underline,
+                        color: Colors.black,
+                      ),
+                    ),
+                  ),
+                ],
+
+                if (showDots) ...[
+                  const SizedBox(height: 24),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: List.generate(3, (index) {
+                      return Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 4),
+                        child: _buildDot(index == activeIndex),
+                      );
+                    }),
+                  ),
+                ],
               ],
             ),
           ),
 
-          Positioned(
-            top: 40,
-            right: 24,
-            child: TextButton(
-              onPressed: onSkip,
-              child: Text(
-                'Skip',
-                style: TextStyle(
-                  fontSize: 16,
-                  color: Colors.black,
-                  decoration: TextDecoration.underline,
+          if (showSkip && onSkip != null)
+            Positioned(
+              top: 40,
+              right: 24,
+              child: TextButton(
+                onPressed: onSkip,
+                child: const Text(
+                  'Skip',
+                  style: TextStyle(
+                    decoration: TextDecoration.underline,
+                    color: Colors.black,
+                  ),
                 ),
               ),
             ),
-          ),
         ],
       ),
     );
