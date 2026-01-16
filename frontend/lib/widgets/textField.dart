@@ -8,6 +8,7 @@ class textField extends StatelessWidget {
   final TextEditingController? controller;
   final VoidCallback? onTap;
   final bool readOnly;
+  final String? errorText;
 
   const textField({
     required this.label,
@@ -16,29 +17,80 @@ class textField extends StatelessWidget {
     this.controller,
     this.onTap,
     this.readOnly = false,
+    this.errorText,
     super.key,
   });
 
   @override
   Widget build(BuildContext context) {
-    return TextField(
-      controller: controller,
-      obscureText: isPassword,
-      readOnly: readOnly,
-      onTap: onTap,
-      decoration: InputDecoration(
-        suffixIcon: Icon(icon, color: AppColors.greyColor),
-        labelText: label,
-        labelStyle: TextStyle(color: Colors.grey),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide(color: Colors.grey),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        TextField(
+          controller: controller,
+          obscureText: isPassword,
+          readOnly: readOnly,
+          onTap: onTap,
+          decoration: InputDecoration(
+            suffixIcon: Icon(icon, color: AppColors.greyColor), 
+            labelText: label,
+            labelStyle: TextStyle(color: AppColors.greyColor),
+            
+            errorText: null, 
+            errorBorder: OutlineInputBorder( 
+              borderRadius: BorderRadius.circular(12),
+              borderSide: BorderSide(
+                color: errorText != null ? AppColors.redColor : AppColors.greyColor, 
+                width: 2
+              ),
+            ),
+            focusedErrorBorder: OutlineInputBorder( 
+              borderRadius: BorderRadius.circular(12),
+              borderSide: BorderSide(
+                color: errorText != null ? AppColors.redColor : AppColors.greyColor,
+                width: 2
+              ),
+            ),
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(12),
+              borderSide: BorderSide(
+                color: errorText != null ? AppColors.redColor : AppColors.greyColor,
+              ),
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(12),
+              borderSide: BorderSide(
+                color: errorText != null ? AppColors.redColor : AppColors.greyColor, 
+                width: 2
+              ),
+            ),
+          ),
         ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide(color: Colors.grey, width: 2),
-        ),
-      ),
+        
+        if (errorText != null)
+          Padding(
+            padding: const EdgeInsets.only(top: 8, left: 12),
+            child: Row(
+              children: [
+                const Icon(
+                  Icons.error_outline, 
+                  color: AppColors.redColor, 
+                  size: 16,
+                ),
+                const SizedBox(width: 6),
+                Expanded(
+                  child: Text(
+                    errorText!,
+                    style: const TextStyle(
+                      color: AppColors.redColor, 
+                      fontSize: 12,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+      ],
     );
   }
 }

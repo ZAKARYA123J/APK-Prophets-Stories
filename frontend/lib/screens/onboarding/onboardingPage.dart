@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:histoires_prophetes/constants/colors.dart';
+import 'package:histoires_prophetes/screens/auth/LoginPage.dart';
+import 'package:histoires_prophetes/screens/auth/signUpPage.dart';
 import 'package:histoires_prophetes/screens/home/home_screen.dart';
 import 'package:histoires_prophetes/widgets/Onboarding.dart';
 
@@ -48,7 +50,10 @@ class OnboardingPage extends StatelessWidget {
                                 width: double.infinity,
                                 child: ElevatedButton(
                                   onPressed: () {
-                                    // TODO: ajouter navigation vers la page Login
+                                    Navigator.push(
+                                      context,
+                                      MaterialPageRoute(builder: (_) => LoginPage()), 
+                                    );
                                   },
                                   style: ElevatedButton.styleFrom(
                                     backgroundColor: Colors.transparent, // fond transparent
@@ -82,7 +87,7 @@ class OnboardingPage extends StatelessWidget {
                                 Navigator.pushReplacement(
                                   context,
                                   MaterialPageRoute(
-                                      builder: (_) => HomeScreen()),
+                                      builder: (_) => SignUpPage()),
                                 );
                               },
                             ),
