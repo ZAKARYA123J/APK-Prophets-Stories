@@ -75,7 +75,7 @@ class Score extends StatelessWidget {
   // Carte Statistique (haut)
   Widget _buildStatCard(IconData icon, String value, String label) {
     return Container(
-      width: 130,
+      // width: 130,
       height: 110,
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
@@ -118,7 +118,7 @@ class Score extends StatelessWidget {
 
   Widget _buildRewardCard(IconData icon, String value, String label) {
     return Container(
-      width: 120,
+      width: 130,
       height: 60,
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
