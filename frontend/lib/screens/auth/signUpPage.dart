@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:histoires_prophetes/constants/colors.dart';
 import 'package:histoires_prophetes/screens/auth/LoginPage.dart';
 import 'package:histoires_prophetes/widgets/ConnectionOption.dart';
 import 'package:histoires_prophetes/widgets/CustomButton.dart';
