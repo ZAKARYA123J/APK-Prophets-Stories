@@ -43,33 +43,40 @@ class VerseOfTheDayPage extends StatelessWidget {
               icon: icon,
             ),
 
-            const SizedBox(height: 16),
+            const SizedBox(height: 40),
 
             Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Expanded(
-                  child: ElevatedButton.icon(
-                    onPressed: () {
-                      debugPrint("Play audio tapped");
-                    },
-                    icon: const Icon(Icons.play_arrow),
-                    label: const Text("Play Audio"),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.yellowColor,
-                      foregroundColor: AppColors.greenColor,
-                      padding: const EdgeInsets.symmetric(vertical: 12),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(8),
-                      ),
+                // Play Audio button (à gauche)
+                ElevatedButton.icon(
+                  onPressed: () {
+                    debugPrint("Play audio tapped");
+                  },
+                  icon: const Icon(Icons.play_arrow),
+                  label: const Text("Play Audio"),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColors.yellowColor,
+                    foregroundColor: AppColors.greenColor,
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8),
                     ),
                   ),
                 ),
-                const SizedBox(width: 12),
-                IconButton(
-                  onPressed: () {
-                    debugPrint("Share tapped");
-                  },
-                  icon: const Icon(Icons.share, color: AppColors.greenColor),
+
+                Container(
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    border: Border.all(color: Colors.grey),
+                    borderRadius: BorderRadius.circular(4),
+                  ),
+                  child: IconButton(
+                    onPressed: () {
+                      debugPrint("Share tapped");
+                    },
+                    icon: const Icon(Icons.share, color: AppColors.greenColor),
+                  ),
                 ),
               ],
             ),

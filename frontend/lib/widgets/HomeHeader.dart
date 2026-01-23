@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:histoires_prophetes/constants/colors.dart';
+import 'package:histoires_prophetes/screens/home/SearchPage.dart';
 
 class HeaderHome extends StatelessWidget {
   const HeaderHome({super.key});
@@ -71,41 +72,51 @@ class HeaderHome extends StatelessWidget {
           const SizedBox(height: 24),
 
           Row(
-            children: [
-              Expanded(
-                flex: 6,
-                child: TextField(
-                  style: const TextStyle(color: Colors.grey),
-                  decoration: InputDecoration(
-                    filled: true,
-                    fillColor: Colors.white,
-                    hintText: 'Search for a Story, prophets..',
-                    hintStyle: const TextStyle(color: Colors.grey),
-                    prefixIcon: const Icon(Icons.search, color: Colors.grey),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
-                      borderSide: BorderSide.none,
+          children: [
+            Expanded(
+              flex: 6,
+              child: GestureDetector(
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => const SearchPage()),
+                  );
+                },
+                child: AbsorbPointer(
+                  child: TextField(
+                    style: const TextStyle(color: Colors.grey),
+                    decoration: InputDecoration(
+                      filled: true,
+                      fillColor: Colors.white,
+                      hintText: 'Search for a Story, prophets..',
+                      hintStyle: const TextStyle(color: Colors.grey),
+                      prefixIcon: const Icon(Icons.search, color: Colors.grey),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        borderSide: BorderSide.none,
+                      ),
                     ),
                   ),
                 ),
               ),
-              const SizedBox(width: 6),
-              Expanded(
-                flex: 1,
-                child: IconButton(
-                  icon: const Icon(Icons.favorite_border, color: Colors.white, size: 20),
-                  onPressed: () {},
-                ),
+            ),
+            const SizedBox(width: 6),
+            Expanded(
+              flex: 1,
+              child: IconButton(
+                icon: const Icon(Icons.favorite_border, color: Colors.white, size: 20),
+                onPressed: () {},
               ),
-              Expanded(
-                flex: 1,
-                child: IconButton(
-                  icon: const Icon(Icons.notifications_none, color: Colors.white, size: 20),
-                  onPressed: () {},
-                ),
+            ),
+            Expanded(
+              flex: 1,
+              child: IconButton(
+                icon: const Icon(Icons.notifications_none, color: Colors.white, size: 20),
+                onPressed: () {},
               ),
-            ],
-          ),
+            ),
+          ],
+        ),
         ],
       ),
     );
