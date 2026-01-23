@@ -20,7 +20,6 @@ class RecommendedStories extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // Title + View All
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
@@ -32,14 +31,13 @@ class RecommendedStories extends StatelessWidget {
               onTap: onViewAll,
               child: const Text(
                 'View All',
-                style: TextStyle(color: AppColors.greenColor),
+                style: TextStyle(color: AppColors.yellowColor),
               ),
             ),
           ],
         ),
         const SizedBox(height: 16),
 
-        // Story cards
         _StoryCard(
           title: 'Prophet Musa (AS)',
           subtitle: 'The Chosen Messenger',
@@ -81,13 +79,16 @@ class _StoryCard extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
-          color: Colors.grey.shade100,
+          color: Colors.white, 
           borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: Colors.grey), 
         ),
         child: Row(
           children: [
-            const Icon(Icons.play_circle_fill, color: AppColors.greenColor, size: 32),
+            const Icon(Icons.play_circle_fill,
+                color: AppColors.greenColor, size: 32),
             const SizedBox(width: 12),
+
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -97,10 +98,13 @@ class _StoryCard extends StatelessWidget {
                           fontSize: 16, fontWeight: FontWeight.bold)),
                   const SizedBox(height: 4),
                   Text(subtitle,
-                      style: const TextStyle(color: Colors.black54, fontSize: 13)),
+                      style: const TextStyle(
+                          color: Colors.black54, fontSize: 13)),
                 ],
               ),
             ),
+
+            const Icon(Icons.chevron_right, color: Colors.grey),
           ],
         ),
       ),
