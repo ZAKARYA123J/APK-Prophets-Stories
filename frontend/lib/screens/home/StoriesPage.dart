@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:histoires_prophetes/constants/colors.dart';
+import 'package:histoires_prophetes/widgets/CustomCard.dart';
 import 'package:histoires_prophetes/widgets/Header.dart';
 import 'package:histoires_prophetes/widgets/CustomButton.dart';
 
@@ -21,10 +23,14 @@ class StoriesPage extends StatelessWidget {
             ),
             const SizedBox(height: 24),
 
-            const Text(
-              "The story of patience, dreams, and divine wisdom",
-              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+            CustomCard(
+              icon: Icons.auto_stories,
+              title: "Story of Prophet Yusuf",
+              subtitle: "The story of patience, dreams, and divine wisdom",
+              onTap: () => debugPrint("Card tapped"),
             ),
+
+
             const SizedBox(height: 24),
 
             const Text(
@@ -66,19 +72,41 @@ class StoriesPage extends StatelessWidget {
             const SizedBox(height: 32),
 
             CustomButton(
-              text: "Read Full Story",
+              text: "Read Full Story ",
               onPressed: () => debugPrint("Read Full Story"),
             ),
-            const SizedBox(height: 12),
-            CustomButton(
-              text: "Related Stories",
-              onPressed: () => debugPrint("Related Stories"),
-            ),
-            const SizedBox(height: 12),
-            CustomButton(
-              text: "Take Quiz",
-              onPressed: () => debugPrint("Take Quiz"),
-            ),
+            const SizedBox(height: 20),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              OutlinedButton(
+                onPressed: () => debugPrint("Related Stories"),
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: Colors.black,
+                  side: const BorderSide(color: AppColors.yellowColor),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                ),
+                child: const Text("Related Stories"),
+              ),
+              const SizedBox(width: 12),
+              OutlinedButton(
+                onPressed: () => debugPrint("Take Quiz"),
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: Colors.black,
+                  side: const BorderSide(color: AppColors.yellowColor),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                ),
+                child: const Text("Take Quiz"),
+              ),
+            ],
+          ),
+
           ],
         ),
       ),

@@ -11,7 +11,6 @@ class Score extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Section Statistiques
           Padding(
             padding: const EdgeInsets.all(12),
             child: Row(
@@ -30,7 +29,6 @@ class Score extends StatelessWidget {
 
           const SizedBox(height: 24),
 
-          // Titre séparé (pas dans le fond beige)
           const Padding(
             padding: EdgeInsets.symmetric(horizontal: 16),
             child: Text(
@@ -45,14 +43,13 @@ class Score extends StatelessWidget {
 
           const SizedBox(height: 16),
 
-          // Section Récompenses avec fond beige arrondi
           Center(
             child: Container(
-              width: 380, // largeur fixe
+              width: 380,
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: const Color(0xFFF5EEDC), // beige
-                borderRadius: BorderRadius.circular(16), // arrondi
+                color: const Color(0xFFF5EEDC),
+                borderRadius: BorderRadius.circular(16), 
               ),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -72,10 +69,8 @@ class Score extends StatelessWidget {
     );
   }
 
-  // Carte Statistique (haut)
   Widget _buildStatCard(IconData icon, String value, String label) {
     return Container(
-      // width: 130,
       height: 110,
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
