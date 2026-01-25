@@ -10,7 +10,6 @@ class Favorite(db.Model):
     story_id = db.Column(db.Integer, db.ForeignKey('stories.id'), nullable=False)
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
     
-    # Ensure a user can only favorite a story once
     __table_args__ = (db.UniqueConstraint('user_id', 'story_id', name='unique_user_story_favorite'),)
 
     def to_dict(self):
