@@ -6,28 +6,27 @@ class Prophet(db.Model):
     __tablename__ = 'prophets'
 
     id = db.Column(db.Integer, primary_key=True)
-    name = db.Column(db.String(100), nullable=False)
-    arabic_name = db.Column(db.String(100), nullable=True)
-    title = db.Column(db.String(200), nullable=True)
-    description = db.Column(db.Text, nullable=True)
-    birth_year = db.Column(db.Integer, nullable=True)  # Approximate year
-    death_year = db.Column(db.Integer, nullable=True)  # Approximate year
+    name_ar = db.Column(db.String(100), nullable=False)
+    name_fr = db.Column(db.String(100), nullable=False)
+    name_en = db.Column(db.String(100), nullable=False)
+    short_description = db.Column(db.Text, nullable=True)
+    biography = db.Column(db.Text, nullable=True)
+    order = db.Column(db.Integer, nullable=True)
+    is_validated = db.Column(db.Boolean, default=False)
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
-    updated_at = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
     
-    # Relationships
     stories = db.relationship('Story', backref='prophet', lazy=True, cascade='all, delete-orphan')
 
     def to_dict(self):
         return {
             'id': self.id,
-            'name': self.name,
-            'arabic_name': self.arabic_name,
-            'title': self.title,
-            'description': self.description,
-            'birth_year': self.birth_year,
-            'death_year': self.death_year,
+            'name_ar': self.name_ar,
+            'name_fr': self.name_fr,
+            'name_en': self.name_en,
+            'short_description': self.short_description,
+            'biography': self.biography,
+            'order': self.order,
+            'is_validated': self.is_validated,
             'created_at': self.created_at.isoformat(),
-            'updated_at': self.updated_at.isoformat(),
             'stories_count': len(self.stories)
         }
