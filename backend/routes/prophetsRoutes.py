@@ -1,5 +1,5 @@
 from flask import Blueprint, request, jsonify
-from models import Prophet
+from models import Prophet, Story
 from config.database import db
 from flask_jwt_extended import jwt_required
 from sqlalchemy.exc import IntegrityError
@@ -124,4 +124,30 @@ def delete_prophet(prophet_id):
         }), 200
     except Exception as e:
         db.session.rollback()
+        return jsonify({'success': False, 'message': str(e)}), 500
+
+
+@prophets_bp.route('/<int:prophet_id>/stories', methods=['GET'])
+def get_prophet_stories(prophet_id):
+    try:
+        prophet = Prophet.query.get_or_404(prophet_id)
+        
+        page = request.args.get('page', 1, type=int)
+        per_page = request.args.get('per_page', 10, type=int)
+        
+        stories = Story.query.filter_by(prophet_id=prophet_id).paginate(
+            page=page, per_page=per_page, error_out=False
+        )
+        
+        return jsonify({
+            'success': True,
+            'data': [story.to_dict() for story in stories.items],
+            'pagination': {
+                'page': page,
+                'pages': stories.pages,
+                'total': stories.total,
+                'per_page': per_page
+            }
+        }), 200
+    except Exception as e:
         return jsonify({'success': False, 'message': str(e)}), 500

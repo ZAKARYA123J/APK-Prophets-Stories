@@ -7,25 +7,25 @@ class Verse(db.Model):
 
     id = db.Column(db.Integer, primary_key=True)
     surah_number = db.Column(db.Integer, nullable=False)
-    verse_number = db.Column(db.Integer, nullable=False)
-    content_ar = db.Column(db.Text, nullable=False)
-    content_fr = db.Column(db.Text, nullable=False)
-    content_en = db.Column(db.Text, nullable=False)
+    ayah_number = db.Column(db.Integer, nullable=False)  # Changed from verse_number to ayah_number
+    text_ar = db.Column(db.Text, nullable=False)
+    text_translation = db.Column(db.Text, nullable=False)
+    language = db.Column(db.String(10), nullable=False)  # AR / FR / EN
     audio_url = db.Column(db.String(500), nullable=True)
     story_id = db.Column(db.Integer, db.ForeignKey('stories.id'), nullable=False)
-    order_in_story = db.Column(db.Integer, nullable=False)
+    prophet_id = db.Column(db.Integer, db.ForeignKey('prophets.id'), nullable=False)  # Added prophet_id
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
 
     def to_dict(self):
         return {
             'id': self.id,
             'surah_number': self.surah_number,
-            'verse_number': self.verse_number,
-            'content_ar': self.content_ar,
-            'content_fr': self.content_fr,
-            'content_en': self.content_en,
+            'ayah_number': self.ayah_number,
+            'text_ar': self.text_ar,
+            'text_translation': self.text_translation,
+            'language': self.language,
             'audio_url': self.audio_url,
             'story_id': self.story_id,
-            'order_in_story': self.order_in_story,
+            'prophet_id': self.prophet_id,
             'created_at': self.created_at.isoformat()
         }
