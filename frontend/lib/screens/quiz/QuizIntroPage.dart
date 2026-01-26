@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:histoires_prophetes/constants/colors.dart';
+import 'package:histoires_prophetes/screens/quiz/QuizQuestionPage.dart';
 import 'package:histoires_prophetes/widgets/Header.dart';
 import 'package:histoires_prophetes/widgets/CustomCard.dart';
 import 'package:histoires_prophetes/widgets/CustomButton.dart';
@@ -23,7 +24,6 @@ class QuizIntroPage extends StatelessWidget {
             ),
             const SizedBox(height: 24),
 
-            // Intro Card
             const CustomCard(
               icon: Icons.quiz,
               title: "Prophet Yusuf Quiz",
@@ -95,12 +95,15 @@ class QuizIntroPage extends StatelessWidget {
 
             const SizedBox(height: 32),
 
-            // Start Button
             CustomButton(
               text: "Start Quiz →",
               onPressed: () {
-                debugPrint("Start Quiz tapped");
-                // Navigator.push(context, MaterialPageRoute(builder: (_) => QuizPage()));
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const QuizQuestionPage(),
+                  ),
+                );
               },
             ),
           ],

@@ -83,8 +83,7 @@ class _QuizQuestionPageState extends State<QuizQuestionPage> {
                 ),
               );
             }),
-
-            const Spacer(),
+            const SizedBox(height: 16),
 
             Opacity(
               opacity: selectedAnswer != null ? 1 : 0.4,
