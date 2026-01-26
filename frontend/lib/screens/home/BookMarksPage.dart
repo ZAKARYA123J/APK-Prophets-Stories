@@ -190,7 +190,7 @@ class _ReadingCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: onTap, // ✅ rendre la carte cliquable
+      onTap: onTap, 
       child: Container(
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
@@ -216,7 +216,7 @@ class _ReadingCard extends StatelessWidget {
                 ],
               ),
             ),
-            const Icon(Icons.chevron_right, color: Colors.grey), // ✅ icône navigation
+            const Icon(Icons.chevron_right, color: Colors.grey), 
           ],
         ),
       ),

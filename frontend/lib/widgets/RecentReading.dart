@@ -58,7 +58,7 @@ class RecentReading extends StatelessWidget {
               title: item.title,
               subtitle: item.subtitle,
               icon: item.icon,
-              onTap: item.onTap, // ✅ rendre la carte cliquable
+              onTap: item.onTap, 
             );
           },
         ),
@@ -83,7 +83,7 @@ class _ReadingCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: onTap, // ✅ action au clic
+      onTap: onTap,
       child: Container(
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
@@ -109,7 +109,7 @@ class _ReadingCard extends StatelessWidget {
                 ],
               ),
             ),
-            const Icon(Icons.chevron_right, color: Colors.grey), // ✅ icône navigation
+            const Icon(Icons.chevron_right, color: Colors.grey), 
           ],
         ),
       ),

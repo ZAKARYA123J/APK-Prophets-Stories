@@ -48,7 +48,6 @@ class VerseOfTheDayPage extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                // Play Audio button (à gauche)
                 ElevatedButton.icon(
                   onPressed: () {
                     debugPrint("Play audio tapped");
