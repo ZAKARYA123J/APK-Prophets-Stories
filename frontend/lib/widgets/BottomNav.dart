@@ -4,7 +4,7 @@ import 'package:histoires_prophetes/screens/duaa/duaa_screen.dart';
 import 'package:histoires_prophetes/screens/favorite/favorite_screen.dart';
 import 'package:histoires_prophetes/screens/gamification/gamification_screen.dart';
 import 'package:histoires_prophetes/screens/home/home_screen.dart';
-import 'package:histoires_prophetes/screens/profile/profile_screen.dart';
+import 'package:histoires_prophetes/screens/profile/ProfileScreen.dart';
 
 
 class BottomNav extends StatefulWidget {
