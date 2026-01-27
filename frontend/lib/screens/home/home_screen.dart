@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:histoires_prophetes/screens/audio/AudioPage.dart';
 import 'package:histoires_prophetes/screens/home/BookMarksPage.dart';
 import 'package:histoires_prophetes/screens/home/DownloadsPage.dart';
 import 'package:histoires_prophetes/screens/home/OfflinePage.dart';
@@ -38,7 +39,7 @@ class HomeScreen extends StatelessWidget {
                   const SizedBox(height: 30),
                   NavigationGrid(
                     onBookmarks: () { Navigator.push( context, MaterialPageRoute(builder: (context) => const BookmarksPage()),);},
-                    onAudio: () => Navigator.pushNamed(context, '/audio'),
+                    onAudio: () { Navigator.push( context, MaterialPageRoute(builder: (context) => const AudioPage()),);},
                     onDownload: () { Navigator.push( context, MaterialPageRoute(builder: (context) => const DownloadsPage()),);},
                     onOffline: () { Navigator.push( context, MaterialPageRoute(builder: (context) => const OfflinePage()),);},
                   ),

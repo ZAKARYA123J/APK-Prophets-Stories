@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:histoires_prophetes/constants/colors.dart';
+import 'package:histoires_prophetes/screens/audio/AudioPage.dart';
 import 'package:histoires_prophetes/widgets/Header.dart';
 import 'package:histoires_prophetes/widgets/CustomButton.dart';
 
@@ -35,9 +36,7 @@ class StoriesDetailsPage extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 ElevatedButton.icon(
-                  onPressed: () {
-                    debugPrint("Play audio tapped");
-                  },
+                  onPressed: () { Navigator.push( context, MaterialPageRoute( builder: (context) => const AudioPage(), ), ); },
                   icon: const Icon(Icons.play_arrow),
                   label: const Text("Play Audio"),
                   style: ElevatedButton.styleFrom(
