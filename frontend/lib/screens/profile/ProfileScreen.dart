@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:histoires_prophetes/constants/colors.dart';
 import 'package:histoires_prophetes/screens/profile/PremiumPage.dart';
-import 'package:histoires_prophetes/widgets/BottomNav.dart';
 import 'package:histoires_prophetes/widgets/LearningLevel.dart';
 import 'package:histoires_prophetes/widgets/PremiumNav.dart';
 import 'package:histoires_prophetes/widgets/ProfileHeader.dart';
