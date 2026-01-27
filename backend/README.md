@@ -13,6 +13,37 @@ This is the Django backend for the Prophets Stories application, focusing on sto
   - `admin.py` - Admin interface configurations
   - `migrations/` - Database migration files
 
+## Database Configuration
+
+The application is configured to use MySQL database with the following settings:
+- **Database Name**: `prophets_stories`
+- **Username**: `root`
+- **Password**: `root123`
+- **Host**: `localhost`
+- **Port**: `3306`
+
+### Database Setup
+
+1. **Create the database**:
+   ```sql
+   CREATE DATABASE prophets_stories CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+   ```
+
+2. **Install MySQL client for Python**:
+   ```bash
+   pip install mysqlclient
+   ```
+
+3. **Run migrations**:
+   ```bash
+   python manage.py migrate
+   ```
+
+4. **Create a superuser**:
+   ```bash
+   python manage.py createsuperuser
+   ```
+
 ## Models
 
 ### Prophet
@@ -87,17 +118,22 @@ This is the Django backend for the Prophets Stories application, focusing on sto
    pip install -r requirements.txt
    ```
 
-2. Run migrations:
+2. Create the MySQL database:
+   ```sql
+   CREATE DATABASE prophets_stories CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+   ```
+
+3. Run migrations:
    ```
    python manage.py migrate
    ```
 
-3. Create a superuser:
+4. Create a superuser:
    ```
    python manage.py createsuperuser
    ```
 
-4. Start the development server:
+5. Start the development server:
    ```
    python manage.py runserver
    ```
