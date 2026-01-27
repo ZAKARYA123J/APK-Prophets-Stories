@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:histoires_prophetes/constants/colors.dart';
+import 'package:histoires_prophetes/screens/auth/forgotPassword/forgotPasswordPage.dart';
 import 'package:histoires_prophetes/screens/auth/signUpPage.dart';
 import 'package:histoires_prophetes/widgets/ConnectionOption.dart';
 import 'package:histoires_prophetes/widgets/CustomButton.dart';
@@ -80,7 +81,10 @@ class _LoginPageState extends State<LoginPage> {
                   ),
                   GestureDetector(
                     onTap: () {
-                      // Action Forgot Password
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (context) => const ForgotPasswordPage()),
+                      );
                     },
                     child: const Text(
                       "Forgot Password",

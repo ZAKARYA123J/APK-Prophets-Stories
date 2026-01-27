@@ -102,16 +102,3 @@ This is the Django backend for the Prophets Stories application, focusing on sto
    python manage.py runserver
    ```
 
-The application will be available at `http://127.0.0.1:8000/` with the API at `http://127.0.0.1:8000/api/` and admin interface at `http://127.0.0.1:8000/admin/`.
-
-## Quiz Implementation Details
-
-The quiz system supports:
-- **Multiple Question Types**: Multiple choice, true/false, and short answer questions
-- **Scoring System**: Points-based scoring with percentage calculations
-- **Answer Validation**: Automatic checking of user answers
-- **Learning Feedback**: Explanations provided for each question
-- **User Progress Tracking**: Complete history of user quiz attempts
-- **Performance Analytics**: Score tracking and time measurements
-
-This implementation fully addresses the gamification requirements mentioned in your project documentation, providing an engaging way for users to test their understanding of the prophets' stories.

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:histoires_prophetes/screens/onboarding/onboardingPage.dart';
+import 'package:histoires_prophetes/screens/profile/ProfileScreen.dart';
+import 'package:histoires_prophetes/widgets/BottomNav.dart';
 // import 'package:histoires_prophetes/widgets/BottomNav.dart';
 
 void main() {
@@ -14,7 +16,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Flutter Demo',
-      home: OnboardingPage(),
+      home: BottomNav(),
       theme: ThemeData(
         // This is the theme of your application.
         //
