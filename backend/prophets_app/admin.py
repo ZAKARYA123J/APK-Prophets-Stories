@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Prophet, Story, StoryVerse, Favorite
+from .models import Prophet, Story, StoryVerse, Quiz, QuizQuestion, QuizChoice, UserQuizAttempt, UserAnswer, Favorite
 
 
 @admin.register(Prophet)
@@ -15,6 +15,46 @@ class StoryAdmin(admin.ModelAdmin):
     list_display = ('title', 'prophet', 'language', 'validated_by_expert', 'created_at')
     list_filter = ('language', 'validated_by_expert', 'created_at', 'prophet')
     search_fields = ('title', 'content')
+    ordering = ('-created_at',)
+
+
+@admin.register(Quiz)
+class QuizAdmin(admin.ModelAdmin):
+    list_display = ('title', 'story', 'language', 'created_at')
+    list_filter = ('language', 'created_at', 'story')
+    search_fields = ('title', 'description')
+    ordering = ('-created_at',)
+
+
+@admin.register(QuizQuestion)
+class QuizQuestionAdmin(admin.ModelAdmin):
+    list_display = ('question_text', 'quiz', 'question_type', 'points', 'created_at')
+    list_filter = ('question_type', 'quiz', 'created_at')
+    search_fields = ('question_text', 'explanation')
+    ordering = ('quiz', 'id')
+
+
+@admin.register(QuizChoice)
+class QuizChoiceAdmin(admin.ModelAdmin):
+    list_display = ('choice_text', 'question', 'is_correct', 'created_at')
+    list_filter = ('is_correct', 'question', 'created_at')
+    search_fields = ('choice_text',)
+    ordering = ('question', 'id')
+
+
+@admin.register(UserQuizAttempt)
+class UserQuizAttemptAdmin(admin.ModelAdmin):
+    list_display = ('user', 'quiz', 'score', 'total_points', 'completed_at')
+    list_filter = ('quiz', 'completed_at', 'user')
+    search_fields = ('user__username', 'quiz__title')
+    ordering = ('-completed_at',)
+
+
+@admin.register(UserAnswer)
+class UserAnswerAdmin(admin.ModelAdmin):
+    list_display = ('attempt', 'question', 'user_answer', 'is_correct', 'created_at')
+    list_filter = ('is_correct', 'attempt', 'created_at')
+    search_fields = ('user_answer',)
     ordering = ('-created_at',)
 
 

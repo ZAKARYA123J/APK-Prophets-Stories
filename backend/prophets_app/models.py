@@ -64,6 +64,102 @@ class StoryVerse(models.Model):
         return f"Surah {self.surah_number}, Ayah {self.ayah_number} - {self.story.title}"
 
 
+class Quiz(models.Model):
+    """
+    Quiz model for testing user comprehension of stories
+    """
+    story = models.ForeignKey(Story, on_delete=models.CASCADE, related_name='quizzes')
+    title = models.CharField(max_length=200)
+    description = models.TextField(blank=True)
+    language = models.CharField(max_length=10, choices=[
+        ('AR', 'Arabic'),
+        ('FR', 'French'),
+        ('EN', 'English')
+    ])
+    created_at = models.DateTimeField(default=timezone.now)
+
+    class Meta:
+        ordering = ['title']
+
+    def __str__(self):
+        return f"{self.title} - {self.story.title}"
+
+
+class QuizQuestion(models.Model):
+    """
+    Individual questions for quizzes
+    """
+    quiz = models.ForeignKey(Quiz, on_delete=models.CASCADE, related_name='questions')
+    question_text = models.TextField()
+    question_type = models.CharField(max_length=20, choices=[
+        ('MULTIPLE_CHOICE', 'Multiple Choice'),
+        ('TRUE_FALSE', 'True/False'),
+        ('SHORT_ANSWER', 'Short Answer')
+    ])
+    correct_answer = models.TextField()
+    explanation = models.TextField(blank=True)
+    points = models.IntegerField(default=1)
+    created_at = models.DateTimeField(default=timezone.now)
+
+    class Meta:
+        ordering = ['id']
+
+    def __str__(self):
+        return f"{self.question_text[:50]}... - {self.quiz.title}"
+
+
+class QuizChoice(models.Model):
+    """
+    Multiple choice options for quiz questions
+    """
+    question = models.ForeignKey(QuizQuestion, on_delete=models.CASCADE, related_name='choices')
+    choice_text = models.CharField(max_length=500)
+    is_correct = models.BooleanField(default=False)
+    created_at = models.DateTimeField(default=timezone.now)
+
+    class Meta:
+        ordering = ['id']
+
+    def __str__(self):
+        return f"{self.choice_text[:50]}... - {self.question.question_text[:30]}..."
+
+
+class UserQuizAttempt(models.Model):
+    """
+    Tracks user quiz attempts and scores
+    """
+    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    quiz = models.ForeignKey(Quiz, on_delete=models.CASCADE, related_name='attempts')
+    score = models.IntegerField()
+    total_points = models.IntegerField()
+    completed_at = models.DateTimeField(default=timezone.now)
+    time_taken = models.DurationField(null=True, blank=True)
+
+    class Meta:
+        ordering = ['-completed_at']
+        unique_together = ('user', 'quiz', 'completed_at')
+
+    def __str__(self):
+        return f"{self.user.username} - {self.quiz.title} - {self.score}/{self.total_points}"
+
+
+class UserAnswer(models.Model):
+    """
+    Individual user answers to quiz questions
+    """
+    attempt = models.ForeignKey(UserQuizAttempt, on_delete=models.CASCADE, related_name='answers')
+    question = models.ForeignKey(QuizQuestion, on_delete=models.CASCADE)
+    user_answer = models.TextField()
+    is_correct = models.BooleanField()
+    created_at = models.DateTimeField(default=timezone.now)
+
+    class Meta:
+        ordering = ['id']
+
+    def __str__(self):
+        return f"{self.attempt.user.username} - {self.question.question_text[:30]}..."
+
+
 class Favorite(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE)
     story = models.ForeignKey(Story, on_delete=models.CASCADE)

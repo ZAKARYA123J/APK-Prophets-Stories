@@ -7,9 +7,10 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth import authenticate, login
 from django.utils.decorators import method_decorator
 from django.views import View
-from .models import Prophet, Story, StoryVerse, Favorite
+from .models import Prophet, Story, StoryVerse, Quiz, QuizQuestion, QuizChoice, UserQuizAttempt, UserAnswer, Favorite
 from django.contrib.auth.models import User
 from django.db.models import Q
+from django.utils import timezone
 import json
 
 
@@ -63,7 +64,7 @@ class ProphetView(View):
                     'id': prophet.id,
                     'name_ar': prophet.name_ar,
                     'name_fr': prophet.name_fr,
-                    'name_en': prophet.name_en,
+                    'name_en': prophet.name_fr,
                     'short_description': prophet.short_description,
                     'biography': prophet.biography,
                     'order': prophet.order,
@@ -179,6 +180,7 @@ class StoryView(View):
                 'validated_by_expert': story.validated_by_expert,
                 'created_at': story.created_at.isoformat(),
                 'verses_count': story.verses.count(),
+                'quizzes_count': story.quizzes.count(),
                 'verses': [
                     {
                         'id': verse.id,
@@ -190,6 +192,16 @@ class StoryView(View):
                         'audio_url': verse.audio_url,
                         'created_at': verse.created_at.isoformat()
                     } for verse in story.verses.all()
+                ],
+                'quizzes': [
+                    {
+                        'id': quiz.id,
+                        'title': quiz.title,
+                        'description': quiz.description,
+                        'language': quiz.language,
+                        'questions_count': quiz.questions.count(),
+                        'created_at': quiz.created_at.isoformat()
+                    } for quiz in story.quizzes.all()
                 ]
             }
             return JsonResponse({'success': True, 'data': data})
@@ -199,7 +211,7 @@ class StoryView(View):
             language = request.GET.get('language')
             validated = request.GET.get('validated')
             
-            stories = Story.objects.select_related('prophet').prefetch_related('verses').all()
+            stories = Story.objects.select_related('prophet').prefetch_related('verses', 'quizzes').all()
             
             if prophet_id:
                 stories = stories.filter(prophet_id=prophet_id)
@@ -230,7 +242,8 @@ class StoryView(View):
                     },
                     'validated_by_expert': story.validated_by_expert,
                     'created_at': story.created_at.isoformat(),
-                    'verses_count': story.verses.count()
+                    'verses_count': story.verses.count(),
+                    'quizzes_count': story.quizzes.count()
                 })
             
             return JsonResponse({
@@ -318,6 +331,172 @@ class StoryView(View):
             })
         except Exception as e:
             return JsonResponse({'success': False, 'message': str(e)}, status=400)
+
+
+class QuizView(View):
+    def get(self, request, quiz_id=None):
+        if quiz_id:
+            quiz = get_object_or_404(Quiz, id=quiz_id)
+            data = {
+                'id': quiz.id,
+                'title': quiz.title,
+                'description': quiz.description,
+                'language': quiz.language,
+                'story_id': quiz.story.id,
+                'questions': [
+                    {
+                        'id': question.id,
+                        'question_text': question.question_text,
+                        'question_type': question.question_type,
+                        'correct_answer': question.correct_answer,
+                        'explanation': question.explanation,
+                        'points': question.points,
+                        'choices': [
+                            {
+                                'id': choice.id,
+                                'choice_text': choice.choice_text,
+                                'is_correct': choice.is_correct
+                            } for choice in question.choices.all()
+                        ]
+                    } for question in quiz.questions.all()
+                ]
+            }
+            return JsonResponse({'success': True, 'data': data})
+        else:
+            # Filter options
+            story_id = request.GET.get('story_id')
+            language = request.GET.get('language')
+            
+            quizzes = Quiz.objects.select_related('story').prefetch_related('questions__choices').all()
+            
+            if story_id:
+                quizzes = quizzes.filter(story_id=story_id)
+            
+            if language:
+                quizzes = quizzes.filter(language=language.upper())
+            
+            page = request.GET.get('page', 1)
+            per_page = int(request.GET.get('per_page', 10))
+            paginated_quizzes = get_paginated_data(quizzes, page, per_page)
+            
+            quizzes_data = []
+            for quiz in paginated_quizzes:
+                quizzes_data.append({
+                    'id': quiz.id,
+                    'title': quiz.title,
+                    'description': quiz.description,
+                    'language': quiz.language,
+                    'story_id': quiz.story.id,
+                    'questions_count': quiz.questions.count()
+                })
+            
+            return JsonResponse({
+                'success': True,
+                'data': quizzes_data,
+                'pagination': {
+                    'page': page,
+                    'pages': paginated_quizzes.paginator.num_pages,
+                    'total': paginated_quizzes.paginator.count,
+                    'per_page': per_page
+                }
+            })
+
+    @method_decorator(csrf_exempt)
+    def post(self, request):
+        try:
+            data = json.loads(request.body)
+            story = get_object_or_404(Story, id=data['story_id'])
+            
+            quiz = Quiz.objects.create(
+                title=data['title'],
+                description=data.get('description', ''),
+                language=data['language'].upper(),
+                story=story
+            )
+            
+            return JsonResponse({
+                'success': True,
+                'data': {
+                    'id': quiz.id,
+                    'title': quiz.title,
+                    'description': quiz.description,
+                    'language': quiz.language,
+                    'story_id': quiz.story.id,
+                    'created_at': quiz.created_at.isoformat()
+                },
+                'message': 'Quiz created successfully'
+            })
+        except Exception as e:
+            return JsonResponse({'success': False, 'message': str(e)}, status=400)
+
+
+@login_required
+def submit_quiz(request):
+    if request.method == 'POST':
+        try:
+            data = json.loads(request.body)
+            quiz = get_object_or_404(Quiz, id=data['quiz_id'])
+            
+            # Calculate score
+            total_points = 0
+            score = 0
+            user_answers = []
+            
+            for answer_data in data['answers']:
+                question = get_object_or_404(QuizQuestion, id=answer_data['question_id'])
+                user_answer = answer_data['answer']
+                is_correct = False
+                
+                if question.question_type == 'MULTIPLE_CHOICE':
+                    # For multiple choice, check if the choice is correct
+                    correct_choice = question.choices.filter(is_correct=True).first()
+                    is_correct = correct_choice and user_answer == correct_choice.choice_text
+                elif question.question_type == 'TRUE_FALSE':
+                    is_correct = str(user_answer).lower() == str(question.correct_answer).lower()
+                else:  # SHORT_ANSWER
+                    is_correct = str(user_answer).strip().lower() == str(question.correct_answer).strip().lower()
+                
+                if is_correct:
+                    score += question.points
+                total_points += question.points
+                
+                user_answers.append({
+                    'question': question,
+                    'user_answer': user_answer,
+                    'is_correct': is_correct
+                })
+            
+            # Save the quiz attempt
+            attempt = UserQuizAttempt.objects.create(
+                user=request.user,
+                quiz=quiz,
+                score=score,
+                total_points=total_points
+            )
+            
+            # Save individual answers
+            for answer_data in user_answers:
+                UserAnswer.objects.create(
+                    attempt=attempt,
+                    question=answer_data['question'],
+                    user_answer=answer_data['user_answer'],
+                    is_correct=answer_data['is_correct']
+                )
+            
+            return JsonResponse({
+                'success': True,
+                'data': {
+                    'attempt_id': attempt.id,
+                    'score': score,
+                    'total_points': total_points,
+                    'percentage': round((score / total_points) * 100, 2) if total_points > 0 else 0
+                },
+                'message': 'Quiz submitted successfully'
+            })
+        except Exception as e:
+            return JsonResponse({'success': False, 'message': str(e)}, status=400)
+    
+    return JsonResponse({'success': False, 'message': 'Method not allowed'}, status=405)
 
 
 class StoryVerseView(View):
