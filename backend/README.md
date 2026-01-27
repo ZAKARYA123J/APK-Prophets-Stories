@@ -73,5 +73,3 @@ This is the Django backend for the Prophets Stories application, focusing on sto
    ```
    python manage.py runserver
    ```
-
-The application will be available at `http://127.0.0.1:8000/` with the API at `http://127.0.0.1:8000/api/` and admin interface at `http://127.0.0.1:8000/admin/`.
