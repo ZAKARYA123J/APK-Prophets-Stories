@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:histoires_prophetes/constants/colors.dart';
+import 'package:histoires_prophetes/screens/favorite/favorite_screen.dart';
 import 'package:histoires_prophetes/screens/home/SearchPage.dart';
+import 'package:histoires_prophetes/screens/notification/NotificationPage.dart';
 
 class HeaderHome extends StatelessWidget {
   const HeaderHome({super.key});
@@ -104,15 +106,15 @@ class HeaderHome extends StatelessWidget {
             Expanded(
               flex: 1,
               child: IconButton(
-                icon: const Icon(Icons.favorite_border, color: Colors.white, size: 20),
-                onPressed: () {},
+                icon: const Icon(Icons.favorite_border, color: Colors.white, size: 24),
+                onPressed: () { Navigator.push( context, MaterialPageRoute( builder: (context) => const FavoriteScreen(), ), ); },
               ),
             ),
             Expanded(
               flex: 1,
               child: IconButton(
-                icon: const Icon(Icons.notifications_none, color: Colors.white, size: 20),
-                onPressed: () {},
+                icon: const Icon(Icons.notifications_none, color: Colors.white, size: 24),
+                onPressed: () { Navigator.push( context, MaterialPageRoute( builder: (context) => const NotificationPage(), ), ); },
               ),
             ),
           ],
