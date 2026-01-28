@@ -1,6 +1,9 @@
 from django.db import models
 from django.contrib.auth.models import User
 from django.utils import timezone
+from datetime import timedelta
+import random
+import string
 
 
 class Prophet(models.Model):
@@ -171,3 +174,45 @@ class Favorite(models.Model):
 
     def __str__(self):
         return f"{self.user.username} - {self.story.title}"
+
+
+class OTPVerification(models.Model):
+    """
+    Model to store OTP codes for email verification
+    """
+    user = models.OneToOneField(User, on_delete=models.CASCADE, null=True, blank=True)
+    email = models.EmailField()
+    otp_code = models.CharField(max_length=6)
+    created_at = models.DateTimeField(default=timezone.now)
+    is_verified = models.BooleanField(default=False)
+
+    class Meta:
+        ordering = ['-created_at']
+
+    def __str__(self):
+        return f"OTP for {self.email} - Code: {self.otp_code}"
+
+    def is_expired(self):
+        """Check if the OTP has expired (valid for 10 minutes)"""
+        expiration_time = self.created_at + timedelta(minutes=10)
+        return timezone.now() > expiration_time
+
+    @staticmethod
+    def generate_otp():
+        """Generate a 6-digit numeric OTP"""
+        return ''.join(random.choices(string.digits, k=6))
+
+    @classmethod
+    def create_otp(cls, email, user=None):
+        """Create a new OTP for the given email"""
+        otp_code = cls.generate_otp()
+        
+        # Delete any existing unverified OTPs for this email
+        cls.objects.filter(email=email, is_verified=False).delete()
+        
+        otp_instance = cls.objects.create(
+            email=email,
+            otp_code=otp_code,
+            user=user
+        )
+        return otp_instance
