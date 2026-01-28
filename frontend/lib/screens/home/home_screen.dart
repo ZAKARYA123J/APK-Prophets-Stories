@@ -4,6 +4,7 @@ import 'package:histoires_prophetes/screens/home/BookMarksPage.dart';
 import 'package:histoires_prophetes/screens/home/DownloadsPage.dart';
 import 'package:histoires_prophetes/screens/home/OfflinePage.dart';
 import 'package:histoires_prophetes/screens/home/StoriesPage.dart';
+import 'package:histoires_prophetes/screens/kidsMode/HomeKidsPage.dart';
 import 'package:histoires_prophetes/widgets/ContinueReadingCard.dart';
 import 'package:histoires_prophetes/widgets/HomeHeader.dart';
 import 'package:histoires_prophetes/widgets/KidsModeNav.dart';
@@ -33,7 +34,7 @@ class HomeScreen extends StatelessWidget {
                   const SizedBox(height: 24),
                   KidsModeNav(
                     onTap: () {
-                      // Navigation vers Kids Mode
+                      HomeKidsPage();
                     },
                   ),
                   const SizedBox(height: 30),

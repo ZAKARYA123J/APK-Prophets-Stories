@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:histoires_prophetes/widgets/HomeKidsHeader.dart';
 import 'package:histoires_prophetes/widgets/KidsStories.dart';
+import 'package:histoires_prophetes/widgets/kidsLearningProgressCard.dart';
 
 class HomeKidsPage extends StatelessWidget {
   const HomeKidsPage({super.key});
@@ -17,6 +18,14 @@ class HomeKidsPage extends StatelessWidget {
           const HomeKidsHeader(coins: 0),
           const SizedBox(height: 40),
 
+          KidsLearningProgressCard(
+            title: "Prophet Ibrahim (AS) and the Big Test",
+            progress: 0.45,
+            onTap: () => debugPrint("Continue Ibrahim"),
+            leading: Image.asset("assets/images/image13.png", width: 32, height: 27),
+          ),
+          const SizedBox(height: 20),
+
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: Text(
@@ -27,7 +36,6 @@ class HomeKidsPage extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(height: 8),
 
           Expanded(
             child: stories.isEmpty
