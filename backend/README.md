@@ -15,41 +15,52 @@ This is the Django backend for the Prophets Stories application, focusing on sto
 
 ## Database Configuration
 
-The application is currently configured to use PostgreSQL for production. 
+This project uses PostgreSQL as the database backend. Here's the configuration:
 
-### PostgreSQL Configuration:
-- **Database Name**: `prophets_stories`
-- **Username**: `postgres`
-- **Password**: `root123`
-- **Host**: `localhost`
-- **Port**: `5432`
+- **Engine**: PostgreSQL
+- **Name**: prophets_stories
+- **User**: root  <!-- Updated to match project requirements -->
+- **Password**: root123
+- **Host**: localhost
+- **Port**: 5432
 
-To set up PostgreSQL:
-1. Install PostgreSQL server and create the database
-2. Install psycopg2-binary: `pip install psycopg2-binary`
-3. Update the DATABASES configuration in `settings.py`
+### Prerequisites
 
-### Database Setup
+Make sure you have PostgreSQL installed and running on your system. You'll need to create the database before running migrations:
 
-1. **For PostgreSQL**:
-   ```sql
-   CREATE DATABASE prophets_stories;
-   CREATE USER postgres WITH PASSWORD 'root123';
-   ALTER ROLE postgres SET client_encoding TO 'utf8';
-   ALTER ROLE postgres SET default_transaction_isolation TO 'read committed';
-   ALTER ROLE postgres SET timezone TO 'UTC';
-   GRANT ALL PRIVILEGES ON DATABASE prophets_stories TO postgres;
-   ```
+```bash
+# Connect to PostgreSQL as superuser
+sudo -u postgres psql
 
-2. **Run migrations**:
-   ```bash
-   python manage.py migrate
-   ```
+# Create the database
+CREATE DATABASE prophets_stories;
 
-3. **Create a superuser**:
-   ```bash
-   python manage.py createsuperuser
-   ```
+# Create a user (optional, you can use the default postgres user)
+CREATE USER root WITH PASSWORD 'root123';  <!-- Updated to match project requirements -->
+
+# Grant privileges
+GRANT ALL PRIVILEGES ON DATABASE prophets_stories TO root;  <!-- Updated to match project requirements -->
+
+# Exit PostgreSQL
+\q
+```
+
+### Running Migrations
+
+After setting up the database, run the migrations:
+
+```bash
+python manage.py makemigrations
+python manage.py migrate
+```
+
+### Creating a Superuser
+
+Create an admin user to access the Django admin panel:
+
+```bash
+python manage.py createsuperuser
+```
 
 ## API Documentation (Swagger)
 

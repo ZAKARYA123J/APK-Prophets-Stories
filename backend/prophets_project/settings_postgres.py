@@ -9,13 +9,15 @@ from pathlib import Path
 # Import the base settings
 from .settings import *
 
-# Override the database configuration for PostgreSQL
+# Database
+# https://docs.djangoproject.com/en/4.2/ref/settings/#databases
+
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
         'NAME': 'prophets_stories',
-        'USER': 'postgres',
-        'PASSWORD': 'root123',
+        'USER': 'root',  # Updated to match project requirements
+        'PASSWORD': 'root123',  # Updated to match project requirements
         'HOST': 'localhost',
         'PORT': '5432',
     }
