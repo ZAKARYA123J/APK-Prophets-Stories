@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Prophet, Story, StoryVerse, Quiz, QuizQuestion, QuizChoice, UserQuizAttempt, UserAnswer, Favorite
+from .models import Prophet, Story, StoryVerse, Quiz, QuizQuestion, QuizChoice, UserQuizAttempt, UserAnswer, Favorite, OTPVerification
 
 
 @admin.register(Prophet)
@@ -72,3 +72,12 @@ class FavoriteAdmin(admin.ModelAdmin):
     list_filter = ('created_at', 'user')
     search_fields = ('user__username', 'story__title')
     ordering = ('-created_at',)
+
+
+@admin.register(OTPVerification)
+class OTPVerificationAdmin(admin.ModelAdmin):
+    list_display = ('email', 'otp_code', 'created_at', 'is_verified', 'is_expired')
+    list_filter = ('is_verified', 'created_at')
+    search_fields = ('email', 'otp_code')
+    ordering = ('-created_at',)
+    readonly_fields = ('created_at', 'is_expired')

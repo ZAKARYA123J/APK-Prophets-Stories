@@ -13,6 +13,96 @@ This is the Django backend for the Prophets Stories application, focusing on sto
   - `admin.py` - Admin interface configurations
   - `migrations/` - Database migration files
 
+## Database Configuration
+
+The application is currently configured to use SQLite for development/testing. To switch to MySQL, follow the instructions below.
+
+### Current SQLite Configuration (for development):
+- **Database Type**: SQLite
+- **File**: `db.sqlite3`
+
+### MySQL Configuration (for production):
+- **Database Name**: `prophets_stories`
+- **Username**: `root`
+- **Password**: `root123`
+- **Host**: `localhost`
+- **Port**: `3306`
+
+To switch to MySQL:
+1. Install MySQL server and create the database
+2. Install mysqlclient: `pip install mysqlclient`
+   - Note: Requires Microsoft Visual C++ 14.0 or greater
+   - Alternative: Install MySQL Connector/Python and update settings
+3. Update the DATABASES configuration in `settings.py`
+
+### Database Setup
+
+1. **For SQLite (default)**: No additional setup required
+
+2. **For MySQL**:
+   ```sql
+   CREATE DATABASE prophets_stories CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+   ```
+
+3. **Run migrations**:
+   ```bash
+   python manage.py migrate
+   ```
+
+4. **Create a superuser**:
+   ```bash
+   python manage.py createsuperuser
+   ```
+
+## API Documentation (Swagger)
+
+The API includes comprehensive Swagger documentation using drf-spectacular. The following endpoints are available for API testing:
+
+- **Swagger UI**: `http://localhost:8000/api/schema/swagger-ui/`
+- **Redoc Documentation**: `http://localhost:8000/api/schema/redoc/`
+- **Raw Schema**: `http://localhost:8000/api/schema/`
+
+### Available Swagger Endpoints
+
+- **Prophet Management**: All endpoints for prophets CRUD operations
+- **Story Management**: All endpoints for stories CRUD operations
+- **Story Verse Management**: Endpoints for Quran verses linked to stories
+- **Quiz Management**: Endpoints for creating and managing quizzes
+- **Quiz Submission**: Endpoint for submitting quiz answers and getting results
+- **User Registration**: Endpoint for user registration with OTP verification
+- **OTP Verification**: Endpoint for verifying user email with OTP
+- **User Favorites**: Endpoints for managing user favorites (authenticated)
+
+### Testing with Swagger
+
+1. Start the server:
+   ```bash
+   python manage.py runserver
+   ```
+
+2. Navigate to Swagger UI:
+   - Open your browser and go to `http://localhost:8000/api/schema/swagger-ui/`
+
+3. Test the endpoints:
+   - Use the "Try it out" feature for each endpoint
+   - Authentication endpoints will require a login session
+   - Create data using POST endpoints to test other features
+
+## User Registration and OTP Verification
+
+The system includes anti-spam protection through email verification using OTP (One-Time Password):
+
+### Registration Process
+1. **Register User**: Send user details to `/api/register/`
+2. **Receive OTP**: System sends 6-digit OTP to user's email
+3. **Verify OTP**: Send email and OTP to `/api/verify-otp/`
+4. **Account Active**: User can now log in after successful verification
+
+### Endpoints
+- `POST /api/register/` - Register new user (inactive until email verification)
+- `POST /api/verify-otp/` - Verify email with OTP code
+- `POST /api/resend-otp/` - Resend OTP to user's email
+
 ## Models
 
 ### Prophet
@@ -60,6 +150,11 @@ This is the Django backend for the Prophets Stories application, focusing on sto
 - User favorite stories functionality
 - Links users to their favorite stories
 
+### OTPVerification
+- Stores OTP codes for email verification
+- Tracks verification status
+- Expires after 10 minutes
+
 ## API Endpoints
 
 - `/api/prophets/` - Manage prophets
@@ -68,6 +163,9 @@ This is the Django backend for the Prophets Stories application, focusing on sto
 - `/api/quizzes/` - Manage quizzes for stories
 - `/api/quizzes/submit/` - Submit quiz answers and get results
 - `/api/favorites/` - User favorite functionality
+- `/api/register/` - User registration with email verification
+- `/api/verify-otp/` - Verify user email with OTP
+- `/api/resend-otp/` - Resend OTP to user email
 
 ## Features
 
@@ -77,8 +175,11 @@ This is the Django backend for the Prophets Stories application, focusing on sto
 4. **Flexible Linking**: Quran verses linked to relevant stories
 5. **Gamification**: Interactive quizzes with multiple question types
 6. **Learning Analytics**: Track user progress and performance
-7. **Admin Interface**: Complete admin panel for content management
-8. **RESTful API**: Clean API endpoints for frontend integration
+7. **Anti-Spam Protection**: OTP-based email verification for user registration
+8. **Admin Interface**: Complete admin panel for content management
+9. **RESTful API**: Clean API endpoints for frontend integration
+10. **API Documentation**: Swagger UI and ReDoc documentation
+11. **Interactive Testing**: Try endpoints directly in Swagger UI
 
 ## Installation
 
@@ -102,3 +203,25 @@ This is the Django backend for the Prophets Stories application, focusing on sto
    python manage.py runserver
    ```
 
+The application will be available at `http://127.0.0.1:8000/` with the API at `http://127.0.0.1:8000/api/`, admin interface at `http://127.0.0.1:8000/admin/`, and Swagger documentation at `http://127.0.0.1:8000/api/schema/swagger-ui/`.
+
+## Quiz Implementation Details
+
+The quiz system supports:
+- **Multiple Question Types**: Multiple choice, true/false, and short answer questions
+- **Scoring System**: Points-based scoring with percentage calculations
+- **Answer Validation**: Automatic checking of user answers
+- **Learning Feedback**: Explanations provided for each question
+- **User Progress Tracking**: Complete history of user quiz attempts
+- **Performance Analytics**: Score tracking and time measurements
+
+This implementation fully addresses the gamification requirements mentioned in your project documentation, providing an engaging way for users to test their understanding of the prophets' stories.
+
+## OTP Email Verification
+
+The system implements OTP (One-Time Password) email verification for anti-spam protection:
+- Upon registration, users receive a 6-digit OTP code via email
+- Users must verify their email by providing the OTP
+- Accounts remain inactive until email verification is completed
+- OTP codes expire after 10 minutes for security
+- Users can request a new OTP if needed

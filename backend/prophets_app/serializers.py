@@ -1,6 +1,7 @@
 from rest_framework import serializers
-from .models import Prophet, Story, StoryVerse, Quiz, QuizQuestion, QuizChoice, UserQuizAttempt, UserAnswer, Favorite
+from .models import Prophet, Story, StoryVerse, Quiz, QuizQuestion, QuizChoice, UserQuizAttempt, UserAnswer, Favorite, OTPVerification
 from django.contrib.auth.models import User
+from django.contrib.auth.hashers import make_password
 
 
 class ProphetSerializer(serializers.ModelSerializer):
@@ -117,3 +118,38 @@ class FavoriteSerializer(serializers.ModelSerializer):
         model = Favorite
         fields = '__all__'
         read_only_fields = ('user', 'created_at')
+
+
+class UserRegistrationSerializer(serializers.ModelSerializer):
+    password = serializers.CharField(write_only=True, min_length=8)
+    confirm_password = serializers.CharField(write_only=True)
+
+    class Meta:
+        model = User
+        fields = ('username', 'email', 'password', 'confirm_password', 'first_name', 'last_name')
+
+    def validate(self, attrs):
+        if attrs['password'] != attrs['confirm_password']:
+            raise serializers.ValidationError({"confirm_password": "Passwords don't match"})
+        return attrs
+
+    def create(self, validated_data):
+        validated_data.pop('confirm_password')
+        password = validated_data.pop('password')
+        user = User(**validated_data)
+        user.password = make_password(password)
+        user.is_active = False  # User needs to verify email first
+        user.save()
+        return user
+
+
+class OTPVerificationSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = OTPVerification
+        fields = ('email', 'otp_code')
+        read_only_fields = ('created_at', 'is_verified')
+
+    def validate_otp_code(self, value):
+        if len(value) != 6 or not value.isdigit():
+            raise serializers.ValidationError("OTP code must be 6 digits")
+        return value

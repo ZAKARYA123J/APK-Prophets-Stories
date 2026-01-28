@@ -7,11 +7,16 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth import authenticate, login
 from django.utils.decorators import method_decorator
 from django.views import View
-from .models import Prophet, Story, StoryVerse, Quiz, QuizQuestion, QuizChoice, UserQuizAttempt, UserAnswer, Favorite
+from rest_framework.decorators import api_view
+from .models import Prophet, Story, StoryVerse, Quiz, QuizQuestion, QuizChoice, UserQuizAttempt, UserAnswer, Favorite, OTPVerification
 from django.contrib.auth.models import User
 from django.db.models import Q
 from django.utils import timezone
+from django.core.mail import send_mail
+from django.conf import settings
+from drf_spectacular.utils import extend_schema, OpenApiParameter, OpenApiExample
 import json
+import importlib
 
 
 def get_paginated_data(queryset, page, per_page=10):
@@ -20,6 +25,16 @@ def get_paginated_data(queryset, page, per_page=10):
     return page_obj
 
 
+@extend_schema(
+    summary="List all prophets",
+    description="Get a paginated list of all prophets with optional filtering",
+    parameters=[
+        OpenApiParameter(name='page', description='Page number', required=False, type=int),
+        OpenApiParameter(name='per_page', description='Items per page', required=False, type=int),
+        OpenApiParameter(name='validated', description='Filter by validation status', required=False, type=bool),
+        OpenApiParameter(name='search', description='Search by name in any language', required=False, type=str),
+    ]
+)
 class ProphetView(View):
     def get(self, request, prophet_id=None):
         if prophet_id:
@@ -161,6 +176,17 @@ class ProphetView(View):
             return JsonResponse({'success': False, 'message': str(e)}, status=400)
 
 
+@extend_schema(
+    summary="List all stories",
+    description="Get a paginated list of all stories with optional filtering",
+    parameters=[
+        OpenApiParameter(name='page', description='Page number', required=False, type=int),
+        OpenApiParameter(name='per_page', description='Items per page', required=False, type=int),
+        OpenApiParameter(name='prophet_id', description='Filter by prophet ID', required=False, type=int),
+        OpenApiParameter(name='language', description='Filter by language (AR/FR/EN)', required=False, type=str),
+        OpenApiParameter(name='validated', description='Filter by validation status', required=False, type=bool),
+    ]
+)
 class StoryView(View):
     def get(self, request, story_id=None):
         if story_id:
@@ -333,6 +359,16 @@ class StoryView(View):
             return JsonResponse({'success': False, 'message': str(e)}, status=400)
 
 
+@extend_schema(
+    summary="List all quizzes",
+    description="Get a paginated list of all quizzes with optional filtering",
+    parameters=[
+        OpenApiParameter(name='page', description='Page number', required=False, type=int),
+        OpenApiParameter(name='per_page', description='Items per page', required=False, type=int),
+        OpenApiParameter(name='story_id', description='Filter by story ID', required=False, type=int),
+        OpenApiParameter(name='language', description='Filter by language (AR/FR/EN)', required=False, type=str),
+    ]
+)
 class QuizView(View):
     def get(self, request, quiz_id=None):
         if quiz_id:
@@ -430,6 +466,26 @@ class QuizView(View):
             return JsonResponse({'success': False, 'message': str(e)}, status=400)
 
 
+@extend_schema(
+    summary="Submit quiz answers",
+    description="Submit answers to a quiz and get scoring results",
+    request={
+        'type': 'object',
+        'properties': {
+            'quiz_id': {'type': 'integer'},
+            'answers': {
+                'type': 'array',
+                'items': {
+                    'type': 'object',
+                    'properties': {
+                        'question_id': {'type': 'integer'},
+                        'answer': {'type': 'string'}
+                    }
+                }
+            }
+        }
+    }
+)
 @login_required
 def submit_quiz(request):
     if request.method == 'POST':
@@ -499,6 +555,17 @@ def submit_quiz(request):
     return JsonResponse({'success': False, 'message': 'Method not allowed'}, status=405)
 
 
+@extend_schema(
+    summary="List all story verses",
+    description="Get a paginated list of all story verses with optional filtering",
+    parameters=[
+        OpenApiParameter(name='page', description='Page number', required=False, type=int),
+        OpenApiParameter(name='per_page', description='Items per page', required=False, type=int),
+        OpenApiParameter(name='story_id', description='Filter by story ID', required=False, type=int),
+        OpenApiParameter(name='language', description='Filter by language (AR/FR/EN)', required=False, type=str),
+        OpenApiParameter(name='surah_number', description='Filter by surah number', required=False, type=int),
+    ]
+)
 class StoryVerseView(View):
     def get(self, request, verse_id=None):
         if verse_id:
@@ -645,6 +712,10 @@ class StoryVerseView(View):
             return JsonResponse({'success': False, 'message': str(e)}, status=400)
 
 
+@extend_schema(
+    summary="Add story to favorites",
+    description="Add a story to the current user's favorites"
+)
 @login_required
 def add_favorite(request):
     if request.method == 'POST':
@@ -674,6 +745,10 @@ def add_favorite(request):
     return JsonResponse({'success': False, 'message': 'Method not allowed'}, status=405)
 
 
+@extend_schema(
+    summary="Remove story from favorites",
+    description="Remove a story from the current user's favorites"
+)
 @login_required
 def remove_favorite(request, story_id):
     if request.method == 'DELETE':
@@ -690,6 +765,14 @@ def remove_favorite(request, story_id):
     return JsonResponse({'success': False, 'message': 'Method not allowed'}, status=405)
 
 
+@extend_schema(
+    summary="Get user favorites",
+    description="Get the current user's favorite stories",
+    parameters=[
+        OpenApiParameter(name='page', description='Page number', required=False, type=int),
+        OpenApiParameter(name='per_page', description='Items per page', required=False, type=int),
+    ]
+)
 @login_required
 def get_user_favorites(request):
     page = request.GET.get('page', 1)
@@ -730,3 +813,194 @@ def get_user_favorites(request):
             'per_page': per_page
         }
     })
+
+
+@extend_schema(
+    summary="Register a new user",
+    description="Register a new user and send OTP to email for verification",
+    request={
+        'type': 'object',
+        'properties': {
+            'username': {'type': 'string'},
+            'email': {'type': 'string'},
+            'password': {'type': 'string'},
+            'confirm_password': {'type': 'string'},
+            'first_name': {'type': 'string'},
+            'last_name': {'type': 'string'}
+        }
+    }
+)
+@api_view(['POST'])
+def register_user(request):
+    try:
+        from .serializers import UserRegistrationSerializer
+        
+        serializer = UserRegistrationSerializer(data=request.data)
+        if serializer.is_valid():
+            user = serializer.save()
+            
+            # Create and send OTP
+            otp_instance = OTPVerification.create_otp(user.email, user)
+            
+            # Send OTP via email
+            subject = 'Email Verification - Prophets Stories App'
+            message = f'Your OTP code for email verification is: {otp_instance.otp_code}\nValid for 10 minutes.'
+            from_email = getattr(settings, 'DEFAULT_FROM_EMAIL', 'noreply@prophets-stories.com')
+            
+            try:
+                send_mail(
+                    subject,
+                    message,
+                    from_email,
+                    [user.email],
+                    fail_silently=False,
+                )
+            except Exception as email_error:
+                # If email sending fails, delete the user and return error
+                user.delete()
+                return JsonResponse({
+                    'success': False,
+                    'message': f'Registration failed: Could not send verification email. {str(email_error)}'
+                }, status=500)
+            
+            return JsonResponse({
+                'success': True,
+                'message': 'User registered successfully. Please check your email for OTP verification.',
+                'data': {
+                    'user_id': user.id,
+                    'email': user.email
+                }
+            })
+        else:
+            return JsonResponse({
+                'success': False,
+                'message': 'Registration failed',
+                'errors': serializer.errors
+            }, status=400)
+    except Exception as e:
+        return JsonResponse({
+            'success': False,
+            'message': str(e)
+        }, status=500)
+
+
+@extend_schema(
+    summary="Verify OTP",
+    description="Verify the OTP sent to user's email",
+    request={
+        'type': 'object',
+        'properties': {
+            'email': {'type': 'string'},
+            'otp_code': {'type': 'string'}
+        }
+    }
+)
+@api_view(['POST'])
+def verify_otp(request):
+    try:
+        from .serializers import OTPVerificationSerializer
+        
+        serializer = OTPVerificationSerializer(data=request.data)
+        if serializer.is_valid():
+            email = request.data.get('email')
+            otp_code = request.data.get('otp_code')
+            
+            try:
+                otp_instance = OTPVerification.objects.get(email=email, otp_code=otp_code)
+                
+                if otp_instance.is_expired():
+                    return JsonResponse({
+                        'success': False,
+                        'message': 'OTP has expired. Please request a new one.'
+                    }, status=400)
+                
+                if otp_instance.is_verified:
+                    return JsonResponse({
+                        'success': False,
+                        'message': 'OTP already used. Please request a new one if needed.'
+                    }, status=400)
+                
+                # Mark OTP as verified
+                otp_instance.is_verified = True
+                otp_instance.save()
+                
+                # Activate user account
+                if otp_instance.user:
+                    otp_instance.user.is_active = True
+                    otp_instance.user.save()
+                
+                return JsonResponse({
+                    'success': True,
+                    'message': 'Email verified successfully. You can now log in.'
+                })
+            except OTPVerification.DoesNotExist:
+                return JsonResponse({
+                    'success': False,
+                    'message': 'Invalid OTP code or email combination.'
+                }, status=400)
+        else:
+            return JsonResponse({
+                'success': False,
+                'message': 'Invalid data',
+                'errors': serializer.errors
+            }, status=400)
+    except Exception as e:
+        return JsonResponse({
+            'success': False,
+            'message': str(e)
+        }, status=500)
+
+
+@extend_schema(
+    summary="Resend OTP",
+    description="Resend OTP to user's email",
+    request={
+        'type': 'object',
+        'properties': {
+            'email': {'type': 'string'}
+        }
+    }
+)
+@api_view(['POST'])
+def resend_otp(request):
+    try:
+        email = request.data.get('email')
+        if not email:
+            return JsonResponse({
+                'success': False,
+                'message': 'Email is required'
+            }, status=400)
+        
+        try:
+            user = User.objects.get(email=email, is_active=False)
+            
+            # Create and send new OTP
+            otp_instance = OTPVerification.create_otp(email, user)
+            
+            # Send OTP via email
+            subject = 'Email Verification - Prophets Stories App'
+            message = f'Your new OTP code for email verification is: {otp_instance.otp_code}\nValid for 10 minutes.'
+            from_email = getattr(settings, 'DEFAULT_FROM_EMAIL', 'noreply@prophets-stories.com')
+            
+            send_mail(
+                subject,
+                message,
+                from_email,
+                [email],
+                fail_silently=False,
+            )
+            
+            return JsonResponse({
+                'success': True,
+                'message': 'New OTP sent to your email.'
+            })
+        except User.DoesNotExist:
+            return JsonResponse({
+                'success': False,
+                'message': 'User with this email not found or already active.'
+            }, status=400)
+    except Exception as e:
+        return JsonResponse({
+            'success': False,
+            'message': str(e)
+        }, status=500)

@@ -1,5 +1,5 @@
 from django.urls import path
-from .views import ProphetView, StoryView, StoryVerseView, QuizView, submit_quiz, add_favorite, remove_favorite, get_user_favorites
+from .views import ProphetView, StoryView, StoryVerseView, QuizView, submit_quiz, add_favorite, remove_favorite, get_user_favorites, register_user, verify_otp, resend_otp
 
 urlpatterns = [
     # Prophet URLs
@@ -23,4 +23,9 @@ urlpatterns = [
     path('favorites/', add_favorite, name='add-favorite'),
     path('favorites/<int:story_id>/', remove_favorite, name='remove-favorite'),
     path('favorites/user/', get_user_favorites, name='user-favorites'),
+    
+    # User Registration and OTP URLs
+    path('register/', register_user, name='register-user'),
+    path('verify-otp/', verify_otp, name='verify-otp'),
+    path('resend-otp/', resend_otp, name='resend-otp'),
 ]
