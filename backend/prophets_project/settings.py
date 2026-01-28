@@ -51,29 +51,17 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'prophets_project.wsgi.application'
 
-# SQLite configuration for development
+# PostgreSQL configuration
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': 'prophets_stories',
+        'USER': 'postgres',
+        'PASSWORD': 'root123',
+        'HOST': 'localhost',
+        'PORT': '5432',
     }
 }
-
-# Uncomment the following for MySQL configuration (requires mysqlclient)
-# DATABASES = {
-#     'default': {
-#         'ENGINE': 'django.db.backends.mysql',
-#         'NAME': 'prophets_stories',
-#         'USER': 'root',
-#         'PASSWORD': 'root123',
-#         'HOST': 'localhost',
-#         'PORT': '3306',
-#         'OPTIONS': {
-#             'init_command': "SET sql_mode='STRICT_TRANS_TABLES'",
-#             'charset': 'utf8mb4',
-#         },
-#     }
-# }
 
 AUTH_PASSWORD_VALIDATORS = [
     {

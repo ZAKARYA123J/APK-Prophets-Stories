@@ -15,41 +15,38 @@ This is the Django backend for the Prophets Stories application, focusing on sto
 
 ## Database Configuration
 
-The application is currently configured to use SQLite for development/testing. To switch to MySQL, follow the instructions below.
+The application is currently configured to use PostgreSQL for production. 
 
-### Current SQLite Configuration (for development):
-- **Database Type**: SQLite
-- **File**: `db.sqlite3`
-
-### MySQL Configuration (for production):
+### PostgreSQL Configuration:
 - **Database Name**: `prophets_stories`
-- **Username**: `root`
+- **Username**: `postgres`
 - **Password**: `root123`
 - **Host**: `localhost`
-- **Port**: `3306`
+- **Port**: `5432`
 
-To switch to MySQL:
-1. Install MySQL server and create the database
-2. Install mysqlclient: `pip install mysqlclient`
-   - Note: Requires Microsoft Visual C++ 14.0 or greater
-   - Alternative: Install MySQL Connector/Python and update settings
+To set up PostgreSQL:
+1. Install PostgreSQL server and create the database
+2. Install psycopg2-binary: `pip install psycopg2-binary`
 3. Update the DATABASES configuration in `settings.py`
 
 ### Database Setup
 
-1. **For SQLite (default)**: No additional setup required
-
-2. **For MySQL**:
+1. **For PostgreSQL**:
    ```sql
-   CREATE DATABASE prophets_stories CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+   CREATE DATABASE prophets_stories;
+   CREATE USER postgres WITH PASSWORD 'root123';
+   ALTER ROLE postgres SET client_encoding TO 'utf8';
+   ALTER ROLE postgres SET default_transaction_isolation TO 'read committed';
+   ALTER ROLE postgres SET timezone TO 'UTC';
+   GRANT ALL PRIVILEGES ON DATABASE prophets_stories TO postgres;
    ```
 
-3. **Run migrations**:
+2. **Run migrations**:
    ```bash
    python manage.py migrate
    ```
 
-4. **Create a superuser**:
+3. **Create a superuser**:
    ```bash
    python manage.py createsuperuser
    ```
