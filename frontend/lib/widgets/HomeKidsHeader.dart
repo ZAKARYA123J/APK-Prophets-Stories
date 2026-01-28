@@ -26,7 +26,7 @@ class HomeKidsHeader extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: const [
-              
+              SizedBox(height: 30),
                 Text(
                   "Salam, Little Explorer!",
                   style: TextStyle(
@@ -46,9 +46,10 @@ class HomeKidsHeader extends StatelessWidget {
               ],
             ),
           ),
-
+    
           Column(
             children: [
+              SizedBox(height: 30),
               _StatCard(icon: Icons.monetization_on, value: coins.toString()),
               const SizedBox(height: 4),
               const Text(

@@ -3,6 +3,8 @@ import 'package:histoires_prophetes/constants/colors.dart';
 import 'package:histoires_prophetes/screens/home/StoriesPage.dart';
 import 'package:histoires_prophetes/screens/home/home_screen.dart';
 import 'package:histoires_prophetes/screens/kidsMode/HomeKidsPage.dart';
+import 'package:histoires_prophetes/screens/kidsMode/KidsQuizPage.dart';
+import 'package:histoires_prophetes/screens/kidsMode/KidsStoriesPage.dart';
 import 'package:histoires_prophetes/screens/profile/ProfileScreen.dart';
 
 class KidsBottomNav extends StatefulWidget {
@@ -18,8 +20,8 @@ class _KidsBottomNavState extends State<KidsBottomNav> {
 
   final List<Widget> pages = [
     HomeKidsPage(), 
-    StoriesPage(),
-    HomeScreen(), // a remplacer par quiz 
+    KidsStoriesPage(),
+    KidsQuizPage(),
     ProfileScreen(),
   ];
 
