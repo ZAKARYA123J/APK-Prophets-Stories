@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:histoires_prophetes/constants/colors.dart';
-import 'package:histoires_prophetes/screens/home/StoriesPage.dart';
-import 'package:histoires_prophetes/screens/home/home_screen.dart';
 import 'package:histoires_prophetes/screens/kidsMode/HomeKidsPage.dart';
 import 'package:histoires_prophetes/screens/kidsMode/KidsQuizPage.dart';
 import 'package:histoires_prophetes/screens/kidsMode/KidsStoriesPage.dart';

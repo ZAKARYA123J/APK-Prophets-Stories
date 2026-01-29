@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:histoires_prophetes/constants/colors.dart';
 
 class JournalCard extends StatelessWidget {
   final String date;
