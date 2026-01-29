@@ -43,10 +43,6 @@ class Story(models.Model):
 
 
 class StoryVerse(models.Model):
-    """
-    Represents Quran verses related to a particular story
-    This allows linking specific verses to stories without forcing all stories to have verses
-    """
     surah_number = models.IntegerField()
     ayah_number = models.IntegerField()
     text_ar = models.TextField()
@@ -68,9 +64,6 @@ class StoryVerse(models.Model):
 
 
 class Quiz(models.Model):
-    """
-    Quiz model for testing user comprehension of stories
-    """
     story = models.ForeignKey(Story, on_delete=models.CASCADE, related_name='quizzes')
     title = models.CharField(max_length=200)
     description = models.TextField(blank=True)
@@ -89,9 +82,6 @@ class Quiz(models.Model):
 
 
 class QuizQuestion(models.Model):
-    """
-    Individual questions for quizzes
-    """
     quiz = models.ForeignKey(Quiz, on_delete=models.CASCADE, related_name='questions')
     question_text = models.TextField()
     question_type = models.CharField(max_length=20, choices=[
@@ -112,9 +102,6 @@ class QuizQuestion(models.Model):
 
 
 class QuizChoice(models.Model):
-    """
-    Multiple choice options for quiz questions
-    """
     question = models.ForeignKey(QuizQuestion, on_delete=models.CASCADE, related_name='choices')
     choice_text = models.CharField(max_length=500)
     is_correct = models.BooleanField(default=False)
@@ -128,9 +115,6 @@ class QuizChoice(models.Model):
 
 
 class UserQuizAttempt(models.Model):
-    """
-    Tracks user quiz attempts and scores
-    """
     user = models.ForeignKey(User, on_delete=models.CASCADE)
     quiz = models.ForeignKey(Quiz, on_delete=models.CASCADE, related_name='attempts')
     score = models.IntegerField()
@@ -147,9 +131,6 @@ class UserQuizAttempt(models.Model):
 
 
 class UserAnswer(models.Model):
-    """
-    Individual user answers to quiz questions
-    """
     attempt = models.ForeignKey(UserQuizAttempt, on_delete=models.CASCADE, related_name='answers')
     question = models.ForeignKey(QuizQuestion, on_delete=models.CASCADE)
     user_answer = models.TextField()
@@ -177,9 +158,6 @@ class Favorite(models.Model):
 
 
 class OTPVerification(models.Model):
-    """
-    Model to store OTP codes for email verification
-    """
     user = models.OneToOneField(User, on_delete=models.CASCADE, null=True, blank=True)
     email = models.EmailField()
     otp_code = models.CharField(max_length=6)
@@ -193,21 +171,17 @@ class OTPVerification(models.Model):
         return f"OTP for {self.email} - Code: {self.otp_code}"
 
     def is_expired(self):
-        """Check if the OTP has expired (valid for 10 minutes)"""
         expiration_time = self.created_at + timedelta(minutes=10)
         return timezone.now() > expiration_time
 
     @staticmethod
     def generate_otp():
-        """Generate a 6-digit numeric OTP"""
         return ''.join(random.choices(string.digits, k=6))
 
     @classmethod
     def create_otp(cls, email, user=None):
-        """Create a new OTP for the given email"""
         otp_code = cls.generate_otp()
         
-        # Delete any existing unverified OTPs for this email
         cls.objects.filter(email=email, is_verified=False).delete()
         
         otp_instance = cls.objects.create(

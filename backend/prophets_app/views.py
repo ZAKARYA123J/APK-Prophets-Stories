@@ -466,26 +466,6 @@ class QuizView(View):
             return JsonResponse({'success': False, 'message': str(e)}, status=400)
 
 
-@extend_schema(
-    summary="Submit quiz answers",
-    description="Submit answers to a quiz and get scoring results",
-    request={
-        'type': 'object',
-        'properties': {
-            'quiz_id': {'type': 'integer'},
-            'answers': {
-                'type': 'array',
-                'items': {
-                    'type': 'object',
-                    'properties': {
-                        'question_id': {'type': 'integer'},
-                        'answer': {'type': 'string'}
-                    }
-                }
-            }
-        }
-    }
-)
 @login_required
 def submit_quiz(request):
     if request.method == 'POST':
@@ -555,17 +535,6 @@ def submit_quiz(request):
     return JsonResponse({'success': False, 'message': 'Method not allowed'}, status=405)
 
 
-@extend_schema(
-    summary="List all story verses",
-    description="Get a paginated list of all story verses with optional filtering",
-    parameters=[
-        OpenApiParameter(name='page', description='Page number', required=False, type=int),
-        OpenApiParameter(name='per_page', description='Items per page', required=False, type=int),
-        OpenApiParameter(name='story_id', description='Filter by story ID', required=False, type=int),
-        OpenApiParameter(name='language', description='Filter by language (AR/FR/EN)', required=False, type=str),
-        OpenApiParameter(name='surah_number', description='Filter by surah number', required=False, type=int),
-    ]
-)
 class StoryVerseView(View):
     def get(self, request, verse_id=None):
         if verse_id:
@@ -712,10 +681,6 @@ class StoryVerseView(View):
             return JsonResponse({'success': False, 'message': str(e)}, status=400)
 
 
-@extend_schema(
-    summary="Add story to favorites",
-    description="Add a story to the current user's favorites"
-)
 @login_required
 def add_favorite(request):
     if request.method == 'POST':
@@ -745,10 +710,6 @@ def add_favorite(request):
     return JsonResponse({'success': False, 'message': 'Method not allowed'}, status=405)
 
 
-@extend_schema(
-    summary="Remove story from favorites",
-    description="Remove a story from the current user's favorites"
-)
 @login_required
 def remove_favorite(request, story_id):
     if request.method == 'DELETE':
@@ -765,14 +726,6 @@ def remove_favorite(request, story_id):
     return JsonResponse({'success': False, 'message': 'Method not allowed'}, status=405)
 
 
-@extend_schema(
-    summary="Get user favorites",
-    description="Get the current user's favorite stories",
-    parameters=[
-        OpenApiParameter(name='page', description='Page number', required=False, type=int),
-        OpenApiParameter(name='per_page', description='Items per page', required=False, type=int),
-    ]
-)
 @login_required
 def get_user_favorites(request):
     page = request.GET.get('page', 1)
@@ -815,21 +768,6 @@ def get_user_favorites(request):
     })
 
 
-@extend_schema(
-    summary="Register a new user",
-    description="Register a new user and send OTP to email for verification",
-    request={
-        'type': 'object',
-        'properties': {
-            'username': {'type': 'string'},
-            'email': {'type': 'string'},
-            'password': {'type': 'string'},
-            'confirm_password': {'type': 'string'},
-            'first_name': {'type': 'string'},
-            'last_name': {'type': 'string'}
-        }
-    }
-)
 @api_view(['POST'])
 def register_user(request):
     try:
@@ -884,17 +822,6 @@ def register_user(request):
         }, status=500)
 
 
-@extend_schema(
-    summary="Verify OTP",
-    description="Verify the OTP sent to user's email",
-    request={
-        'type': 'object',
-        'properties': {
-            'email': {'type': 'string'},
-            'otp_code': {'type': 'string'}
-        }
-    }
-)
 @api_view(['POST'])
 def verify_otp(request):
     try:
@@ -951,16 +878,6 @@ def verify_otp(request):
         }, status=500)
 
 
-@extend_schema(
-    summary="Resend OTP",
-    description="Resend OTP to user's email",
-    request={
-        'type': 'object',
-        'properties': {
-            'email': {'type': 'string'}
-        }
-    }
-)
 @api_view(['POST'])
 def resend_otp(request):
     try:

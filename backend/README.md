@@ -15,44 +15,52 @@ This is the Django backend for the Prophets Stories application, focusing on sto
 
 ## Database Configuration
 
-The application is currently configured to use SQLite for development/testing. To switch to MySQL, follow the instructions below.
+This project uses PostgreSQL as the database backend. Here's the configuration:
 
-### Current SQLite Configuration (for development):
-- **Database Type**: SQLite
-- **File**: `db.sqlite3`
+- **Engine**: PostgreSQL
+- **Name**: prophets_stories
+- **User**: root  <!-- Updated to match project requirements -->
+- **Password**: root123
+- **Host**: localhost
+- **Port**: 5432
 
-### MySQL Configuration (for production):
-- **Database Name**: `prophets_stories`
-- **Username**: `root`
-- **Password**: `root123`
-- **Host**: `localhost`
-- **Port**: `3306`
+### Prerequisites
 
-To switch to MySQL:
-1. Install MySQL server and create the database
-2. Install mysqlclient: `pip install mysqlclient`
-   - Note: Requires Microsoft Visual C++ 14.0 or greater
-   - Alternative: Install MySQL Connector/Python and update settings
-3. Update the DATABASES configuration in `settings.py`
+Make sure you have PostgreSQL installed and running on your system. You'll need to create the database before running migrations:
 
-### Database Setup
+```bash
+# Connect to PostgreSQL as superuser
+sudo -u postgres psql
 
-1. **For SQLite (default)**: No additional setup required
+# Create the database
+CREATE DATABASE prophets_stories;
 
-2. **For MySQL**:
-   ```sql
-   CREATE DATABASE prophets_stories CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-   ```
+# Create a user (optional, you can use the default postgres user)
+CREATE USER root WITH PASSWORD 'root123';  <!-- Updated to match project requirements -->
 
-3. **Run migrations**:
-   ```bash
-   python manage.py migrate
-   ```
+# Grant privileges
+GRANT ALL PRIVILEGES ON DATABASE prophets_stories TO root;  <!-- Updated to match project requirements -->
 
-4. **Create a superuser**:
-   ```bash
-   python manage.py createsuperuser
-   ```
+# Exit PostgreSQL
+\q
+```
+
+### Running Migrations
+
+After setting up the database, run the migrations:
+
+```bash
+python manage.py makemigrations
+python manage.py migrate
+```
+
+### Creating a Superuser
+
+Create an admin user to access the Django admin panel:
+
+```bash
+python manage.py createsuperuser
+```
 
 ## API Documentation (Swagger)
 
