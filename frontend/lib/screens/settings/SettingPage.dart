@@ -1,6 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:histoires_prophetes/constants/colors.dart';
+import 'package:histoires_prophetes/screens/settings/BackgroundLayersPage.dart';
+import 'package:histoires_prophetes/screens/settings/ChangePasswordPage.dart';
+import 'package:histoires_prophetes/screens/settings/CloudSyncPage.dart';
 import 'package:histoires_prophetes/screens/settings/ContactUsPage.dart';
+import 'package:histoires_prophetes/screens/settings/FAQPage.dart';
+import 'package:histoires_prophetes/screens/settings/ImmersiveAudioPage.dart';
 import 'package:histoires_prophetes/screens/settings/PrivacyPolicyPage.dart';
 import 'package:histoires_prophetes/screens/settings/TermsOfServicePage.dart';
 import 'package:histoires_prophetes/widgets/Header.dart';
@@ -38,18 +43,21 @@ class SettingsPage extends StatelessWidget {
                   icon: Icons.headphones,
                   title: "Immersive Audio",
                   description: "Ambient background during reading & audio",
+                  onTap: () {  Navigator.push( context, MaterialPageRoute(builder: (context) => const ImmersiveAudioPage()), ); },
                 ),
                 const SizedBox(height: 12),
                 _buildPremiumItem(
                   icon: Icons.cloud_sync,
                   title: "Cloud Sync",
                   description: "Sync bookmarks, notes & reading progress",
+                  onTap: () {  Navigator.push( context, MaterialPageRoute(builder: (context) => const CloudSyncPage()), ); },
                 ),
                 const SizedBox(height: 12),
                 _buildPremiumItem(
                   icon: Icons.image,
                   title: "Background Layers",
                   description: "Customize the reading background",
+                  onTap: () {  Navigator.push( context, MaterialPageRoute(builder: (context) => const BackgroundLayersPage()), ); },
                 ),
 
                 const SizedBox(height: 24),
@@ -73,7 +81,7 @@ class SettingsPage extends StatelessWidget {
                       style: TextStyle(fontSize: 13, color: Colors.grey)),
                   trailing: const Icon(Icons.arrow_forward_ios,
                       size: 16, color: Colors.grey),
-                  onTap: () {},
+                onTap: () {  Navigator.push( context, MaterialPageRoute(builder: (context) => const ChangePasswordPage()), ); },
                 ),
 
                 SizedBox(height: 16),
@@ -158,7 +166,7 @@ class SettingsPage extends StatelessWidget {
                 title: const Text("FAQ",
                     style: TextStyle(fontSize: 16)),
                 trailing: const Icon(Icons.arrow_forward_ios, size: 16, color: Colors.grey),
-                onTap: () {},
+                onTap: () {  Navigator.push( context, MaterialPageRoute(builder: (context) => const FAQPage()), ); },
               ),
 
               ListTile(
@@ -239,11 +247,15 @@ class SettingsPage extends StatelessWidget {
   }
 
   Widget _buildPremiumItem({
-    required IconData icon,
-    required String title,
-    required String description,
-  }) {
-    return Container(
+  required IconData icon,
+  required String title,
+  required String description,
+  required VoidCallback onTap, 
+}) {
+  return InkWell(
+    onTap: onTap, // action au clic
+    borderRadius: BorderRadius.circular(12),
+    child: Container(
       padding: const EdgeInsets.all(16),
       decoration: _cardDecoration(),
       child: Row(
@@ -256,8 +268,10 @@ class SettingsPage extends StatelessWidget {
           const Icon(Icons.arrow_forward_ios, size: 16, color: Colors.grey),
         ],
       ),
-    );
-  }
+    ),
+  );
+}
+
 
   Widget _buildTextBlock(String title, String description) {
     return Column(
