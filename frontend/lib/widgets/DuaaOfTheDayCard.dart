@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:histoires_prophetes/constants/colors.dart';
+import 'package:histoires_prophetes/screens/duaa/DuaaOfTheDayPage.dart';
 import 'package:histoires_prophetes/widgets/CustomButton.dart';
 
 class DuaaOfTheDayCard extends StatelessWidget {
@@ -70,10 +71,7 @@ class DuaaOfTheDayCard extends StatelessWidget {
               ),
               const SizedBox(height: 20),
 
-              CustomButton(
-                text: "View Full Dua",
-                onPressed: onViewFull,
-              ),
+              CustomButton( text: "View Full Dua", onPressed: () { Navigator.push( context, MaterialPageRoute( builder: (_) => const DuaaOfTheDayPage(), ), ); }, ),
             ],
           ),
         ),

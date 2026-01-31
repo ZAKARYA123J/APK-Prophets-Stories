@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:histoires_prophetes/models/Duaa/DuaaModel.dart';
 import 'package:histoires_prophetes/widgets/DuaaCard.dart';
 import 'package:histoires_prophetes/widgets/DuaaCategorySelector.dart';
+import 'package:histoires_prophetes/widgets/DuaaHeader.dart';
 import 'package:histoires_prophetes/widgets/DuaaOfTheDayCard.dart';
 import 'package:histoires_prophetes/widgets/HeaderHome.dart';
 
@@ -89,7 +90,7 @@ class _DuaaScreenState extends State<DuaaScreen> {
       backgroundColor: Colors.white,
       body: Column(
         children: [
-          const HeaderHome(),
+          const Duaaheader(),
           const SizedBox(height: 16),
           DuaaCategorySelector(
             categories: categories,
