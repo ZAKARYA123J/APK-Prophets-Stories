@@ -1,6 +1,7 @@
 from django.db import models
 from django.contrib.auth.models import User
 from django.utils import timezone
+from django.core.validators import MinValueValidator
 from datetime import timedelta
 import random
 import string
@@ -12,7 +13,7 @@ class Prophet(models.Model):
     name_en = models.CharField(max_length=100)
     short_description = models.TextField(max_length=1000, blank=True)
     biography = models.TextField(blank=True)
-    order = models.IntegerField(null=True, blank=True)
+    order = models.IntegerField(null=True, blank=True, validators=[MinValueValidator(1)])
     is_validated = models.BooleanField(default=False)
     created_at = models.DateTimeField(default=timezone.now)
 
