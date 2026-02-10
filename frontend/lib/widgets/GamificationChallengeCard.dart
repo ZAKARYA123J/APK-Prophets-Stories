@@ -2,15 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:histoires_prophetes/constants/colors.dart';
 
 class GamificationChallengeCard extends StatelessWidget {
-  final IconData icon;          // ✅ Icône (ex: lune, étoile…)
-  final String title;           // ✅ Titre (ex: Ramadan Reflection)
-  final String duration;        // ✅ Durée (ex: 30 days)
-  final String description;     // ✅ Description
-  final String reward;          // ✅ Récompense (ex: +20 coins/day + badge)
-  final String buttonText;      // ✅ Texte du bouton
-  final Color buttonColor;      // ✅ Couleur de fond du bouton
-  final Color buttonTextColor;  // ✅ Couleur du texte du bouton
-  final VoidCallback onPressed; // ✅ Action du bouton
+  final IconData icon;          
+  final String title;         
+  final String duration;      
+  final String description;   
+  final String reward;         
+  final String buttonText;  
+  final Color buttonColor;     
+  final Color buttonTextColor;
+  final VoidCallback onPressed; 
 
   const GamificationChallengeCard({
     super.key,
@@ -112,7 +112,7 @@ class GamificationChallengeCard extends StatelessWidget {
                 style: ElevatedButton.styleFrom(
                   backgroundColor: buttonColor,
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(30), // ✅ arrondi
+                    borderRadius: BorderRadius.circular(30),
                   ),
                   padding: const EdgeInsets.symmetric(vertical: 14),
                 ),

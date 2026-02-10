@@ -1,6 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:histoires_prophetes/constants/colors.dart';
+import 'package:histoires_prophetes/screens/gamification/AnalyticsPage.dart';
+import 'package:histoires_prophetes/screens/gamification/BadgeLevelPage.dart';
 import 'package:histoires_prophetes/screens/gamification/DailyRefelectionPage.dart';
+import 'package:histoires_prophetes/screens/gamification/GamificationStorePage.dart';
+import 'package:histoires_prophetes/screens/gamification/InviteFriendsPage.dart';
+import 'package:histoires_prophetes/screens/gamification/RankingPage.dart';
 import 'package:histoires_prophetes/widgets/GamificationDailyReflectionCard.dart';
 import 'package:histoires_prophetes/widgets/GamificationMainHeader.dart';
 import 'package:histoires_prophetes/widgets/GamificationMenuCard.dart';
@@ -185,6 +190,7 @@ Padding(
         title: "Ranking",
         subtitle: "Compare your progress",
         onTap: () {
+           Navigator.push(context, MaterialPageRoute(builder: (_) => RankingPage()));
         },
       ),
       GamificationMenuCard(
@@ -192,6 +198,7 @@ Padding(
         title: "Badges & Levels",
         subtitle: "Your achievements",
         onTap: () {
+           Navigator.push(context, MaterialPageRoute(builder: (_) => BadgeLevelPage()));
         },
       ),
       GamificationMenuCard(
@@ -199,6 +206,7 @@ Padding(
         title: "Spiritual Shop",
         subtitle: "Beautify your profile",
         onTap: () {
+           Navigator.push(context, MaterialPageRoute(builder: (_) => GamificationStorePage()));
         },
       ),
       GamificationMenuCard(
@@ -206,6 +214,7 @@ Padding(
         title: "Analytics",
         subtitle: "Track your spiritual journey",
         onTap: () {
+           Navigator.push(context, MaterialPageRoute(builder: (_) => AnalyticsPage()));
         },
       ),
 
@@ -214,7 +223,7 @@ Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16),
         child: InviteFriendsCard(
           onTap: () {
-            // Action à définir, ex : Navigator.push(context, MaterialPageRoute(builder: (_) => InvitePage()));
+            Navigator.push(context, MaterialPageRoute(builder: (_) => InviteFriendsPage()));
           },
         ),
       ),
