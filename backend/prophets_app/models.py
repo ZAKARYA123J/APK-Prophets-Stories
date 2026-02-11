@@ -2,6 +2,7 @@ from django.db import models
 from django.contrib.auth.models import User
 from django.utils import timezone
 from django.core.validators import MinValueValidator
+from django.utils.html import escape
 from datetime import timedelta
 import random
 import string
@@ -22,6 +23,14 @@ class Prophet(models.Model):
 
     def __str__(self):
         return f"{self.name_en} ({self.name_ar})"
+    
+    def save(self, *args, **kwargs):
+        self.name_ar = escape(self.name_ar)
+        self.name_fr = escape(self.name_fr)
+        self.name_en = escape(self.name_en)
+        self.short_description = escape(self.short_description)
+        self.biography = escape(self.biography)
+        super().save(*args, **kwargs)
 
 
 class Story(models.Model):
@@ -41,6 +50,11 @@ class Story(models.Model):
 
     def __str__(self):
         return f"{self.title} - {self.language}"
+    
+    def save(self, *args, **kwargs):
+        self.title = escape(self.title)
+        self.content = escape(self.content)
+        super().save(*args, **kwargs)
 
 
 class StoryVerse(models.Model):
@@ -62,6 +76,13 @@ class StoryVerse(models.Model):
 
     def __str__(self):
         return f"Surah {self.surah_number}, Ayah {self.ayah_number} - {self.story.title}"
+    
+    def save(self, *args, **kwargs):
+        self.text_ar = escape(self.text_ar)
+        self.text_translation = escape(self.text_translation)
+        if self.audio_url:
+            self.audio_url = escape(self.audio_url)
+        super().save(*args, **kwargs)
 
 
 class Quiz(models.Model):
@@ -80,6 +101,11 @@ class Quiz(models.Model):
 
     def __str__(self):
         return f"{self.title} - {self.story.title}"
+    
+    def save(self, *args, **kwargs):
+        self.title = escape(self.title)
+        self.description = escape(self.description)
+        super().save(*args, **kwargs)
 
 
 class QuizQuestion(models.Model):
@@ -100,6 +126,12 @@ class QuizQuestion(models.Model):
 
     def __str__(self):
         return f"{self.question_text[:50]}... - {self.quiz.title}"
+    
+    def save(self, *args, **kwargs):
+        self.question_text = escape(self.question_text)
+        self.correct_answer = escape(self.correct_answer)
+        self.explanation = escape(self.explanation)
+        super().save(*args, **kwargs)
 
 
 class QuizChoice(models.Model):
@@ -113,6 +145,10 @@ class QuizChoice(models.Model):
 
     def __str__(self):
         return f"{self.choice_text[:50]}... - {self.question.question_text[:30]}..."
+    
+    def save(self, *args, **kwargs):
+        self.choice_text = escape(self.choice_text)
+        super().save(*args, **kwargs)
 
 
 class UserQuizAttempt(models.Model):
@@ -143,6 +179,10 @@ class UserAnswer(models.Model):
 
     def __str__(self):
         return f"{self.attempt.user.username} - {self.question.question_text[:30]}..."
+    
+    def save(self, *args, **kwargs):
+        self.user_answer = escape(self.user_answer)
+        super().save(*args, **kwargs)
 
 
 class Favorite(models.Model):
