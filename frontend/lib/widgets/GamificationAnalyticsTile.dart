@@ -16,8 +16,7 @@ class GamificationAnalyticsTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      // ✅ largeur ajustée automatiquement par GridView
-      height: 120, // réduit pour éviter overflow
+      height: 120, 
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: AppColors.greenColor,
@@ -26,7 +25,6 @@ class GamificationAnalyticsTile extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          // Icône dans cercle blanc
           Container(
             padding: const EdgeInsets.all(10),
             decoration: const BoxDecoration(
@@ -38,7 +36,6 @@ class GamificationAnalyticsTile extends StatelessWidget {
 
           const SizedBox(height: 8),
 
-          // Valeur
           Text(
             value,
             style: const TextStyle(
@@ -51,7 +48,6 @@ class GamificationAnalyticsTile extends StatelessWidget {
 
           const SizedBox(height: 6),
 
-          // Label
           Text(
             label,
             style: const TextStyle(

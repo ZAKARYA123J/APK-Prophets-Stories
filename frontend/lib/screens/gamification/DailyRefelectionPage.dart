@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:histoires_prophetes/constants/colors.dart';
+import 'package:histoires_prophetes/screens/gamification/EarnCoinsPage.dart';
+import 'package:histoires_prophetes/screens/gamification/GamificationChallengePage.dart';
 import 'package:histoires_prophetes/widgets/AchievementCard.dart';
 import 'package:histoires_prophetes/widgets/CustomButton.dart';
 import 'package:histoires_prophetes/widgets/header.dart';
@@ -25,7 +27,7 @@ class DailyReflectionPage extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: Container(
-                width: 381,
+                width: double.infinity,
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
                   color: AppColors.greenColor,
@@ -42,11 +44,11 @@ class DailyReflectionPage extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     Container(
+                      padding: const EdgeInsets.all(8),
                       decoration: const BoxDecoration(
                         shape: BoxShape.circle,
                         color: Colors.white,
                       ),
-                      padding: const EdgeInsets.all(8),
                       child: const Icon(
                         Icons.menu_book,
                         color: AppColors.yellowColor,
@@ -56,12 +58,12 @@ class DailyReflectionPage extends StatelessWidget {
                     const SizedBox(height: 16),
                     const Text(
                       "Daily Reflection",
+                      textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
                         color: Colors.white,
                       ),
-                      textAlign: TextAlign.center,
                     ),
                     const SizedBox(height: 16),
                     const Text(
@@ -85,8 +87,17 @@ class DailyReflectionPage extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: 16),
+
+                    // ✅ CORRIGÉ : navigation directe
                     OutlinedButton.icon(
-                      onPressed: () {},
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => const EarnCoinsPage(),
+                          ),
+                        );
+                      },
                       style: OutlinedButton.styleFrom(
                         side: const BorderSide(color: AppColors.yellowColor),
                         shape: RoundedRectangleBorder(
@@ -106,11 +117,11 @@ class DailyReflectionPage extends StatelessWidget {
                         ),
                       ),
                     ),
+
                     const SizedBox(height: 20),
                     CustomButton(
                       text: "Continue Your Journey",
-                      onPressed: () {
-                      },
+                      onPressed: () {},
                     ),
                   ],
                 ),
@@ -123,21 +134,43 @@ class DailyReflectionPage extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: const [
-                  Text(
-                    "Earn more coins",
-                    style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.black,
+                children: [
+                  // ✅ CORRIGÉ : GestureDetector manquant
+                  GestureDetector(
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const EarnCoinsPage(),
+                        ),
+                      );
+                    },
+                    child: const Text(
+                      "Earn more coins",
+                      style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.black,
+                      ),
                     ),
                   ),
-                  Text(
-                    "View All",
-                    style: TextStyle(
-                      fontSize: 14,
-                      color: AppColors.yellowColor,
-                      fontWeight: FontWeight.w600,
+
+                  GestureDetector(
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const GamificationChallengePage(),
+                        ),
+                      );
+                    },
+                    child: const Text(
+                      "View All",
+                      style: TextStyle(
+                        fontSize: 14,
+                        color: AppColors.yellowColor,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
                   ),
                 ],
@@ -177,47 +210,46 @@ class DailyReflectionPage extends StatelessWidget {
 
             const SizedBox(height: 32),
 
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Text(
-                  "Your Analytics",
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.black,
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    "Your Analytics",
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.black,
+                    ),
                   ),
-                ),
-                const SizedBox(height: 16),
-                AchievementCard(
-                  icon: Icons.local_fire_department,
-                  title: "Active Days",
-                  subtitle: "Ongoing Streak",
-                  rewardText: "7 days",
-                  onTap: () {},
-                ),
-                AchievementCard(
-                  icon: Icons.self_improvement,
-                  title: "Reflections Done",
-                  subtitle: "Total Reflections",
-                  rewardText: "15 reflections",
-                  onTap: () {},
-                ),
-                AchievementCard(
-                  icon: Icons.menu_book,
-                  title: "Chapters Completed",
-                  subtitle: "This Week's Progress",
-                  rewardText: "10 chapters",
-                  onTap: () {},
-                ),
-              ],
+                  const SizedBox(height: 16),
+                  AchievementCard(
+                    icon: Icons.local_fire_department,
+                    title: "Active Days",
+                    subtitle: "Ongoing Streak",
+                    rewardText: "7 days",
+                    onTap: () {},
+                  ),
+                  AchievementCard(
+                    icon: Icons.self_improvement,
+                    title: "Reflections Done",
+                    subtitle: "Total Reflections",
+                    rewardText: "15 reflections",
+                    onTap: () {},
+                  ),
+                  AchievementCard(
+                    icon: Icons.menu_book,
+                    title: "Chapters Completed",
+                    subtitle: "This Week's Progress",
+                    rewardText: "10 chapters",
+                    onTap: () {},
+                  ),
+                ],
+              ),
             ),
-          ),
+
             const SizedBox(height: 32),
-
-
           ],
         ),
       ),
