@@ -2,10 +2,18 @@ import 'package:flutter/material.dart';
 import 'package:histoires_prophetes/screens/onboarding/onboardingPage.dart';
 import 'package:histoires_prophetes/screens/profile/ProfileScreen.dart';
 import 'package:histoires_prophetes/widgets/BottomNav.dart';
-// import 'package:histoires_prophetes/widgets/BottomNav.dart';
+import 'package:provider/provider.dart';
+import 'providers/userProvider.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => UserStore()),
+      ],
+      child: MyApp(),
+    ),
+  );
 }
 
 class MyApp extends StatelessWidget {
@@ -15,7 +23,6 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Flutter Demo',
       home: BottomNav(),
       theme: ThemeData(
         // This is the theme of your application.
