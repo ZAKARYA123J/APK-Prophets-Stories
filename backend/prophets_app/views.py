@@ -9,7 +9,7 @@ from django.utils.decorators import method_decorator
 from django.views import View
 from rest_framework.decorators import api_view, permission_classes, authentication_classes
 from rest_framework.permissions import AllowAny, IsAuthenticated
-from rest_framework.authentication import SessionAuthentication
+from rest_framework_simplejwt.authentication import JWTAuthentication
 from .models import Prophet, Story, StoryVerse, Quiz, QuizQuestion, QuizChoice, UserQuizAttempt, UserAnswer, Favorite, OTPVerification
 from django.contrib.auth.models import User
 from django.db.models import Q
@@ -593,7 +593,7 @@ class QuizView(View):
             return JsonResponse({'success': False, 'error': str(e)}, status=400)
 
 
-@authentication_classes([SessionAuthentication])
+@authentication_classes([JWTAuthentication])
 @permission_classes([IsAuthenticated])
 @login_required
 def submit_quiz(request):
@@ -917,7 +917,7 @@ class StoryVerseView(View):
             return JsonResponse({'success': False, 'error': str(e)}, status=400)
 
 
-@authentication_classes([SessionAuthentication])
+@authentication_classes([JWTAuthentication])
 @permission_classes([IsAuthenticated])
 @login_required
 def add_favorite(request):
@@ -964,7 +964,7 @@ def add_favorite(request):
     return JsonResponse({'success': False, 'error': 'Méthode non autorisée'}, status=405)
 
 
-@authentication_classes([SessionAuthentication])
+@authentication_classes([JWTAuthentication])
 @permission_classes([IsAuthenticated])
 @login_required
 def remove_favorite(request, story_id):
@@ -990,7 +990,7 @@ def remove_favorite(request, story_id):
     return JsonResponse({'success': False, 'error': 'Méthode non autorisée'}, status=405)
 
 
-@authentication_classes([SessionAuthentication])
+@authentication_classes([JWTAuthentication])
 @permission_classes([IsAuthenticated])
 @login_required
 def get_user_favorites(request):
