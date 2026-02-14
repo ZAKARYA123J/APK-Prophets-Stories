@@ -4,7 +4,9 @@ from datetime import timedelta
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-if os.getenv('DJANGO_ENV') == 'production':
+# Check if PostgreSQL is available, otherwise use SQLite
+import os
+if os.getenv('DJANGO_ENV') == 'production' or os.getenv('USE_POSTGRES'):
     DATABASES = {
         'default': {
             'ENGINE': 'django.db.backends.postgresql',
