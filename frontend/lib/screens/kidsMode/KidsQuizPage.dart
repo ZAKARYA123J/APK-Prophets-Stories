@@ -69,12 +69,11 @@ class _KidsQuizPageState extends State<KidsQuizPage> {
                 children: [
                   const SizedBox(height: 16),
 
-                  // 🔹 Card contenant image + question
                   Container(
                     width: double.infinity,
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
-                      color: Colors.grey.shade200, // fond gris clair
+                      color: Colors.grey.shade200, 
                       borderRadius: BorderRadius.circular(15),
                     ),
                     child: Column(
@@ -83,7 +82,7 @@ class _KidsQuizPageState extends State<KidsQuizPage> {
                         ClipRRect(
                           borderRadius: BorderRadius.circular(12),
                           child: Image.asset(
-                            'assets/images/image13.png', // remplace par ton image
+                            'assets/images/image13.png',
                             width: 48,
                             height: 48,
                             fit: BoxFit.cover,
@@ -105,7 +104,6 @@ class _KidsQuizPageState extends State<KidsQuizPage> {
 
                   const SizedBox(height: 24),
 
-                  // 🔹 Options
                   ...options.map((option) {
                     return GestureDetector(
                       onTap: () => selectAnswer(option),
@@ -145,9 +143,8 @@ class _KidsQuizPageState extends State<KidsQuizPage> {
                     );
                   }),
 
-                  const Spacer(),
+                  const SizedBox(height: 12,),
 
-                  // 🔹 Bouton Next
                   Opacity(
                     opacity: selectedAnswer != null ? 1 : 0.4,
                     child: AbsorbPointer(

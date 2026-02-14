@@ -1,7 +1,23 @@
 import 'package:flutter/material.dart';
+import 'package:histoires_prophetes/screens/auth/LoginPage.dart';
+import 'package:histoires_prophetes/screens/favorite/favorite_screen.dart';
+import 'package:histoires_prophetes/screens/gamification/EarnCoinsPage.dart';
+import 'package:histoires_prophetes/screens/gamification/GamificationChallengePage.dart';
+import 'package:histoires_prophetes/screens/gamification/InviteFriendsPage.dart';
+import 'package:histoires_prophetes/screens/history/HistoryPage.dart';
+import 'package:histoires_prophetes/screens/home/home_screen.dart';
+import 'package:histoires_prophetes/screens/kidsMode/HomeKidsPage.dart';
+import 'package:histoires_prophetes/screens/kidsMode/KidsQuizPage.dart';
+import 'package:histoires_prophetes/screens/notification/NotificationPage.dart';
 import 'package:histoires_prophetes/screens/onboarding/onboardingPage.dart';
 import 'package:histoires_prophetes/screens/profile/ProfileScreen.dart';
+import 'package:histoires_prophetes/screens/quiz/QuizIntroPage.dart';
+import 'package:histoires_prophetes/screens/settings/ContactUsPage.dart';
+import 'package:histoires_prophetes/screens/settings/SettingPage.dart';
 import 'package:histoires_prophetes/widgets/BottomNav.dart';
+import 'package:histoires_prophetes/widgets/GamificationChallengeCard.dart';
+import 'package:histoires_prophetes/widgets/KidsModeNav.dart';
+import 'package:histoires_prophetes/widgets/KidsQuizHeader.dart';
 import 'package:provider/provider.dart';
 import 'providers/userProvider.dart';
 
@@ -23,7 +39,17 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      home: BottomNav(),
+      routes: {
+      '/QuizIntroPage': (context) => const QuizIntroPage(),
+      '/NotificationPage': (context) => const NotificationPage(),
+      '/HistoryPage': (context) => const HistoryPage(),
+      '/FavoriteScreen': (context) => const FavoriteScreen(),
+      '/SettingsPage': (context) => const SettingsPage(),
+      '/InviteFriendsPage': (context) => const InviteFriendsPage(),
+      '/ContactUsPage': (context) => const ContactUsPage(),
+      '/logout': (context) => const LoginPage(),
+    },
+      home: OnboardingPage(),
       theme: ThemeData(
         // This is the theme of your application.
         //

@@ -64,23 +64,22 @@ class _GamificationChallengePageState extends State<GamificationChallengePage> {
       "title": "Spread the Light Program",
       "duration": "Permanent",
       "description": "Invite friends to join the app and help spread beneficial knowledge",
-      "reward": "+10 coins/friend + Bearer of Light Badge worth 85 coins",
+      "reward": "+10 coins per friend + Bearer of Light Badge (85 coins)",
       "buttonText": "See my progress",
       "buttonColor": AppColors.yellowColor,
       "buttonTextColor": AppColors.greenColor,
     },
   ];
 
-  // ✅ Séparation des challenges par état
   List<Map<String, dynamic>> get inProgressChallenges => [
-        allChallenges[0], // Ramadan Reflection
-        allChallenges[2], // Jumu’ah Reflections
-        allChallenges[4], // Spread the Light Program
+        allChallenges[0], 
+        allChallenges[2],
+        allChallenges[4], 
       ];
 
   List<Map<String, dynamic>> get futureChallenges => [
-        allChallenges[1], // Week of the Prophets
-        allChallenges[3], // Hijri Spiritual Reset
+        allChallenges[1],
+        allChallenges[3], 
       ];
 
   final List<Map<String, dynamic>> tabs = [
@@ -91,7 +90,6 @@ class _GamificationChallengePageState extends State<GamificationChallengePage> {
 
   @override
   Widget build(BuildContext context) {
-    // ✅ Choisir la liste selon l’onglet
     List<Map<String, dynamic>> displayedChallenges;
     if (selectedIndex == 0) {
       displayedChallenges = allChallenges;
@@ -112,7 +110,6 @@ class _GamificationChallengePageState extends State<GamificationChallengePage> {
         children: [
           const SizedBox(height: 16),
 
-          // ✅ Barre des onglets
           Container(
             margin: const EdgeInsets.symmetric(horizontal: 16),
             padding: const EdgeInsets.all(6),
@@ -166,7 +163,6 @@ class _GamificationChallengePageState extends State<GamificationChallengePage> {
 
           const SizedBox(height: 16),
 
-          // ✅ Liste des challenges affichés selon l’onglet
           Expanded(
           child: ListView.builder(
             padding: const EdgeInsets.symmetric(horizontal: 16),

@@ -3,6 +3,7 @@ import 'package:histoires_prophetes/constants/colors.dart';
 import 'package:histoires_prophetes/screens/auth/LoginPage.dart';
 import 'package:histoires_prophetes/screens/auth/signUpPage.dart';
 import 'package:histoires_prophetes/screens/home/home_screen.dart';
+import 'package:histoires_prophetes/widgets/BottomNav.dart';
 import 'package:histoires_prophetes/widgets/Onboarding.dart';
 
 class OnboardingPage extends StatelessWidget {
@@ -56,19 +57,19 @@ class OnboardingPage extends StatelessWidget {
                                     );
                                   },
                                   style: ElevatedButton.styleFrom(
-                                    backgroundColor: Colors.transparent, // fond transparent
-                                    side: BorderSide(color: AppColors.yellowColor, width: 2), // bordure colorée
+                                    backgroundColor: Colors.transparent, 
+                                    side: BorderSide(color: AppColors.yellowColor, width: 2),
                                     padding: const EdgeInsets.symmetric(vertical: 14),
                                     shape: RoundedRectangleBorder(
                                       borderRadius: BorderRadius.circular(30),
                                     ),
-                                    elevation: 0, // pas d'ombre
+                                    elevation: 0, 
                                   ),
                                   child: const Text(
                                     'Login',
                                     style: TextStyle(
                                       fontSize: 16,
-                                      color: AppColors.yellowColor, // texte coloré
+                                      color: AppColors.yellowColor,
                                       fontWeight: FontWeight.bold,
                                     ),
                                   ),
@@ -80,7 +81,7 @@ class OnboardingPage extends StatelessWidget {
                                 Navigator.pushReplacement(
                                   context,
                                   MaterialPageRoute(
-                                      builder: (_) => HomeScreen()),
+                                      builder: (_) => BottomNav()),
                                 );
                               },
                               onContinue: () {
@@ -105,7 +106,7 @@ class OnboardingPage extends StatelessWidget {
       onSkip: () {
         Navigator.pushReplacement(
           context,
-          MaterialPageRoute(builder: (_) => HomeScreen()),
+          MaterialPageRoute(builder: (_) => BottomNav()),
         );
       },
     );

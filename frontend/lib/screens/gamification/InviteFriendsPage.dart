@@ -56,6 +56,7 @@ class InviteFriendsPage extends StatelessWidget {
             const SizedBox(height: 16),
             const SizedBox(height: 24),
             GamificationSpecialRewards(),
+            const SizedBox(height: 20),
           ],
         ),
       ),
