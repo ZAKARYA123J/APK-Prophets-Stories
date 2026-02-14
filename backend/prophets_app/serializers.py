@@ -1,185 +1,204 @@
 from rest_framework import serializers
+from .models import Prophet, Story, StoryVerse, Quiz, QuizQuestion, QuizChoice, UserQuizAttempt, UserAnswer, Favorite, OTPVerification, UserProfile, Chapter, UserProgress, Badge, UserBadge, Purchase, ChatMessage, Subscription, FamilyMember, Leaderboard, FriendInvitation, CalendarEvent, Notification, AudioStory
 from django.contrib.auth.models import User
-from django.contrib.auth.hashers import make_password
-from .models import Prophet, Story, StoryVerse, Quiz, QuizQuestion, QuizChoice, UserQuizAttempt, UserAnswer, Favorite, OTPVerification
+
+
+class UserSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = User
+        fields = ['id', 'username', 'email', 'first_name', 'last_name']
 
 
 class ProphetSerializer(serializers.ModelSerializer):
-    stories_count = serializers.SerializerMethodField()
-
     class Meta:
         model = Prophet
-        fields = '__all__'
-
-    def get_stories_count(self, obj):
-        return obj.stories.count()
+        fields = ['id', 'name_ar', 'name_fr', 'name_en', 'short_description', 'biography', 'order', 'is_validated', 'created_at']
 
 
 class StorySerializer(serializers.ModelSerializer):
-    prophet = ProphetSerializer(read_only=True)
-    prophet_id = serializers.PrimaryKeyRelatedField(
-        queryset=Prophet.objects.all(), 
-        source='prophet', 
-        write_only=True
-    )
-    verses = serializers.SerializerMethodField()
-    quizzes = serializers.SerializerMethodField()
-
+    prophet_name = serializers.CharField(source='prophet.name_en', read_only=True)
+    prophet_id = serializers.IntegerField(source='prophet.id', read_only=True)
+    
     class Meta:
         model = Story
-        fields = '__all__'
-
-    def get_verses(self, obj):
-        from .serializers import StoryVerseSerializer
-        return StoryVerseSerializer(obj.verses.all(), many=True).data
-
-    def get_quizzes(self, obj):
-        from .serializers import QuizSerializer
-        return QuizSerializer(obj.quizzes.all(), many=True).data
+        fields = ['id', 'title', 'content', 'language', 'prophet_id', 'prophet_name', 'validated_by_expert', 'created_at', 'audio_url']
 
 
 class StoryVerseSerializer(serializers.ModelSerializer):
-    story_id = serializers.PrimaryKeyRelatedField(
-        queryset=Story.objects.all(),
-        source='story',
-        write_only=True
-    )
-
+    story_title = serializers.CharField(source='story.title', read_only=True)
+    story_id = serializers.IntegerField(source='story.id', read_only=True)
+    
     class Meta:
         model = StoryVerse
-        fields = '__all__'
-
-
-class QuizSerializer(serializers.ModelSerializer):
-    story_id = serializers.PrimaryKeyRelatedField(
-        queryset=Story.objects.all(),
-        source='story',
-        write_only=True
-    )
-    questions = serializers.SerializerMethodField()
-
-    class Meta:
-        model = Quiz
-        fields = '__all__'
-
-    def get_questions(self, obj):
-        from .serializers import QuizQuestionSerializer
-        return QuizQuestionSerializer(obj.questions.all(), many=True).data
-
-
-class QuizQuestionSerializer(serializers.ModelSerializer):
-    choices = serializers.SerializerMethodField()
-    quiz_id = serializers.PrimaryKeyRelatedField(
-        queryset=Quiz.objects.all(),
-        source='quiz',
-        write_only=True
-    )
-
-    class Meta:
-        model = QuizQuestion
-        fields = '__all__'
-
-    def get_choices(self, obj):
-        from .serializers import QuizChoiceSerializer
-        return QuizChoiceSerializer(obj.choices.all(), many=True).data
+        fields = ['id', 'surah_number', 'ayah_number', 'text_ar', 'text_translation', 'language', 'audio_url', 'story_id', 'story_title', 'created_at']
 
 
 class QuizChoiceSerializer(serializers.ModelSerializer):
-    question_id = serializers.PrimaryKeyRelatedField(
-        queryset=QuizQuestion.objects.all(),
-        source='question',
-        write_only=True
-    )
-
     class Meta:
         model = QuizChoice
-        fields = '__all__'
+        fields = ['id', 'choice_text', 'is_correct']
 
 
-class UserQuizAttemptSerializer(serializers.ModelSerializer):
-    user_id = serializers.PrimaryKeyRelatedField(
-        queryset=User.objects.all(),
-        source='user',
-        write_only=True
-    )
-    quiz_id = serializers.PrimaryKeyRelatedField(
-        queryset=Quiz.objects.all(),
-        source='quiz',
-        write_only=True
-    )
-    answers = serializers.SerializerMethodField()
-
+class QuizQuestionSerializer(serializers.ModelSerializer):
+    choices = QuizChoiceSerializer(many=True, read_only=True)
+    
     class Meta:
-        model = UserQuizAttempt
-        fields = '__all__'
-
-    def get_answers(self, obj):
-        from .serializers import UserAnswerSerializer
-        return UserAnswerSerializer(obj.answers.all(), many=True).data
+        model = QuizQuestion
+        fields = ['id', 'question_text', 'question_type', 'correct_answer', 'explanation', 'points', 'choices']
 
 
-class UserAnswerSerializer(serializers.ModelSerializer):
-    attempt_id = serializers.PrimaryKeyRelatedField(
-        queryset=UserQuizAttempt.objects.all(),
-        source='attempt',
-        write_only=True
-    )
-    question_id = serializers.PrimaryKeyRelatedField(
-        queryset=QuizQuestion.objects.all(),
-        source='question',
-        write_only=True
-    )
-
+class QuizSerializer(serializers.ModelSerializer):
+    story_title = serializers.CharField(source='story.title', read_only=True)
+    story_id = serializers.IntegerField(source='story.id', read_only=True)
+    questions = QuizQuestionSerializer(many=True, read_only=True)
+    
     class Meta:
-        model = UserAnswer
-        fields = '__all__'
+        model = Quiz
+        fields = ['id', 'title', 'description', 'language', 'story_id', 'story_title', 'created_at', 'questions']
 
 
 class FavoriteSerializer(serializers.ModelSerializer):
-    user_id = serializers.PrimaryKeyRelatedField(
-        queryset=User.objects.all(),
-        source='user',
-        write_only=True
-    )
-    story_id = serializers.PrimaryKeyRelatedField(
-        queryset=Story.objects.all(),
-        source='story',
-        write_only=True
-    )
     story = StorySerializer(read_only=True)
-
+    story_id = serializers.IntegerField(write_only=True)
+    
     class Meta:
         model = Favorite
-        fields = '__all__'
-
-
-class UserRegistrationSerializer(serializers.ModelSerializer):
-    password = serializers.CharField(write_only=True, min_length=8)
-    confirm_password = serializers.CharField(write_only=True)
-
-    class Meta:
-        model = User
-        fields = ('username', 'email', 'password', 'confirm_password', 'first_name', 'last_name')
-
-    def validate(self, attrs):
-        if attrs['password'] != attrs['confirm_password']:
-            raise serializers.ValidationError({"confirm_password": "Passwords don't match"})
-        return attrs
-
-    def create(self, validated_data):
-        validated_data.pop('confirm_password')
-        password = validated_data.pop('password')
-        user = User(**validated_data)
-        user.password = make_password(password)
-        user.is_active = False
-        user.save()
-        return user
+        fields = ['id', 'story_id', 'story', 'created_at']
 
 
 class OTPVerificationSerializer(serializers.ModelSerializer):
     class Meta:
         model = OTPVerification
-        fields = ['email', 'otp_code']
-        extra_kwargs = {
-            'otp_code': {'write_only': True}
-        }
+        fields = ['id', 'email', 'otp_code', 'created_at', 'is_verified']
+
+
+class UserProfileSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = UserProfile
+        fields = ['id', 'bio', 'avatar_url', 'xp_points', 'level', 'gems', 'streak_days', 'last_active', 'created_at', 'is_premium', 'premium_expiry']
+
+
+class ChapterSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Chapter
+        fields = ['id', 'title', 'description', 'order', 'is_unlocked', 'required_level', 'gems_reward', 'xp_reward', 'created_at']
+
+
+class UserProgressSerializer(serializers.ModelSerializer):
+    chapter = ChapterSerializer(read_only=True)
+    
+    class Meta:
+        model = UserProgress
+        fields = ['id', 'chapter', 'stories_completed', 'quizzes_completed', 'total_xp_earned', 'gems_earned', 'completed_at', 'created_at']
+
+
+class BadgeSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Badge
+        fields = ['id', 'name', 'description', 'icon_url', 'xp_reward', 'gems_reward', 'condition_type', 'condition_value', 'created_at']
+
+
+class UserBadgeSerializer(serializers.ModelSerializer):
+    badge = BadgeSerializer(read_only=True)
+    
+    class Meta:
+        model = UserBadge
+        fields = ['id', 'badge', 'earned_at']
+
+
+class PurchaseSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Purchase
+        fields = ['id', 'item_name', 'item_type', 'gems_cost', 'purchased_at', 'transaction_id']
+
+
+class ChatMessageSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = ChatMessage
+        fields = ['id', 'message', 'response', 'created_at']
+
+
+class SubscriptionSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Subscription
+        fields = ['id', 'plan_type', 'start_date', 'end_date', 'is_active', 'gems_bonus', 'created_at', 'payment_method']
+
+
+class FamilyMemberSerializer(serializers.ModelSerializer):
+    member_username = serializers.CharField(source='member.username', read_only=True)
+    
+    class Meta:
+        model = FamilyMember
+        fields = ['id', 'member_username', 'relationship', 'created_at']
+
+
+class LeaderboardSerializer(serializers.ModelSerializer):
+    username = serializers.CharField(source='user.username', read_only=True)
+    
+    class Meta:
+        model = Leaderboard
+        fields = ['id', 'username', 'total_xp', 'level', 'stories_read', 'quizzes_completed', 'last_updated']
+
+
+class FriendInvitationSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = FriendInvitation
+        fields = ['id', 'invitee_email', 'invitee_username', 'is_accepted', 'created_at', 'accepted_at']
+
+
+class CalendarEventSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = CalendarEvent
+        fields = ['id', 'title', 'description', 'event_date', 'is_recurring', 'recurrence_pattern', 'created_at']
+
+
+class NotificationSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Notification
+        fields = ['id', 'title', 'message', 'is_read', 'notification_type', 'created_at', 'read_at']
+
+
+class AudioStorySerializer(serializers.ModelSerializer):
+    story_title = serializers.CharField(source='story.title', read_only=True)
+    
+    class Meta:
+        model = AudioStory
+        fields = ['id', 'story_title', 'audio_url', 'duration', 'narrator', 'language', 'created_at']
+
+
+class RegisterSerializer(serializers.Serializer):
+    username = serializers.CharField(max_length=150)
+    email = serializers.EmailField()
+    password = serializers.CharField(write_only=True)
+    confirm_password = serializers.CharField(write_only=True)
+    first_name = serializers.CharField(max_length=150, required=False)
+    last_name = serializers.CharField(max_length=150, required=False)
+
+
+class VerifyOTPSerializer(serializers.Serializer):
+    email = serializers.EmailField()
+    otp_code = serializers.CharField(max_length=6)
+
+
+class LoginSerializer(serializers.Serializer):
+    username = serializers.CharField()
+    password = serializers.CharField()
+
+
+class SubmitQuizSerializer(serializers.Serializer):
+    quiz_id = serializers.IntegerField()
+    answers = serializers.ListField(
+        child=serializers.DictField(
+            child=serializers.CharField()
+        )
+    )
+
+
+class AddFavoriteSerializer(serializers.Serializer):
+    story_id = serializers.IntegerField()
+
+
+class UserProfileUpdateSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = UserProfile
+        fields = ['bio', 'avatar_url']
