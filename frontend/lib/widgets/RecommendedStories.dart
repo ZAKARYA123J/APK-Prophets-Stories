@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:histoires_prophetes/constants/colors.dart';
+import 'package:histoires_prophetes/screens/home/BookMarksPage.dart';
 
 class RecommendedStories extends StatelessWidget {
   final VoidCallback onViewAll;
@@ -28,7 +29,12 @@ class RecommendedStories extends StatelessWidget {
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
             GestureDetector(
-              onTap: onViewAll,
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => const BookmarksPage()),
+                );
+              },
               child: const Text(
                 'View All',
                 style: TextStyle(color: AppColors.yellowColor),

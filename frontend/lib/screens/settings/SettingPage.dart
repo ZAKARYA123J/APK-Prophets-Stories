@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:histoires_prophetes/constants/colors.dart';
+import 'package:histoires_prophetes/screens/notification/NotificationPage.dart';
 import 'package:histoires_prophetes/screens/settings/BackgroundLayersPage.dart';
 import 'package:histoires_prophetes/screens/settings/ChangePasswordPage.dart';
 import 'package:histoires_prophetes/screens/settings/CloudSyncPage.dart';
@@ -131,24 +132,32 @@ class SettingsPage extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(16),
                 decoration: _cardDecoration(),
-                child: Row(
-                  children: [
-                    const Icon(Icons.notifications, size: 28, color: Colors.black),
-                    const SizedBox(width: 16),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: const [
-                          Text("Notifications",
-                              style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
-                          SizedBox(height: 4),
-                          Text("Manage your notification preferences",
-                              style: TextStyle(fontSize: 13, color: Colors.grey)),
-                        ],
+                child: InkWell(
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (context) => const NotificationPage()),
+                    );
+                  },
+                  child: Row(
+                    children: [
+                      const Icon(Icons.notifications, size: 28, color: Colors.black),
+                      const SizedBox(width: 16),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: const [
+                            Text("Notifications",
+                                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+                            SizedBox(height: 4),
+                            Text("Manage your notification preferences",
+                                style: TextStyle(fontSize: 13, color: Colors.grey)),
+                          ],
+                        ),
                       ),
-                    ),
-                    const Icon(Icons.arrow_forward_ios, size: 16, color: Colors.grey),
-                  ],
+                      const Icon(Icons.arrow_forward_ios, size: 16, color: Colors.grey),
+                    ],
+                  ),
                 ),
               ),
 

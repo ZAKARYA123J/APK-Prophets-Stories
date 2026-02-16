@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:histoires_prophetes/screens/auth/LoginPage.dart';
+import 'package:histoires_prophetes/widgets/BottomNav.dart';
 import 'package:histoires_prophetes/widgets/ConnectionOption.dart';
 import 'package:histoires_prophetes/widgets/CustomButton.dart';
 import 'package:histoires_prophetes/widgets/ErrorDialog.dart';
@@ -124,9 +125,14 @@ class _SignUpPageState extends State<SignUpPage> {
 
               GestureDetector(
                 onTap: () {
-                  // Action Continue as Guest
+                  Navigator.pushReplacement(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => BottomNav(),
+                    ),
+                  );
                 },
-                child: Text(
+                  child: Text(
                   "Continue as Guest",
                   style: const TextStyle(
                     fontSize: 13,

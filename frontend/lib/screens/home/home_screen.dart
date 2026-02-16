@@ -7,6 +7,7 @@ import 'package:histoires_prophetes/screens/home/StoriesPage.dart';
 import 'package:histoires_prophetes/screens/kidsMode/HomeKidsPage.dart';
 import 'package:histoires_prophetes/widgets/ContinueReadingCard.dart';
 import 'package:histoires_prophetes/widgets/HeaderHome.dart';
+import 'package:histoires_prophetes/widgets/KidsBottomNav.dart';
 import 'package:histoires_prophetes/widgets/KidsModeNav.dart';
 import 'package:histoires_prophetes/widgets/NavigationGrid.dart';
 import 'package:histoires_prophetes/widgets/RecentReading.dart';
@@ -33,7 +34,7 @@ class HomeScreen extends StatelessWidget {
                 children: [
                   const SizedBox(height: 24),
                   KidsModeNav(
-                    onTap: () {  Navigator.push( context, MaterialPageRoute(builder: (context) => const HomeKidsPage()), ); },
+                    onTap: () {  Navigator.push( context, MaterialPageRoute(builder: (context) =>const KidsBottomNav()), ); },
                   ),
                   const SizedBox(height: 30),
                   NavigationGrid(
@@ -79,7 +80,10 @@ class HomeScreen extends StatelessWidget {
                   const SizedBox(height: 24),
                   RecentReading(
                   onViewAll: () {
-                    // action pour "View All"
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (context) => const BookmarksPage()),
+                    );
                   },
                   items: [
                     RecentReadingItem(
