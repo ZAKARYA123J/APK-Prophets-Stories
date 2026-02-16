@@ -1,17 +1,21 @@
 class UserModel {
-  final String id;
-  final String fullName;
-  final String email;
-  final String country;
-  final String? phoneNumber;
-  final String? gender;
-  final String? imageUrl;
+  String fullName;
+  String email;
+  String country;
+  String password;
+  String confirmPassword;
+  String? phoneNumber;
+  String? gender;
+  String? imageUrl;
+
+  static const List<String> genders = ['Homme', 'Femme', 'Autre'];
 
   UserModel({
-    this.id = '',
-    this.fullName = '',
-    this.email = '',
-    this.country = '',
+    required this.fullName,
+    required this.email,
+    required this.country,
+    required this.password,
+    required this.confirmPassword,
     this.phoneNumber,
     this.gender,
     this.imageUrl,
