@@ -4,13 +4,21 @@ from django.core.paginator import Paginator, EmptyPage
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_http_methods
 from django.contrib.auth.decorators import login_required
-from django.contrib.auth import authenticate, login
+from django.contrib.auth import authenticate, login, logout
 from django.utils.decorators import method_decorator
 from django.views import View
+from rest_framework.views import APIView
 from rest_framework.decorators import api_view, permission_classes, authentication_classes
+from rest_framework.generics import GenericAPIView
+from rest_framework.mixins import ListModelMixin, RetrieveModelMixin
 from rest_framework.permissions import AllowAny, IsAuthenticated
-from rest_framework.authentication import SessionAuthentication
-from .models import Prophet, Story, StoryVerse, Quiz, QuizQuestion, QuizChoice, UserQuizAttempt, UserAnswer, Favorite, OTPVerification
+try:
+    from rest_framework_simplejwt.authentication import JWTAuthentication
+except ImportError:
+    class JWTAuthentication:
+        pass
+from .models import Prophet, Story, StoryVerse, Quiz, QuizQuestion, QuizChoice, UserQuizAttempt, UserAnswer, Favorite, OTPVerification, UserProfile, Chapter, UserProgress, Badge, UserBadge, Purchase, ChatMessage, Subscription, FamilyMember, Leaderboard, FriendInvitation, CalendarEvent, Notification, AudioStory
+from .serializers import ProphetSerializer, StorySerializer, StoryVerseSerializer, QuizSerializer, FavoriteSerializer, RegisterSerializer, VerifyOTPSerializer, LoginSerializer, SubmitQuizSerializer, AddFavoriteSerializer, UserProfileUpdateSerializer
 from django.contrib.auth.models import User
 from django.db.models import Q
 from django.utils import timezone
@@ -19,6 +27,7 @@ from django.conf import settings
 from django.utils.html import escape
 import json
 import importlib
+from drf_spectacular.utils import extend_schema, OpenApiParameter, OpenApiTypes
 
 
 def get_paginated_data(queryset, page, per_page=10):
@@ -41,71 +50,60 @@ def get_paginated_data(queryset, page, per_page=10):
     return page_obj
 
 
-class ProphetView(View):
-    def get(self, request, prophet_id=None):
-        if prophet_id:
+@method_decorator(csrf_exempt, name='dispatch')
+class ProphetView(GenericAPIView, ListModelMixin, RetrieveModelMixin):
+    serializer_class = ProphetSerializer
+    queryset = Prophet.objects.all()
+    
+    def get_queryset(self):
+        queryset = Prophet.objects.all()
+        language = self.request.GET.get('language')
+        if language:
+            queryset = queryset.filter(
+                Q(name_ar__icontains=language) |
+                Q(name_fr__icontains=language) |
+                Q(name_en__icontains=language)
+            )
+        return queryset
+    
+    def get(self, request, pk=None):
+        if pk:
+            # Retrieve single prophet
             try:
-                prophet = get_object_or_404(Prophet, id=prophet_id)
-                data = {
-                    'id': prophet.id,
-                    'name_ar': prophet.name_ar,
-                    'name_fr': prophet.name_fr,
-                    'name_en': prophet.name_en,
-                    'short_description': prophet.short_description,
-                    'biography': prophet.biography,
-                    'order': prophet.order,
-                    'is_validated': prophet.is_validated,
-                    'created_at': prophet.created_at.isoformat(),
-                    'stories_count': prophet.stories.count()
-                }
-                return JsonResponse({'success': True, 'data': data})
+                prophet = get_object_or_404(Prophet, id=pk)
+                serializer = ProphetSerializer(prophet)
+                return JsonResponse({
+                    'success': True,
+                    'data': serializer.data
+                })
             except Exception as e:
                 return JsonResponse({'success': False, 'error': 'Prophète non trouvé'}, status=404)
         else:
-            validated = request.GET.get('validated')
-            search = request.GET.get('search')
-            
-            prophets = Prophet.objects.all()
-            
-            if validated:
-                prophets = prophets.filter(is_validated=(validated.lower() == 'true'))
-            
-            if search:
-                prophets = prophets.filter(
-                    Q(name_ar__icontains=search) |
-                    Q(name_fr__icontains=search) |
-                    Q(name_en__icontains=search)
-                )
-            
+            # List all prophets with pagination
             page = request.GET.get('page', 1)
             per_page = request.GET.get('per_page', 10)
-            paginated_prophets = get_paginated_data(prophets, page, per_page)
             
-            prophets_data = []
-            for prophet in paginated_prophets:
-                prophets_data.append({
-                    'id': prophet.id,
-                    'name_ar': prophet.name_ar,
-                    'name_fr': prophet.name_fr,
-                    'name_en': prophet.name_fr,
-                    'short_description': prophet.short_description,
-                    'biography': prophet.biography,
-                    'order': prophet.order,
-                    'is_validated': prophet.is_validated,
-                    'created_at': prophet.created_at.isoformat(),
-                    'stories_count': prophet.stories.count()
+            try:
+                page_obj = get_paginated_data(self.get_queryset(), page, per_page)
+                
+                prophets_data = []
+                for prophet in page_obj:
+                    serializer = ProphetSerializer(prophet)
+                    prophets_data.append(serializer.data)
+                
+                return JsonResponse({
+                    'success': True,
+                    'data': prophets_data,
+                    'pagination': {
+                        'current_page': page_obj.number,
+                        'total_pages': page_obj.paginator.num_pages,
+                        'total_items': page_obj.paginator.count,
+                        'has_next': page_obj.has_next(),
+                        'has_previous': page_obj.has_previous()
+                    }
                 })
-            
-            return JsonResponse({
-                'success': True,
-                'data': prophets_data,
-                'pagination': {
-                    'page': page,
-                    'pages': paginated_prophets.paginator.num_pages,
-                    'total': paginated_prophets.paginator.count,
-                    'per_page': per_page
-                }
-            })
+            except Exception as e:
+                return JsonResponse({'success': False, 'error': str(e)}, status=400)
 
     @method_decorator(csrf_exempt)
     def post(self, request):
@@ -239,106 +237,61 @@ class ProphetView(View):
             return JsonResponse({'success': False, 'error': str(e)}, status=400)
 
 
-class StoryView(View):
-    def get(self, request, story_id=None):
-        if story_id:
+@method_decorator(csrf_exempt, name='dispatch')
+class StoryView(GenericAPIView, ListModelMixin, RetrieveModelMixin):
+    serializer_class = StorySerializer
+    queryset = Story.objects.all()
+    
+    def get_queryset(self):
+        queryset = Story.objects.all()
+        language = self.request.GET.get('language')
+        prophet_id = self.request.GET.get('prophet_id')
+        
+        if language:
+            queryset = queryset.filter(language=language)
+        if prophet_id:
+            queryset = queryset.filter(prophet_id=prophet_id)
+            
+        return queryset
+    
+    def get(self, request, pk=None):
+        if pk:
+            # Retrieve single story
             try:
-                story = get_object_or_404(Story, id=story_id)
-                data = {
-                    'id': story.id,
-                    'title': story.title,
-                    'content': story.content,
-                    'language': story.language,
-                    'prophet_id': story.prophet.id,
-                    'prophet': {
-                        'id': story.prophet.id,
-                        'name_ar': story.prophet.name_ar,
-                        'name_fr': story.prophet.name_fr,
-                        'name_en': story.prophet.name_en
-                    },
-                    'validated_by_expert': story.validated_by_expert,
-                    'created_at': story.created_at.isoformat(),
-                    'verses_count': story.verses.count(),
-                    'quizzes_count': story.quizzes.count(),
-                    'verses': [
-                        {
-                            'id': verse.id,
-                            'surah_number': verse.surah_number,
-                            'ayah_number': verse.ayah_number,
-                            'text_ar': verse.text_ar,
-                            'text_translation': verse.text_translation,
-                            'language': verse.language,
-                            'audio_url': verse.audio_url,
-                            'created_at': verse.created_at.isoformat()
-                        } for verse in story.verses.all()
-                    ],
-                    'quizzes': [
-                        {
-                            'id': quiz.id,
-                            'title': quiz.title,
-                            'description': quiz.description,
-                            'language': quiz.language,
-                            'questions_count': quiz.questions.count(),
-                            'created_at': quiz.created_at.isoformat()
-                        } for quiz in story.quizzes.all()
-                    ]
-                }
-                return JsonResponse({'success': True, 'data': data})
+                story = get_object_or_404(Story, id=pk)
+                serializer = StorySerializer(story)
+                return JsonResponse({
+                    'success': True,
+                    'data': serializer.data
+                })
             except Exception as e:
-                return JsonResponse({'success': False, 'error': 'Story non trouvée'}, status=404)
+                return JsonResponse({'success': False, 'error': 'Histoire non trouvée'}, status=404)
         else:
-            prophet_id = request.GET.get('prophet_id')
-            language = request.GET.get('language')
-            validated = request.GET.get('validated')
-            
-            stories = Story.objects.select_related('prophet').prefetch_related('verses', 'quizzes').all()
-            
-            if prophet_id:
-                try:
-                    stories = stories.filter(prophet_id=int(prophet_id))
-                except (ValueError, TypeError):
-                    return JsonResponse({'success': False, 'error': 'ID prophète invalide'}, status=400)
-            
-            if language:
-                stories = stories.filter(language=language.upper())
-            
-            if validated:
-                stories = stories.filter(validated_by_expert=(validated.lower() == 'true'))
-            
+            # List all stories with pagination
             page = request.GET.get('page', 1)
             per_page = request.GET.get('per_page', 10)
-            paginated_stories = get_paginated_data(stories, page, per_page)
             
-            stories_data = []
-            for story in paginated_stories:
-                stories_data.append({
-                    'id': story.id,
-                    'title': story.title,
-                    'content': story.content,
-                    'language': story.language,
-                    'prophet_id': story.prophet.id,
-                    'prophet': {
-                        'id': story.prophet.id,
-                        'name_ar': story.prophet.name_ar,
-                        'name_fr': story.prophet.name_fr,
-                        'name_en': story.prophet.name_en
-                    },
-                    'validated_by_expert': story.validated_by_expert,
-                    'created_at': story.created_at.isoformat(),
-                    'verses_count': story.verses.count(),
-                    'quizzes_count': story.quizzes.count()
+            try:
+                page_obj = get_paginated_data(self.get_queryset(), page, per_page)
+                
+                stories_data = []
+                for story in page_obj:
+                    serializer = StorySerializer(story)
+                    stories_data.append(serializer.data)
+                
+                return JsonResponse({
+                    'success': True,
+                    'data': stories_data,
+                    'pagination': {
+                        'current_page': page_obj.number,
+                        'total_pages': page_obj.paginator.num_pages,
+                        'total_items': page_obj.paginator.count,
+                        'has_next': page_obj.has_next(),
+                        'has_previous': page_obj.has_previous()
+                    }
                 })
-            
-            return JsonResponse({
-                'success': True,
-                'data': stories_data,
-                'pagination': {
-                    'page': page,
-                    'pages': paginated_stories.paginator.num_pages,
-                    'total': paginated_stories.paginator.count,
-                    'per_page': per_page
-                }
-            })
+            except Exception as e:
+                return JsonResponse({'success': False, 'error': str(e)}, status=400)
 
     @method_decorator(csrf_exempt)
     def post(self, request):
@@ -463,78 +416,64 @@ class StoryView(View):
             return JsonResponse({'success': False, 'error': str(e)}, status=400)
 
 
-class QuizView(View):
-    def get(self, request, quiz_id=None):
-        if quiz_id:
+@method_decorator(csrf_exempt, name='dispatch')
+class QuizView(GenericAPIView, ListModelMixin, RetrieveModelMixin):
+    serializer_class = QuizSerializer
+    queryset = Quiz.objects.all()
+    
+    def get_queryset(self):
+        queryset = Quiz.objects.all()
+        story_id = self.request.GET.get('story_id')
+        language = self.request.GET.get('language')
+        
+        if story_id:
             try:
-                quiz = get_object_or_404(Quiz, id=quiz_id)
-                data = {
-                    'id': quiz.id,
-                    'title': quiz.title,
-                    'description': quiz.description,
-                    'language': quiz.language,
-                    'story_id': quiz.story.id,
-                    'questions': [
-                        {
-                            'id': question.id,
-                            'question_text': question.question_text,
-                            'question_type': question.question_type,
-                            'correct_answer': question.correct_answer,
-                            'explanation': question.explanation,
-                            'points': question.points,
-                            'choices': [
-                                {
-                                    'id': choice.id,
-                                    'choice_text': choice.choice_text,
-                                    'is_correct': choice.is_correct
-                                } for choice in question.choices.all()
-                            ]
-                        } for question in quiz.questions.all()
-                    ]
-                }
-                return JsonResponse({'success': True, 'data': data})
+                queryset = queryset.filter(story_id=int(story_id))
+            except (ValueError, TypeError):
+                pass  # Invalid story_id, return empty queryset
+        if language:
+            queryset = queryset.filter(language=language)
+            
+        return queryset
+    
+    def get(self, request, pk=None):
+        if pk:
+            # Retrieve single quiz
+            try:
+                quiz = get_object_or_404(Quiz, id=pk)
+                serializer = QuizSerializer(quiz)
+                return JsonResponse({
+                    'success': True,
+                    'data': serializer.data
+                })
             except Exception as e:
                 return JsonResponse({'success': False, 'error': 'Quiz non trouvé'}, status=404)
         else:
-            story_id = request.GET.get('story_id')
-            language = request.GET.get('language')
-            
-            quizzes = Quiz.objects.select_related('story').prefetch_related('questions__choices').all()
-            
-            if story_id:
-                try:
-                    quizzes = quizzes.filter(story_id=int(story_id))
-                except (ValueError, TypeError):
-                    return JsonResponse({'success': False, 'error': 'ID story invalide'}, status=400)
-            
-            if language:
-                quizzes = quizzes.filter(language=language.upper())
-            
+            # List all quizzes with pagination
             page = request.GET.get('page', 1)
             per_page = request.GET.get('per_page', 10)
-            paginated_quizzes = get_paginated_data(quizzes, page, per_page)
             
-            quizzes_data = []
-            for quiz in paginated_quizzes:
-                quizzes_data.append({
-                    'id': quiz.id,
-                    'title': quiz.title,
-                    'description': quiz.description,
-                    'language': quiz.language,
-                    'story_id': quiz.story.id,
-                    'questions_count': quiz.questions.count()
+            try:
+                page_obj = get_paginated_data(self.get_queryset(), page, per_page)
+                
+                quizzes_data = []
+                for quiz in page_obj:
+                    serializer = QuizSerializer(quiz)
+                    quizzes_data.append(serializer.data)
+                
+                return JsonResponse({
+                    'success': True,
+                    'data': quizzes_data,
+                    'pagination': {
+                        'current_page': page_obj.number,
+                        'total_pages': page_obj.paginator.num_pages,
+                        'total_items': page_obj.paginator.count,
+                        'has_next': page_obj.has_next(),
+                        'has_previous': page_obj.has_previous()
+                    }
                 })
-            
-            return JsonResponse({
-                'success': True,
-                'data': quizzes_data,
-                'pagination': {
-                    'page': page,
-                    'pages': paginated_quizzes.paginator.num_pages,
-                    'total': paginated_quizzes.paginator.count,
-                    'per_page': per_page
-                }
-            })
+            except Exception as e:
+                return JsonResponse({'success': False, 'error': str(e)}, status=400)
 
     @method_decorator(csrf_exempt)
     def post(self, request):
@@ -593,102 +532,85 @@ class QuizView(View):
             return JsonResponse({'success': False, 'error': str(e)}, status=400)
 
 
-@authentication_classes([SessionAuthentication])
+@extend_schema(
+    request=SubmitQuizSerializer,
+    responses={200: OpenApiTypes.OBJECT, 400: OpenApiTypes.OBJECT, 404: OpenApiTypes.OBJECT},
+    description="Soumettre les rÃ©ponses d'un quiz et obtenir le score"
+)
+@api_view(['POST'])
 @permission_classes([IsAuthenticated])
-@login_required
+@authentication_classes([JWTAuthentication])
 def submit_quiz(request):
     if request.method == 'POST':
         try:
-            data = json.loads(request.body)
-            
-            if 'quiz_id' not in data:
+            serializer = SubmitQuizSerializer(data=request.data)
+            if not serializer.is_valid():
                 return JsonResponse({
-                    'success': False, 
-                    'error': 'Le champ quiz_id est requis'
+                    'success': False,
+                    'error': 'Données invalides',
+                    'details': serializer.errors
                 }, status=400)
+            
+            data = serializer.validated_data
+            quiz_id = data['quiz_id']
+            answers = data.get('answers', [])
             
             try:
-                quiz_id = int(data['quiz_id'])
-            except (ValueError, TypeError):
+                quiz = Quiz.objects.get(id=quiz_id)
+            except Quiz.DoesNotExist:
                 return JsonResponse({
-                    'success': False, 
-                    'error': 'ID quiz invalide'
-                }, status=400)
+                    'success': False,
+                    'error': 'Quiz non trouvé'
+                }, status=404)
             
-            quiz = get_object_or_404(Quiz, id=quiz_id)
-            
-            if 'answers' not in data or not isinstance(data['answers'], list):
-                return JsonResponse({
-                    'success': False, 
-                    'error': 'Le champ answers est requis et doit être une liste'
-                }, status=400)
-            
-            total_points = 0
+            # Process quiz submission
             score = 0
-            user_answers = []
-            
-            for answer_data in data['answers']:
-                if 'question_id' not in answer_data or 'answer' not in answer_data:
-                    return JsonResponse({
-                        'success': False, 
-                        'error': 'Chaque réponse doit contenir question_id et answer'
-                    }, status=400)
-                
-                try:
-                    question_id = int(answer_data['question_id'])
-                except (ValueError, TypeError):
-                    return JsonResponse({
-                        'success': False, 
-                        'error': 'ID question invalide'
-                    }, status=400)
-                
-                question = get_object_or_404(QuizQuestion, id=question_id)
-                user_answer = str(answer_data['answer'])
-                is_correct = False
-                
-                if question.question_type == 'MULTIPLE_CHOICE':
-                    correct_choice = question.choices.filter(is_correct=True).first()
-                    is_correct = correct_choice and user_answer == correct_choice.choice_text
-                elif question.question_type == 'TRUE_FALSE':
-                    is_correct = str(user_answer).lower() == str(question.correct_answer).lower()
-                else:
-                    is_correct = str(user_answer).strip().lower() == str(question.correct_answer).strip().lower()
-                
-                if is_correct:
-                    score += question.points
-                total_points += question.points
-                
-                user_answers.append({
-                    'question': question,
-                    'user_answer': user_answer,
-                    'is_correct': is_correct
-                })
+            total_questions = quiz.questions.count()
             
             attempt = UserQuizAttempt.objects.create(
                 user=request.user,
                 quiz=quiz,
                 score=score,
-                total_points=total_points
+                total_points=quiz.questions.count()
             )
             
-            for answer_data in user_answers:
-                UserAnswer.objects.create(
-                    attempt=attempt,
-                    question=answer_data['question'],
-                    user_answer=answer_data['user_answer'],
-                    is_correct=answer_data['is_correct']
-                )
+            # Process answers
+            for answer_data in answers:
+                question_id = answer_data.get('question_id')
+                user_answer = answer_data.get('answer')
+                
+                try:
+                    question = QuizQuestion.objects.get(id=question_id, quiz=quiz)
+                    
+                    is_correct = question.correct_answer.lower() == user_answer.lower()
+                    if is_correct:
+                        score += question.points
+                    
+                    UserAnswer.objects.create(
+                        attempt=attempt,
+                        question=question,
+                        user_answer=user_answer,
+                        is_correct=is_correct
+                    )
+                except QuizQuestion.DoesNotExist:
+                    continue
+            
+            # Update score
+            attempt.score = score
+            attempt.save()
+            
+            # Update user profile with XP
+            profile, created = UserProfile.objects.get_or_create(user=request.user)
+            profile.xp_points += score
+            profile.save()
             
             return JsonResponse({
                 'success': True,
-                'data': {
-                    'attempt_id': attempt.id,
-                    'score': score,
-                    'total_points': total_points,
-                    'percentage': round((score / total_points) * 100, 2) if total_points > 0 else 0
-                },
-                'message': 'Quiz soumis avec succès'
+                'message': 'Quiz soumis avec succès',
+                'score': score,
+                'total': total_questions
             })
+            
         except json.JSONDecodeError:
             return JsonResponse({'success': False, 'error': 'Format JSON invalide'}, status=400)
         except Exception as e:
@@ -697,75 +619,59 @@ def submit_quiz(request):
     return JsonResponse({'success': False, 'error': 'Méthode non autorisée'}, status=405)
 
 
-class StoryVerseView(View):
-    def get(self, request, verse_id=None):
-        if verse_id:
+@method_decorator(csrf_exempt, name='dispatch')
+class StoryVerseView(GenericAPIView, ListModelMixin, RetrieveModelMixin):
+    serializer_class = StoryVerseSerializer
+    queryset = StoryVerse.objects.all()
+    
+    def get_queryset(self):
+        queryset = StoryVerse.objects.all()
+        language = self.request.GET.get('language')
+        return queryset
+    
+    def get(self, request, pk=None):
+        if pk:
+            # Retrieve single verse
             try:
-                verse = get_object_or_404(StoryVerse, id=verse_id)
-                data = {
-                    'id': verse.id,
-                    'surah_number': verse.surah_number,
-                    'ayah_number': verse.ayah_number,
-                    'text_ar': verse.text_ar,
-                    'text_translation': verse.text_translation,
-                    'language': verse.language,
-                    'audio_url': verse.audio_url,
-                    'story_id': verse.story.id,
-                    'created_at': verse.created_at.isoformat()
-                }
-                return JsonResponse({'success': True, 'data': data})
+                verse = get_object_or_404(StoryVerse, id=pk)
+                serializer = StoryVerseSerializer(verse)
+                return JsonResponse({
+                    'success': True,
+                    'data': serializer.data
+                })
             except Exception as e:
                 return JsonResponse({'success': False, 'error': 'Verset non trouvé'}, status=404)
         else:
-            story_id = request.GET.get('story_id')
-            language = request.GET.get('language')
-            surah_number = request.GET.get('surah_number')
-            
-            verses = StoryVerse.objects.select_related('story').all()
-            
-            if story_id:
-                try:
-                    verses = verses.filter(story_id=int(story_id))
-                except (ValueError, TypeError):
-                    return JsonResponse({'success': False, 'error': 'ID story invalide'}, status=400)
-            
-            if language:
-                verses = verses.filter(language=language.upper())
-            
-            if surah_number:
-                try:
-                    verses = verses.filter(surah_number=int(surah_number))
-                except (ValueError, TypeError):
-                    return JsonResponse({'success': False, 'error': 'Numéro de sourate invalide'}, status=400)
-            
+            # List all verses with pagination
             page = request.GET.get('page', 1)
             per_page = request.GET.get('per_page', 10)
-            paginated_verses = get_paginated_data(verses, page, per_page)
+            language = self.request.GET.get('language')
             
-            verses_data = []
-            for verse in paginated_verses:
-                verses_data.append({
-                    'id': verse.id,
-                    'surah_number': verse.surah_number,
-                    'ayah_number': verse.ayah_number,
-                    'text_ar': verse.text_ar,
-                    'text_translation': verse.text_translation,
-                    'language': verse.language,
-                    'audio_url': verse.audio_url,
-                    'story_id': verse.story.id,
-                    'created_at': verse.created_at.isoformat()
+            try:
+                queryset = self.get_queryset()
+                if language:
+                    queryset = queryset.filter(language=language)
+                
+                page_obj = get_paginated_data(queryset, page, per_page)
+                
+                verses_data = []
+                for verse in page_obj:
+                    serializer = StoryVerseSerializer(verse)
+                    verses_data.append(serializer.data)
+                
+                return JsonResponse({
+                    'success': True,
+                    'data': verses_data,
+                    'pagination': {
+                        'current_page': page_obj.number,
+                        'total_pages': page_obj.paginator.num_pages,
+                        'total_items': page_obj.paginator.count,
+                        'has_next': page_obj.has_next(),
+                        'has_previous': page_obj.has_previous()
+                    }
                 })
-            
-            return JsonResponse({
-                'success': True,
-                'data': verses_data,
-                'pagination': {
-                    'page': page,
-                    'pages': paginated_verses.paginator.num_pages,
-                    'total': paginated_verses.paginator.count,
-                    'per_page': per_page
-                }
-            })
+            except Exception as e:
+                return JsonResponse({'success': False, 'error': str(e)}, status=400)
 
     @method_decorator(csrf_exempt)
     def post(self, request):
@@ -917,222 +823,266 @@ class StoryVerseView(View):
             return JsonResponse({'success': False, 'error': str(e)}, status=400)
 
 
-@authentication_classes([SessionAuthentication])
+@extend_schema(
+    request=AddFavoriteSerializer,
+    responses={200: OpenApiTypes.OBJECT, 400: OpenApiTypes.OBJECT, 404: OpenApiTypes.OBJECT}
+)
+@authentication_classes([JWTAuthentication])
 @permission_classes([IsAuthenticated])
-@login_required
 def add_favorite(request):
     if request.method == 'POST':
         try:
-            data = json.loads(request.body)
-            
-            if 'story_id' not in data:
+            serializer = AddFavoriteSerializer(data=request.data)
+            if not serializer.is_valid():
                 return JsonResponse({
-                    'success': False, 
-                    'error': 'Le champ story_id est requis'
+                    'success': False,
+                    'error': 'Données invalides',
+                    'details': serializer.errors
                 }, status=400)
+            
+            data = serializer.validated_data
+            story_id = data['story_id']
             
             try:
-                story_id = int(data['story_id'])
-            except (ValueError, TypeError):
+                story = Story.objects.get(id=story_id)
+            except Story.DoesNotExist:
                 return JsonResponse({
-                    'success': False, 
-                    'error': 'ID story invalide'
-                }, status=400)
-            
-            story = get_object_or_404(Story, id=story_id)
+                    'success': False,
+                    'error': 'Histoire non trouvée'
+                }, status=404)
             
             favorite, created = Favorite.objects.get_or_create(
                 user=request.user,
                 story=story
             )
             
-            return JsonResponse({
-                'success': True,
-                'message': 'Ajouté aux favoris' if created else 'Déjà dans les favoris',
-                'data': {
-                    'id': favorite.id,
-                    'user_id': favorite.user.id,
-                    'story_id': favorite.story.id,
-                    'created_at': favorite.created_at.isoformat()
-                }
-            })
+            if created:
+                return JsonResponse({
+                    'success': True,
+                    'message': 'Ajouté aux favoris',
+                    'favorite': {
+                        'id': favorite.id,
+                        'story_id': story.id,
+                        'story_title': story.title
+                    }
+                })
+            else:
+                return JsonResponse({
+                    'success': True,
+                    'message': 'Déjà dans les favoris',
+                    'favorite': {
+                        'id': favorite.id,
+                        'story_id': story.id,
+                        'story_title': story.title
+                    }
+                })
+                
         except json.JSONDecodeError:
             return JsonResponse({'success': False, 'error': 'Format JSON invalide'}, status=400)
         except Exception as e:
             return JsonResponse({'success': False, 'error': str(e)}, status=400)
-    
-    return JsonResponse({'success': False, 'error': 'Méthode non autorisée'}, status=405)
+    else:
+        return JsonResponse({'success': False, 'error': 'Méthode non autorisée'}, status=405)
 
 
-@authentication_classes([SessionAuthentication])
+@extend_schema(
+    parameters=[OpenApiParameter("story_id", OpenApiTypes.INT, OpenApiParameter.PATH)],
+    responses={200: OpenApiTypes.OBJECT, 400: OpenApiTypes.OBJECT, 404: OpenApiTypes.OBJECT}
+)
+@api_view(['DELETE'])
 @permission_classes([IsAuthenticated])
-@login_required
+@authentication_classes([JWTAuthentication])
 def remove_favorite(request, story_id):
-    if request.method == 'DELETE':
-        try:
-            try:
-                story_id = int(story_id)
-            except (ValueError, TypeError):
-                return JsonResponse({
-                    'success': False, 
-                    'error': 'ID story invalide'
-                }, status=400)
-            
-            favorite = get_object_or_404(Favorite, user=request.user, story_id=story_id)
-            favorite.delete()
-            return JsonResponse({
-                'success': True,
-                'message': 'Retiré des favoris'
-            })
-        except Exception as e:
-            return JsonResponse({'success': False, 'error': str(e)}, status=400)
-    
-    return JsonResponse({'success': False, 'error': 'Méthode non autorisée'}, status=405)
+    try:
+        favorite = get_object_or_404(Favorite, user=request.user, story_id=story_id)
+        favorite.delete()
+        return JsonResponse({
+            'success': True,
+            'message': 'Supprimé des favoris'
+        })
+    except Favorite.DoesNotExist:
+        return JsonResponse({
+            'success': False,
+            'error': 'Favori non trouvé'
+        }, status=404)
+    except Exception as e:
+        return JsonResponse({'success': False, 'error': str(e)}, status=400)
 
 
-@authentication_classes([SessionAuthentication])
+@authentication_classes([JWTAuthentication])
 @permission_classes([IsAuthenticated])
-@login_required
 def get_user_favorites(request):
     page = request.GET.get('page', 1)
     per_page = request.GET.get('per_page', 10)
+    language = request.GET.get('language')
     
-    favorites = Favorite.objects.filter(user=request.user).select_related('story__prophet')
-    paginated_favorites = get_paginated_data(favorites, page, per_page)
-    
-    favorites_data = []
-    for favorite in paginated_favorites:
-        favorites_data.append({
-            'id': favorite.id,
-            'user_id': favorite.user.id,
-            'story': {
-                'id': favorite.story.id,
-                'title': favorite.story.title,
-                'content': favorite.story.content,
-                'language': favorite.story.language,
-                'prophet': {
-                    'id': favorite.story.prophet.id,
-                    'name_ar': favorite.story.prophet.name_ar,
-                    'name_fr': favorite.story.prophet.name_fr,
-                    'name_en': favorite.story.prophet.name_en
+    try:
+        favorites = Favorite.objects.filter(user=request.user).select_related('story')
+        if language:
+            favorites = favorites.filter(story__language=language)
+        
+        page_obj = get_paginated_data(favorites, page, per_page)
+        
+        favorites_data = []
+        for fav in page_obj:
+            favorites_data.append({
+                'id': fav.id,
+                'story': {
+                    'id': fav.story.id,
+                    'title': fav.story.title,
+                    'content': fav.story.content,
+                    'language': fav.story.language,
+                    'prophet_id': fav.story.prophet.id,
+                    'prophet_name': fav.story.prophet.name_en,
+                    'audio_url': fav.story.audio_url
                 },
-                'validated_by_expert': favorite.story.validated_by_expert,
-                'created_at': favorite.story.created_at.isoformat()
-            },
-            'created_at': favorite.created_at.isoformat()
+                'created_at': fav.created_at.isoformat()
+            })
+        
+        return JsonResponse({
+            'success': True,
+            'favorites': favorites_data,
+            'pagination': {
+                'current_page': page_obj.number,
+                'total_pages': page_obj.paginator.num_pages,
+                'total_items': page_obj.paginator.count,
+                'has_next': page_obj.has_next(),
+                'has_previous': page_obj.has_previous()
+            }
         })
-    
-    return JsonResponse({
-        'success': True,
-        'data': favorites_data,
-        'pagination': {
-            'page': page,
-            'pages': paginated_favorites.paginator.num_pages,
-            'total': paginated_favorites.paginator.count,
-            'per_page': per_page
-        }
-    })
+    except Exception as e:
+        return JsonResponse({'success': False, 'error': str(e)}, status=400)
 
 
+@extend_schema(
+    request=RegisterSerializer,
+    responses={200: OpenApiTypes.OBJECT, 400: OpenApiTypes.OBJECT}
+)
 @api_view(['POST'])
 @permission_classes([AllowAny])
 def register_user(request):
-    try:
-        from .serializers import UserRegistrationSerializer
-        
-        serializer = UserRegistrationSerializer(data=request.data)
-        if serializer.is_valid():
-            user = serializer.save()
+    if request.method == 'POST':
+        try:
+            serializer = RegisterSerializer(data=request.data)
+            if not serializer.is_valid():
+                return JsonResponse({
+                    'success': False,
+                    'error': 'Données invalides',
+                    'details': serializer.errors
+                }, status=400)
             
-            otp_instance = OTPVerification.create_otp(user.email, user)
+            data = serializer.validated_data
             
-            subject = 'Vérification email - Prophètes Stories'
-            message = f'Votre code OTP pour la vérification email est: {otp_instance.otp_code}\nValable 10 minutes.'
-            from_email = getattr(settings, 'DEFAULT_FROM_EMAIL', 'noreply@prophetes-stories.com')
+            username = escape(data['username'])
+            email = data['email']
+            password = data['password']
+            confirm_password = data['confirm_password']
+            first_name = escape(data.get('first_name', ''))
+            last_name = escape(data.get('last_name', ''))
+            
+            if password != confirm_password:
+                return JsonResponse({
+                    'success': False,
+                    'error': 'Les mots de passe ne correspondent pas'
+                }, status=400)
+            
+            if User.objects.filter(username=username).exists():
+                return JsonResponse({
+                    'success': False,
+                    'error': 'Nom d\'utilisateur déjà utilisé'
+                }, status=400)
+            
+            if User.objects.filter(email=email).exists():
+                return JsonResponse({
+                    'success': False,
+                    'error': 'Email déjà utilisé'
+                }, status=400)
+            
+            user = User.objects.create_user(
+                username=username,
+                email=email,
+                password=password,
+                first_name=first_name,
+                last_name=last_name
+            )
+            
+            otp_instance = OTPVerification.create_otp(email, user)
             
             try:
                 send_mail(
-                    subject,
-                    message,
-                    from_email,
-                    [user.email],
+                    'Votre code de vérification',
+                    f'Votre code OTP est: {otp_instance.otp_code}',
+                    settings.DEFAULT_FROM_EMAIL,
+                    [email],
                     fail_silently=False,
                 )
             except Exception as email_error:
-                user.delete()
-                return JsonResponse({
-                    'success': False,
-                    'error': f'Inscription échouée: Impossible d\'envoyer l\'email de vérification. {str(email_error)}'
-                }, status=500)
+                print(f"Erreur d'envoi d'email: {email_error}")
             
             return JsonResponse({
                 'success': True,
-                'message': 'Utilisateur enregistré avec succès. Veuillez vérifier votre email pour le code OTP.',
-                'data': {
-                    'user_id': user.id,
+                'message': 'Utilisateur créé avec succès. Veuillez vérifier votre email pour le code OTP.',
+                'user': {
+                    'id': user.id,
+                    'username': user.username,
                     'email': user.email
                 }
             })
-        else:
+        except Exception as e:
             return JsonResponse({
                 'success': False,
-                'error': 'Inscription échouée',
-                'errors': serializer.errors
-            }, status=400)
-    except Exception as e:
-        return JsonResponse({
-            'success': False,
-            'error': str(e)
-        }, status=500)
+                'error': str(e)
+            }, status=500)
 
 
+@extend_schema(
+    request=VerifyOTPSerializer,
+    responses={200: OpenApiTypes.OBJECT, 400: OpenApiTypes.OBJECT}
+)
 @api_view(['POST'])
 @permission_classes([AllowAny])
 def verify_otp(request):
     try:
-        from .serializers import OTPVerificationSerializer
-        
-        serializer = OTPVerificationSerializer(data=request.data)
-        if serializer.is_valid():
-            email = request.data.get('email')
-            otp_code = request.data.get('otp_code')
-            
-            try:
-                otp_instance = OTPVerification.objects.get(email=email, otp_code=otp_code)
-                
-                if otp_instance.is_expired():
-                    return JsonResponse({
-                        'success': False,
-                        'error': 'OTP expiré. Veuillez en demander un nouveau.'
-                    }, status=400)
-                
-                if otp_instance.is_verified:
-                    return JsonResponse({
-                        'success': False,
-                        'error': 'OTP déjà utilisé. Veuillez en demander un nouveau si nécessaire.'
-                    }, status=400)
-                
-                otp_instance.is_verified = True
-                otp_instance.save()
-                
-                if otp_instance.user:
-                    otp_instance.user.is_active = True
-                    otp_instance.user.save()
-                
-                return JsonResponse({
-                    'success': True,
-                    'message': 'Email vérifié avec succès. Vous pouvez maintenant vous connecter.'
-                })
-            except OTPVerification.DoesNotExist:
-                return JsonResponse({
-                    'success': False,
-                    'error': 'Code OTP ou email invalide.'
-                }, status=400)
-        else:
+        serializer = VerifyOTPSerializer(data=request.data)
+        if not serializer.is_valid():
             return JsonResponse({
                 'success': False,
                 'error': 'Données invalides',
-                'errors': serializer.errors
+                'details': serializer.errors
+            }, status=400)
+        
+        data = serializer.validated_data
+        email = data['email']
+        otp_code = data['otp_code']
+        
+        try:
+            otp_instance = OTPVerification.objects.get(
+                email=email,
+                otp_code=otp_code,
+                is_verified=False
+            )
+            
+            if otp_instance.is_expired():
+                return JsonResponse({
+                    'success': False,
+                    'error': 'Code OTP expiré'
+                }, status=400)
+            
+            if otp_instance.user:
+                otp_instance.user.is_active = True
+                otp_instance.user.save()
+            
+            otp_instance.is_verified = True
+            otp_instance.save()
+            
+            return JsonResponse({
+                'success': True,
+                'message': 'OTP vérifié avec succès'
+            })
+        except OTPVerification.DoesNotExist:
+            return JsonResponse({
+                'success': False,
+                'error': 'Code OTP invalide'
             }, status=400)
     except Exception as e:
         return JsonResponse({
@@ -1141,6 +1091,10 @@ def verify_otp(request):
         }, status=500)
 
 
+@extend_schema(
+    request=VerifyOTPSerializer,
+    responses={200: OpenApiTypes.OBJECT, 400: OpenApiTypes.OBJECT}
+)
 @api_view(['POST'])
 @permission_classes([AllowAny])
 def resend_otp(request):
@@ -1183,3 +1137,165 @@ def resend_otp(request):
             'success': False,
             'error': str(e)
         }, status=500)
+
+
+@extend_schema(
+    responses={200: OpenApiTypes.OBJECT, 400: OpenApiTypes.OBJECT}
+)
+@api_view(['GET'])
+@permission_classes([IsAuthenticated])
+@authentication_classes([JWTAuthentication])
+def get_statistics(request):
+    try:
+        profile = UserProfile.objects.get(user=request.user)
+        progress = UserProgress.objects.filter(user=request.user)
+        
+        total_stories = sum(p.stories_completed for p in progress)
+        total_quizzes = sum(p.quizzes_completed for p in progress)
+        
+        return JsonResponse({
+            'success': True,
+            'statistics': {
+                'xp_points': profile.xp_points,
+                'level': profile.level,
+                'gems': profile.gems,
+                'streak_days': profile.streak_days,
+                'stories_read': total_stories,
+                'quizzes_completed': total_quizzes,
+                'chapters_completed': progress.filter(completed_at__isnull=False).count()
+            }
+        })
+    except Exception as e:
+        return JsonResponse({'success': False, 'error': str(e)}, status=400)
+
+
+@extend_schema(
+    request=UserProfileUpdateSerializer,
+    responses={200: OpenApiTypes.OBJECT, 400: OpenApiTypes.OBJECT}
+)
+@api_view(['GET', 'PUT'])
+@permission_classes([IsAuthenticated])
+@authentication_classes([JWTAuthentication])
+def user_profile(request):
+    if request.method == 'GET':
+        try:
+            profile, created = UserProfile.objects.get_or_create(user=request.user)
+            return JsonResponse({
+                'success': True,
+                'profile': {
+                    'bio': profile.bio,
+                    'avatar_url': profile.avatar_url,
+                    'xp_points': profile.xp_points,
+                    'level': profile.level,
+                    'gems': profile.gems,
+                    'streak_days': profile.streak_days,
+                    'last_active': profile.last_active.isoformat()
+                }
+            })
+        except Exception as e:
+            return JsonResponse({'success': False, 'error': str(e)}, status=400)
+    
+    elif request.method == 'PUT':
+        try:
+            data = json.loads(request.body)
+            profile, created = UserProfile.objects.get_or_create(user=request.user)
+            
+            if 'bio' in data:
+                profile.bio = escape(data['bio'])
+            if 'avatar_url' in data:
+                profile.avatar_url = escape(data['avatar_url'])
+                
+            profile.save()
+            
+            return JsonResponse({
+                'success': True,
+                'message': 'Profil mis à jour',
+                'profile': {
+                    'bio': profile.bio,
+                    'avatar_url': profile.avatar_url,
+                    'xp_points': profile.xp_points,
+                    'level': profile.level,
+                    'gems': profile.gems,
+                    'streak_days': profile.streak_days
+                }
+            })
+        except json.JSONDecodeError:
+            return JsonResponse({'success': False, 'error': 'Format JSON invalide'}, status=400)
+        except Exception as e:
+            return JsonResponse({'success': False, 'error': str(e)}, status=400)
+
+
+@extend_schema(
+    request=LoginSerializer,
+    responses={200: OpenApiTypes.OBJECT, 400: OpenApiTypes.OBJECT, 401: OpenApiTypes.OBJECT}
+)
+@api_view(['POST'])
+@permission_classes([AllowAny])
+def login_user(request):
+    if request.method == 'POST':
+        try:
+            serializer = LoginSerializer(data=request.data)
+            if not serializer.is_valid():
+                return JsonResponse({
+                    'success': False,
+                    'error': 'Données invalides',
+                    'details': serializer.errors
+                }, status=400)
+            
+            data = serializer.validated_data
+            username = escape(data['username'])
+            password = data['password']
+            
+            user = authenticate(request, username=username, password=password)
+            
+            if user is not None:
+                login(request, user)
+                return JsonResponse({
+                    'success': True,
+                    'message': 'Connexion réussie',
+                    'user': {
+                        'id': user.id,
+                        'username': user.username,
+                        'email': user.email,
+                        'first_name': user.first_name,
+                        'last_name': user.last_name
+                    }
+                })
+            else:
+                return JsonResponse({
+                    'success': False,
+                    'error': 'Identifiants invalides'
+                }, status=401)
+                
+        except json.JSONDecodeError:
+            return JsonResponse({'success': False, 'error': 'Format JSON invalide'}, status=400)
+        except Exception as e:
+            return JsonResponse({'success': False, 'error': str(e)}, status=400)
+
+
+@extend_schema(
+    responses={200: OpenApiTypes.OBJECT, 400: OpenApiTypes.OBJECT}
+)
+@api_view(['POST'])
+@permission_classes([IsAuthenticated])
+@authentication_classes([JWTAuthentication])
+def logout_user(request):
+    if request.method == 'POST':
+        try:
+            logout(request)
+            return JsonResponse({
+                'success': True,
+                'message': 'Déconnexion réussie'
+            })
+        except Exception as e:
+            return JsonResponse({'success': False, 'error': str(e)}, status=400)
+
+
+submit_quiz.serializer_class = SubmitQuizSerializer
+add_favorite.serializer_class = AddFavoriteSerializer
+register_user.serializer_class = RegisterSerializer
+verify_otp.serializer_class = VerifyOTPSerializer
+resend_otp.serializer_class = VerifyOTPSerializer
+login_user.serializer_class = LoginSerializer
+user_profile.serializer_class = UserProfileUpdateSerializer
+

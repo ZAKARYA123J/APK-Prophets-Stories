@@ -1,0 +1,1561 @@
+openapi: 3.0.3
+info:
+  title: Prophets Stories API
+  version: 1.0.0
+  description: API for the Prophets Stories application with interactive stories and
+    quizzes
+paths:
+  /api/favorites/{story_id}/:
+    delete:
+      operationId: favorites_destroy
+      description: Supprimer une histoire des favoris
+      parameters:
+      - in: path
+        name: story_id
+        schema:
+          type: integer
+        description: ID de l'histoire à supprimer des favoris
+        required: true
+      tags:
+      - favorites
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/login/:
+    post:
+      operationId: login_create
+      description: Authentifier un utilisateur
+      tags:
+      - login
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+        '401':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/logout/:
+    post:
+      operationId: logout_create
+      description: Déconnecter l'utilisateur
+      tags:
+      - logout
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/profile/:
+    get:
+      operationId: profile_retrieve
+      description: Obtenir ou mettre à jour le profil utilisateur
+      tags:
+      - profile
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+    put:
+      operationId: profile_update
+      description: Obtenir ou mettre à jour le profil utilisateur
+      tags:
+      - profile
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserProfileUpdateRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/UserProfileUpdateRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/UserProfileUpdateRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/profile/update/:
+    get:
+      operationId: profile_update_retrieve
+      description: Obtenir ou mettre à jour le profil utilisateur
+      tags:
+      - profile
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+    put:
+      operationId: profile_update_update
+      description: Obtenir ou mettre à jour le profil utilisateur
+      tags:
+      - profile
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserProfileUpdateRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/UserProfileUpdateRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/UserProfileUpdateRequest'
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/prophets/:
+    get:
+      operationId: prophets_list
+      tags:
+      - prophets
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Prophet'
+          description: ''
+    post:
+      operationId: prophets_create
+      tags:
+      - prophets
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProphetRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ProphetRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ProphetRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Prophet'
+          description: ''
+    put:
+      operationId: prophets_update
+      tags:
+      - prophets
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProphetRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ProphetRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ProphetRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Prophet'
+          description: ''
+    delete:
+      operationId: prophets_destroy
+      tags:
+      - prophets
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/prophets/{prophet_id}/:
+    get:
+      operationId: prophets_list_2
+      parameters:
+      - in: path
+        name: prophet_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - prophets
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Prophet'
+          description: ''
+    post:
+      operationId: prophets_create_2
+      parameters:
+      - in: path
+        name: prophet_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - prophets
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProphetRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ProphetRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ProphetRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Prophet'
+          description: ''
+    put:
+      operationId: prophets_update_2
+      parameters:
+      - in: path
+        name: prophet_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - prophets
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProphetRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ProphetRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ProphetRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Prophet'
+          description: ''
+    delete:
+      operationId: prophets_destroy_2
+      parameters:
+      - in: path
+        name: prophet_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - prophets
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/quizzes/:
+    get:
+      operationId: quizzes_list
+      tags:
+      - quizzes
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Quiz'
+          description: ''
+    post:
+      operationId: quizzes_create
+      tags:
+      - quizzes
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/QuizRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/QuizRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/QuizRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Quiz'
+          description: ''
+  /api/quizzes/{quiz_id}/:
+    get:
+      operationId: quizzes_list_2
+      parameters:
+      - in: path
+        name: quiz_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - quizzes
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Quiz'
+          description: ''
+    post:
+      operationId: quizzes_create_2
+      parameters:
+      - in: path
+        name: quiz_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - quizzes
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/QuizRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/QuizRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/QuizRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Quiz'
+          description: ''
+  /api/quizzes/submit/:
+    post:
+      operationId: quizzes_submit_create
+      description: Soumettre les réponses d'un quiz et obtenir le score
+      tags:
+      - quizzes
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SubmitQuizRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SubmitQuizRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SubmitQuizRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+        '404':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/register/:
+    post:
+      operationId: register_create
+      description: Enregistrer un nouvel utilisateur
+      tags:
+      - register
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/resend-otp/:
+    post:
+      operationId: resend_otp_create
+      description: Renvoyer le code OTP à l'utilisateur
+      tags:
+      - resend-otp
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VerifyOTPRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/VerifyOTPRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/VerifyOTPRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/statistics/:
+    get:
+      operationId: statistics_retrieve
+      description: Obtenir les statistiques de l'utilisateur
+      tags:
+      - statistics
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/stories/:
+    get:
+      operationId: stories_list
+      tags:
+      - stories
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Story'
+          description: ''
+    post:
+      operationId: stories_create
+      tags:
+      - stories
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StoryRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/StoryRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/StoryRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Story'
+          description: ''
+    put:
+      operationId: stories_update
+      tags:
+      - stories
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StoryRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/StoryRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/StoryRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Story'
+          description: ''
+    delete:
+      operationId: stories_destroy
+      tags:
+      - stories
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/stories/{story_id}/:
+    get:
+      operationId: stories_list_2
+      parameters:
+      - in: path
+        name: story_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - stories
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Story'
+          description: ''
+    post:
+      operationId: stories_create_2
+      parameters:
+      - in: path
+        name: story_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - stories
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StoryRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/StoryRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/StoryRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Story'
+          description: ''
+    put:
+      operationId: stories_update_2
+      parameters:
+      - in: path
+        name: story_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - stories
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StoryRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/StoryRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/StoryRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Story'
+          description: ''
+    delete:
+      operationId: stories_destroy_2
+      parameters:
+      - in: path
+        name: story_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - stories
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/story-verses/:
+    get:
+      operationId: story_verses_list
+      tags:
+      - story-verses
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/StoryVerse'
+          description: ''
+    post:
+      operationId: story_verses_create
+      tags:
+      - story-verses
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StoryVerseRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/StoryVerseRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/StoryVerseRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StoryVerse'
+          description: ''
+    put:
+      operationId: story_verses_update
+      tags:
+      - story-verses
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StoryVerseRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/StoryVerseRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/StoryVerseRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StoryVerse'
+          description: ''
+    delete:
+      operationId: story_verses_destroy
+      tags:
+      - story-verses
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/story-verses/{verse_id}/:
+    get:
+      operationId: story_verses_list_2
+      parameters:
+      - in: path
+        name: verse_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - story-verses
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/StoryVerse'
+          description: ''
+    post:
+      operationId: story_verses_create_2
+      parameters:
+      - in: path
+        name: verse_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - story-verses
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StoryVerseRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/StoryVerseRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/StoryVerseRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StoryVerse'
+          description: ''
+    put:
+      operationId: story_verses_update_2
+      parameters:
+      - in: path
+        name: verse_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - story-verses
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StoryVerseRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/StoryVerseRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/StoryVerseRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StoryVerse'
+          description: ''
+    delete:
+      operationId: story_verses_destroy_2
+      parameters:
+      - in: path
+        name: verse_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - story-verses
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/token/:
+    post:
+      operationId: token_create
+      description: |-
+        Takes a set of user credentials and returns an access and refresh JSON web
+        token pair to prove the authentication of those credentials.
+      tags:
+      - token
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TokenObtainPairRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TokenObtainPairRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TokenObtainPairRequest'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenObtainPair'
+          description: ''
+  /api/token/refresh/:
+    post:
+      operationId: token_refresh_create
+      description: |-
+        Takes a refresh type JSON web token and returns an access type JSON web
+        token if the refresh token is valid.
+      tags:
+      - token
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TokenRefreshRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TokenRefreshRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TokenRefreshRequest'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenRefresh'
+          description: ''
+  /api/verify-otp/:
+    post:
+      operationId: verify_otp_create
+      description: Vérifier le code OTP pour la validation de l'utilisateur
+      tags:
+      - verify-otp
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VerifyOTPRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/VerifyOTPRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/VerifyOTPRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+components:
+  schemas:
+    LanguageEnum:
+      enum:
+      - AR
+      - FR
+      - EN
+      type: string
+      description: |-
+        * `AR` - Arabic
+        * `FR` - French
+        * `EN` - English
+    LoginRequest:
+      type: object
+      properties:
+        username:
+          type: string
+          minLength: 1
+        password:
+          type: string
+          minLength: 1
+      required:
+      - password
+      - username
+    Prophet:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name_ar:
+          type: string
+          maxLength: 100
+        name_fr:
+          type: string
+          maxLength: 100
+        name_en:
+          type: string
+          maxLength: 100
+        short_description:
+          type: string
+          maxLength: 1000
+        biography:
+          type: string
+        order:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 1
+          format: int64
+          nullable: true
+        is_validated:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+      required:
+      - id
+      - name_ar
+      - name_en
+      - name_fr
+    ProphetRequest:
+      type: object
+      properties:
+        name_ar:
+          type: string
+          minLength: 1
+          maxLength: 100
+        name_fr:
+          type: string
+          minLength: 1
+          maxLength: 100
+        name_en:
+          type: string
+          minLength: 1
+          maxLength: 100
+        short_description:
+          type: string
+          maxLength: 1000
+        biography:
+          type: string
+        order:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 1
+          format: int64
+          nullable: true
+        is_validated:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+      required:
+      - name_ar
+      - name_en
+      - name_fr
+    QuestionTypeEnum:
+      enum:
+      - MULTIPLE_CHOICE
+      - TRUE_FALSE
+      - SHORT_ANSWER
+      type: string
+      description: |-
+        * `MULTIPLE_CHOICE` - Multiple Choice
+        * `TRUE_FALSE` - True/False
+        * `SHORT_ANSWER` - Short Answer
+    Quiz:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        title:
+          type: string
+          maxLength: 200
+        description:
+          type: string
+        language:
+          $ref: '#/components/schemas/LanguageEnum'
+        story_id:
+          type: integer
+          readOnly: true
+        story_title:
+          type: string
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+        questions:
+          type: array
+          items:
+            $ref: '#/components/schemas/QuizQuestion'
+          readOnly: true
+      required:
+      - id
+      - language
+      - questions
+      - story_id
+      - story_title
+      - title
+    QuizChoice:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        choice_text:
+          type: string
+          maxLength: 500
+        is_correct:
+          type: boolean
+      required:
+      - choice_text
+      - id
+    QuizChoiceRequest:
+      type: object
+      properties:
+        choice_text:
+          type: string
+          minLength: 1
+          maxLength: 500
+        is_correct:
+          type: boolean
+      required:
+      - choice_text
+    QuizQuestion:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        question_text:
+          type: string
+        question_type:
+          $ref: '#/components/schemas/QuestionTypeEnum'
+        correct_answer:
+          type: string
+        explanation:
+          type: string
+        points:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+        choices:
+          type: array
+          items:
+            $ref: '#/components/schemas/QuizChoice'
+          readOnly: true
+      required:
+      - choices
+      - correct_answer
+      - id
+      - question_text
+      - question_type
+    QuizQuestionRequest:
+      type: object
+      properties:
+        question_text:
+          type: string
+          minLength: 1
+        question_type:
+          $ref: '#/components/schemas/QuestionTypeEnum'
+        correct_answer:
+          type: string
+          minLength: 1
+        explanation:
+          type: string
+        points:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+      required:
+      - correct_answer
+      - question_text
+      - question_type
+    QuizRequest:
+      type: object
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 200
+        description:
+          type: string
+        language:
+          $ref: '#/components/schemas/LanguageEnum'
+        created_at:
+          type: string
+          format: date-time
+      required:
+      - language
+      - title
+    RegisterRequest:
+      type: object
+      properties:
+        username:
+          type: string
+          minLength: 1
+          maxLength: 150
+        email:
+          type: string
+          format: email
+          minLength: 1
+        password:
+          type: string
+          writeOnly: true
+          minLength: 1
+        confirm_password:
+          type: string
+          writeOnly: true
+          minLength: 1
+        first_name:
+          type: string
+          minLength: 1
+          maxLength: 150
+        last_name:
+          type: string
+          minLength: 1
+          maxLength: 150
+      required:
+      - confirm_password
+      - email
+      - password
+      - username
+    Story:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        title:
+          type: string
+          maxLength: 200
+        content:
+          type: string
+        language:
+          $ref: '#/components/schemas/LanguageEnum'
+        prophet_id:
+          type: integer
+          readOnly: true
+        prophet_name:
+          type: string
+          readOnly: true
+        validated_by_expert:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+        audio_url:
+          type: string
+          format: uri
+          nullable: true
+          maxLength: 200
+      required:
+      - content
+      - id
+      - language
+      - prophet_id
+      - prophet_name
+      - title
+    StoryRequest:
+      type: object
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 200
+        content:
+          type: string
+          minLength: 1
+        language:
+          $ref: '#/components/schemas/LanguageEnum'
+        validated_by_expert:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+        audio_url:
+          type: string
+          format: uri
+          nullable: true
+          maxLength: 200
+      required:
+      - content
+      - language
+      - title
+    StoryVerse:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        surah_number:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+        ayah_number:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+        text_ar:
+          type: string
+        text_translation:
+          type: string
+        language:
+          $ref: '#/components/schemas/LanguageEnum'
+        audio_url:
+          type: string
+          format: uri
+          nullable: true
+          maxLength: 200
+        story_id:
+          type: integer
+          readOnly: true
+        story_title:
+          type: string
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+      required:
+      - ayah_number
+      - id
+      - language
+      - story_id
+      - story_title
+      - surah_number
+      - text_ar
+      - text_translation
+    StoryVerseRequest:
+      type: object
+      properties:
+        surah_number:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+        ayah_number:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+        text_ar:
+          type: string
+          minLength: 1
+        text_translation:
+          type: string
+          minLength: 1
+        language:
+          $ref: '#/components/schemas/LanguageEnum'
+        audio_url:
+          type: string
+          format: uri
+          nullable: true
+          maxLength: 200
+        created_at:
+          type: string
+          format: date-time
+      required:
+      - ayah_number
+      - language
+      - surah_number
+      - text_ar
+      - text_translation
+    SubmitQuizRequest:
+      type: object
+      properties:
+        quiz_id:
+          type: integer
+        answers:
+          type: array
+          items:
+            type: object
+            additionalProperties:
+              type: string
+              minLength: 1
+      required:
+      - answers
+      - quiz_id
+    TokenObtainPair:
+      type: object
+      properties:
+        access:
+          type: string
+          readOnly: true
+        refresh:
+          type: string
+          readOnly: true
+      required:
+      - access
+      - refresh
+    TokenObtainPairRequest:
+      type: object
+      properties:
+        username:
+          type: string
+          writeOnly: true
+          minLength: 1
+        password:
+          type: string
+          writeOnly: true
+          minLength: 1
+      required:
+      - password
+      - username
+    TokenRefresh:
+      type: object
+      properties:
+        access:
+          type: string
+          readOnly: true
+        refresh:
+          type: string
+      required:
+      - access
+      - refresh
+    TokenRefreshRequest:
+      type: object
+      properties:
+        refresh:
+          type: string
+          minLength: 1
+      required:
+      - refresh
+    UserProfileUpdateRequest:
+      type: object
+      properties:
+        bio:
+          type: string
+        avatar_url:
+          type: string
+          format: uri
+          nullable: true
+          maxLength: 200
+    VerifyOTPRequest:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+          minLength: 1
+        otp_code:
+          type: string
+          minLength: 1
+          maxLength: 6
+      required:
+      - email
+      - otp_code
+  securitySchemes:
+    jwtAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
