@@ -1,5 +1,6 @@
 from rest_framework import serializers
-from .models import Prophet, Story, StoryVerse, Quiz, QuizQuestion, QuizChoice, UserQuizAttempt, UserAnswer, Favorite, OTPVerification, UserProfile, Chapter, UserProgress, Badge, UserBadge, Purchase, ChatMessage, Subscription, FamilyMember, Leaderboard, FriendInvitation, CalendarEvent, Notification, AudioStory
+from django.contrib.auth.password_validation import validate_password
+from .models import Prophet, Story, StoryVerse, Quiz, QuizQuestion, QuizChoice, UserQuizAttempt, UserAnswer, Favorite, OTPVerification, UserProfile, UserPreference, Chapter, UserProgress, Badge, UserBadge, Purchase, ChatMessage, Subscription, FamilyMember, Leaderboard, FriendInvitation, CalendarEvent, Notification, AudioStory, Path
 from django.contrib.auth.models import User
 
 
@@ -169,10 +170,19 @@ class AudioStorySerializer(serializers.ModelSerializer):
 class RegisterSerializer(serializers.Serializer):
     username = serializers.CharField(max_length=150)
     email = serializers.EmailField()
-    password = serializers.CharField(write_only=True)
-    confirm_password = serializers.CharField(write_only=True)
+    password = serializers.CharField(write_only=True, min_length=8)
+    confirm_password = serializers.CharField(write_only=True, min_length=8)
     first_name = serializers.CharField(max_length=150, required=False)
     last_name = serializers.CharField(max_length=150, required=False)
+
+    def validate_password(self, value):
+        validate_password(value)
+        return value
+
+    def validate(self, attrs):
+        if attrs['password'] != attrs['confirm_password']:
+            raise serializers.ValidationError({'confirm_password': 'Les mots de passe ne correspondent pas.'})
+        return attrs
 
 
 class VerifyOTPSerializer(serializers.Serializer):
@@ -202,3 +212,46 @@ class UserProfileUpdateSerializer(serializers.ModelSerializer):
     class Meta:
         model = UserProfile
         fields = ['bio', 'avatar_url']
+
+
+class UserPreferenceSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = UserPreference
+        fields = ['language_app', 'content_difficulty', 'audio_preferred']
+
+
+class PathSerializer(serializers.ModelSerializer):
+    prophet_name = serializers.CharField(source='prophet.name_en', read_only=True)
+    prophet_id = serializers.IntegerField(source='prophet.id', read_only=True)
+
+    class Meta:
+        model = Path
+        fields = ['id', 'prophet_id', 'prophet_name', 'title', 'description', 'order', 'is_active', 'created_at']
+
+
+class PasswordResetRequestSerializer(serializers.Serializer):
+    email = serializers.EmailField()
+
+
+class PasswordResetConfirmSerializer(serializers.Serializer):
+    token = serializers.CharField()
+    new_password = serializers.CharField(write_only=True, min_length=8)
+    confirm_password = serializers.CharField(write_only=True, min_length=8)
+
+    def validate_new_password(self, value):
+        validate_password(value)
+        return value
+
+    def validate(self, attrs):
+        if attrs['new_password'] != attrs['confirm_password']:
+            raise serializers.ValidationError({'confirm_password': 'Les mots de passe ne correspondent pas.'})
+        return attrs
+
+
+class ChatMessageCreateSerializer(serializers.Serializer):
+    message = serializers.CharField()
+
+
+class EarnXPSerializer(serializers.Serializer):
+    amount = serializers.IntegerField(min_value=1, max_value=1000)
+    source = serializers.CharField(required=False, default='activity')
