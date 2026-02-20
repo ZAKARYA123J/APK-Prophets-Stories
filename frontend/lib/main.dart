@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:histoires_prophetes/screens/auth/LoginPage.dart';
+import 'package:histoires_prophetes/screens/auth/signUpPage.dart';
 import 'package:histoires_prophetes/screens/favorite/favorite_screen.dart';
 import 'package:histoires_prophetes/screens/gamification/EarnCoinsPage.dart';
 import 'package:histoires_prophetes/screens/gamification/GamificationChallengePage.dart';
@@ -49,7 +50,7 @@ class MyApp extends StatelessWidget {
       '/ContactUsPage': (context) => const ContactUsPage(),
       '/logout': (context) => const LoginPage(),
     },
-      home: OnboardingPage(),
+      home: SignUpPage(),
       theme: ThemeData(
         // This is the theme of your application.
         //

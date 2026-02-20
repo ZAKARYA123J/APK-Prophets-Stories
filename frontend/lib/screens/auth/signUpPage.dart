@@ -5,6 +5,8 @@ import 'package:histoires_prophetes/widgets/ConnectionOption.dart';
 import 'package:histoires_prophetes/widgets/CustomButton.dart';
 import 'package:histoires_prophetes/widgets/ErrorDialog.dart';
 import 'package:histoires_prophetes/widgets/textField.dart';
+import 'package:country_picker/country_picker.dart';
+
 
 
 class SignUpPage extends StatefulWidget {
@@ -17,7 +19,7 @@ class SignUpPage extends StatefulWidget {
 class _SignUpPageState extends State<SignUpPage> {
   final TextEditingController nameController = TextEditingController();
   final TextEditingController emailController = TextEditingController();
-  final TextEditingController countryController = TextEditingController();
+  String? country;
   final TextEditingController passwordController = TextEditingController();
   final TextEditingController confirmPasswordController = TextEditingController();
   String? nameError;
@@ -59,7 +61,21 @@ class _SignUpPageState extends State<SignUpPage> {
               textField(label: "Email", icon: Icons.email, controller: emailController, errorText: emailError ),
               const SizedBox(height: 20),
 
-              textField(label: "Country", icon: Icons.public, controller: countryController),
+              textField(label: "Country",icon: Icons.public, controller: TextEditingController(text: country), 
+                readOnly: true, 
+                onTap: () {
+                  showCountryPicker(
+                    context: context,
+                    showPhoneCode: false,
+                    onSelect: (c) {
+                      setState(() {
+                        country = c.name;
+                      });
+                    },
+                  );
+                },
+              ),
+
               const SizedBox(height: 20),
 
               textField(label: "Password", icon: Icons.lock, isPassword: true, controller: passwordController, errorText: passwordError ),
