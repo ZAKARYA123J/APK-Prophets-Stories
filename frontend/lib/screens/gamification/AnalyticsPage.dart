@@ -4,7 +4,7 @@ import 'package:histoires_prophetes/widgets/AchievementCard.dart';
 import 'package:histoires_prophetes/widgets/CustomButton.dart';
 import 'package:histoires_prophetes/widgets/GamificationAnalyticsTile.dart';
 import 'package:histoires_prophetes/widgets/GamificationWeeklyProgressChart.dart';
-import 'package:histoires_prophetes/widgets/header.dart';
+import 'package:histoires_prophetes/widgets/Header.dart';
 
 class AnalyticsPage extends StatelessWidget {
   const AnalyticsPage({super.key});

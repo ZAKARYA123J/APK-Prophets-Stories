@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:histoires_prophetes/constants/colors.dart';
 import 'package:histoires_prophetes/widgets/GamificationBadgeCard.dart';
-import 'package:histoires_prophetes/widgets/header.dart';
+import 'package:histoires_prophetes/widgets/Header.dart';
 
 class BadgeLevelPage extends StatelessWidget {
   const BadgeLevelPage({super.key});

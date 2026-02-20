@@ -4,7 +4,7 @@ import 'package:histoires_prophetes/widgets/CustomButton.dart';
 import 'package:histoires_prophetes/widgets/GamificationReferralCard.dart';
 import 'package:histoires_prophetes/widgets/GamificationSpecialRewards.dart';
 import 'package:histoires_prophetes/widgets/GamificationStatCard.dart';
-import 'package:histoires_prophetes/widgets/header.dart';
+import 'package:histoires_prophetes/widgets/Header.dart';
 
 class InviteFriendsPage extends StatelessWidget {
   const InviteFriendsPage({super.key});

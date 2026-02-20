@@ -3,8 +3,8 @@ import 'package:histoires_prophetes/screens/profile/PremiumPage.dart';
 import 'package:histoires_prophetes/widgets/LearningLevel.dart';
 import 'package:histoires_prophetes/widgets/PremiumNav.dart';
 import 'package:histoires_prophetes/widgets/ProfileHeader.dart';
-import 'package:histoires_prophetes/widgets/score.dart';
-import 'package:histoires_prophetes/widgets/dashboard.dart';
+import 'package:histoires_prophetes/widgets/Score.dart';
+import 'package:histoires_prophetes/widgets/Dashboard.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});

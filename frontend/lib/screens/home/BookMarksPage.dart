@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:histoires_prophetes/constants/colors.dart';
 import 'package:histoires_prophetes/widgets/RecentReading.dart';
-import 'package:histoires_prophetes/widgets/header.dart';
+import 'package:histoires_prophetes/widgets/Header.dart';
 
 class BookmarksPage extends StatefulWidget {
   const BookmarksPage({super.key});

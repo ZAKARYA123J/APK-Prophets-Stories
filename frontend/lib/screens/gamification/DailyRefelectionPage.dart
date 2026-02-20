@@ -4,7 +4,7 @@ import 'package:histoires_prophetes/screens/gamification/EarnCoinsPage.dart';
 import 'package:histoires_prophetes/screens/gamification/GamificationChallengePage.dart';
 import 'package:histoires_prophetes/widgets/AchievementCard.dart';
 import 'package:histoires_prophetes/widgets/CustomButton.dart';
-import 'package:histoires_prophetes/widgets/header.dart';
+import 'package:histoires_prophetes/widgets/Header.dart';
 
 class DailyReflectionPage extends StatelessWidget {
   const DailyReflectionPage({super.key});

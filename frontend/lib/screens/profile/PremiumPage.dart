@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:histoires_prophetes/widgets/CustomButton.dart';
 import 'package:histoires_prophetes/widgets/PremiumServices.dart';
-import 'package:histoires_prophetes/widgets/header.dart';
-import 'package:histoires_prophetes/widgets/pricing.dart';
+import 'package:histoires_prophetes/widgets/Header.dart';
+import 'package:histoires_prophetes/widgets/Pricing.dart';
 
 class PremiumPage extends StatelessWidget {
   const PremiumPage({super.key});
