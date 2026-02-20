@@ -509,6 +509,59 @@ class AudioStory(models.Model):
         super().save(*args, **kwargs)
 
 
+class UserPreference(models.Model):
+    user = models.OneToOneField(User, on_delete=models.CASCADE, related_name='preferences')
+    language_app = models.CharField(max_length=10, default='EN', choices=[
+        ('AR', 'Arabic'),
+        ('FR', 'French'),
+        ('EN', 'English')
+    ])
+    content_difficulty = models.CharField(max_length=20, default='NORMAL', choices=[
+        ('EASY', 'Easy'),
+        ('NORMAL', 'Normal'),
+        ('HARD', 'Hard')
+    ])
+    audio_preferred = models.BooleanField(default=True)
+    created_at = models.DateTimeField(default=timezone.now)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ['user']
+
+    def __str__(self):
+        return f"Preferences for {self.user.username}"
+
+
+class Path(models.Model):
+    """Parcours thématique - thematic journey based on a prophet."""
+    prophet = models.ForeignKey(Prophet, on_delete=models.CASCADE, related_name='paths')
+    title = models.CharField(max_length=200)
+    description = models.TextField(blank=True)
+    order = models.IntegerField(default=1, validators=[MinValueValidator(1)])
+    is_active = models.BooleanField(default=True)
+    created_at = models.DateTimeField(default=timezone.now)
+
+    class Meta:
+        ordering = ['order']
+        verbose_name_plural = 'Paths'
+
+    def __str__(self):
+        return self.title
+
+
+class PasswordResetToken(models.Model):
+    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    token = models.CharField(max_length=64, unique=True)
+    created_at = models.DateTimeField(default=timezone.now)
+
+    def is_expired(self):
+        return timezone.now() > self.created_at + timedelta(hours=24)
+
+    @staticmethod
+    def generate_token():
+        return ''.join(random.choices(string.ascii_letters + string.digits, k=64))
+
+
 class OTPVerification(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE, null=True, blank=True)
     email = models.EmailField()

@@ -4,7 +4,7 @@ from django.core.paginator import Paginator, EmptyPage
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_http_methods
 from django.contrib.auth.decorators import login_required
-from django.contrib.auth import authenticate, login, logout
+from django.contrib.auth import authenticate, login
 from django.utils.decorators import method_decorator
 from django.views import View
 from rest_framework.views import APIView
@@ -17,10 +17,18 @@ try:
 except ImportError:
     class JWTAuthentication:
         pass
-from .models import Prophet, Story, StoryVerse, Quiz, QuizQuestion, QuizChoice, UserQuizAttempt, UserAnswer, Favorite, OTPVerification, UserProfile, Chapter, UserProgress, Badge, UserBadge, Purchase, ChatMessage, Subscription, FamilyMember, Leaderboard, FriendInvitation, CalendarEvent, Notification, AudioStory
-from .serializers import ProphetSerializer, StorySerializer, StoryVerseSerializer, QuizSerializer, FavoriteSerializer, RegisterSerializer, VerifyOTPSerializer, LoginSerializer, SubmitQuizSerializer, AddFavoriteSerializer, UserProfileUpdateSerializer
+from .models import Prophet, Story, StoryVerse, Quiz, QuizQuestion, QuizChoice, UserQuizAttempt, UserAnswer, Favorite, OTPVerification, UserProfile, UserPreference, Chapter, UserProgress, Badge, UserBadge, Purchase, ChatMessage, Subscription, FamilyMember, Leaderboard, FriendInvitation, CalendarEvent, Notification, AudioStory, Path, PasswordResetToken
+from .serializers import (
+    ProphetSerializer, StorySerializer, StoryVerseSerializer, QuizSerializer,
+    FavoriteSerializer, RegisterSerializer, VerifyOTPSerializer, LoginSerializer,
+    SubmitQuizSerializer, AddFavoriteSerializer, UserProfileUpdateSerializer,
+    UserPreferenceSerializer, PathSerializer, ChapterSerializer, UserProgressSerializer,
+    ChatMessageSerializer, SubscriptionSerializer, FamilyMemberSerializer,
+    PasswordResetRequestSerializer, PasswordResetConfirmSerializer,
+    ChatMessageCreateSerializer, EarnXPSerializer
+)
 from django.contrib.auth.models import User
-from django.db.models import Q
+from django.db.models import Q, Sum
 from django.utils import timezone
 from django.core.mail import send_mail
 from django.conf import settings
@@ -54,6 +62,7 @@ def get_paginated_data(queryset, page, per_page=10):
 class ProphetView(GenericAPIView, ListModelMixin, RetrieveModelMixin):
     serializer_class = ProphetSerializer
     queryset = Prophet.objects.all()
+    permission_classes = [AllowAny]
     
     def get_queryset(self):
         queryset = Prophet.objects.all()
@@ -241,6 +250,7 @@ class ProphetView(GenericAPIView, ListModelMixin, RetrieveModelMixin):
 class StoryView(GenericAPIView, ListModelMixin, RetrieveModelMixin):
     serializer_class = StorySerializer
     queryset = Story.objects.all()
+    permission_classes = [AllowAny]
     
     def get_queryset(self):
         queryset = Story.objects.all()
@@ -420,6 +430,7 @@ class StoryView(GenericAPIView, ListModelMixin, RetrieveModelMixin):
 class QuizView(GenericAPIView, ListModelMixin, RetrieveModelMixin):
     serializer_class = QuizSerializer
     queryset = Quiz.objects.all()
+    permission_classes = [AllowAny]
     
     def get_queryset(self):
         queryset = Quiz.objects.all()
@@ -623,6 +634,7 @@ def submit_quiz(request):
 class StoryVerseView(GenericAPIView, ListModelMixin, RetrieveModelMixin):
     serializer_class = StoryVerseSerializer
     queryset = StoryVerse.objects.all()
+    permission_classes = [AllowAny]
     
     def get_queryset(self):
         queryset = StoryVerse.objects.all()
@@ -827,6 +839,7 @@ class StoryVerseView(GenericAPIView, ListModelMixin, RetrieveModelMixin):
     request=AddFavoriteSerializer,
     responses={200: OpenApiTypes.OBJECT, 400: OpenApiTypes.OBJECT, 404: OpenApiTypes.OBJECT}
 )
+@api_view(['POST'])
 @authentication_classes([JWTAuthentication])
 @permission_classes([IsAuthenticated])
 def add_favorite(request):
@@ -909,6 +922,7 @@ def remove_favorite(request, story_id):
         return JsonResponse({'success': False, 'error': str(e)}, status=400)
 
 
+@api_view(['GET'])
 @authentication_classes([JWTAuthentication])
 @permission_classes([IsAuthenticated])
 def get_user_favorites(request):
@@ -1280,15 +1294,11 @@ def login_user(request):
 @permission_classes([IsAuthenticated])
 @authentication_classes([JWTAuthentication])
 def logout_user(request):
-    if request.method == 'POST':
-        try:
-            logout(request)
-            return JsonResponse({
-                'success': True,
-                'message': 'Déconnexion réussie'
-            })
-        except Exception as e:
-            return JsonResponse({'success': False, 'error': str(e)}, status=400)
+    """JWT logout: client must discard the token. Session logout not used for JWT."""
+    return JsonResponse({
+        'success': True,
+        'message': 'Déconnexion réussie'
+    })
 
 
 submit_quiz.serializer_class = SubmitQuizSerializer
@@ -1298,4 +1308,279 @@ verify_otp.serializer_class = VerifyOTPSerializer
 resend_otp.serializer_class = VerifyOTPSerializer
 login_user.serializer_class = LoginSerializer
 user_profile.serializer_class = UserProfileUpdateSerializer
+
+
+# ---- Password Reset ----
+@api_view(['POST'])
+@permission_classes([AllowAny])
+def password_reset(request):
+    serializer = PasswordResetRequestSerializer(data=request.data)
+    if not serializer.is_valid():
+        return JsonResponse({'success': False, 'error': 'Email invalide', 'details': serializer.errors}, status=400)
+    email = serializer.validated_data['email']
+    try:
+        user = User.objects.get(email=email)
+        token = PasswordResetToken.generate_token()
+        PasswordResetToken.objects.filter(user=user).delete()
+        PasswordResetToken.objects.create(user=user, token=token)
+        reset_link = f"{request.build_absolute_uri('/')}api/password-reset-confirm/?token={token}"
+        send_mail('Réinitialisation du mot de passe', f'Lien: {reset_link}', settings.DEFAULT_FROM_EMAIL, [email], fail_silently=False)
+        return JsonResponse({'success': True, 'message': 'Email envoyé'})
+    except User.DoesNotExist:
+        return JsonResponse({'success': True, 'message': 'Si cet email existe, un lien a été envoyé'})
+
+
+@api_view(['POST'])
+@permission_classes([AllowAny])
+def password_reset_confirm(request):
+    serializer = PasswordResetConfirmSerializer(data=request.data)
+    if not serializer.is_valid():
+        return JsonResponse({'success': False, 'error': 'Données invalides', 'details': serializer.errors}, status=400)
+    data = serializer.validated_data
+    try:
+        prt = PasswordResetToken.objects.get(token=data['token'])
+        if prt.is_expired():
+            prt.delete()
+            return JsonResponse({'success': False, 'error': 'Token expiré'}, status=400)
+        prt.user.set_password(data['new_password'])
+        prt.user.save()
+        prt.delete()
+        return JsonResponse({'success': True, 'message': 'Mot de passe réinitialisé'})
+    except PasswordResetToken.DoesNotExist:
+        return JsonResponse({'success': False, 'error': 'Token invalide'}, status=400)
+
+
+# ---- Preferences ----
+@api_view(['GET', 'PUT'])
+@permission_classes([IsAuthenticated])
+@authentication_classes([JWTAuthentication])
+def preferences_view(request):
+    pref, _ = UserPreference.objects.get_or_create(user=request.user)
+    if request.method == 'GET':
+        return JsonResponse({'success': True, 'preferences': UserPreferenceSerializer(pref).data})
+    serializer = UserPreferenceSerializer(pref, data=request.data, partial=True)
+    if not serializer.is_valid():
+        return JsonResponse({'success': False, 'error': 'Données invalides', 'details': serializer.errors}, status=400)
+    serializer.save()
+    return JsonResponse({'success': True, 'preferences': serializer.data})
+
+
+# ---- Chapters ----
+@api_view(['GET', 'POST'])
+@authentication_classes([JWTAuthentication])
+@permission_classes([AllowAny])
+def chapters_list(request):
+    if request.method == 'POST':
+        if not request.user.is_authenticated:
+            from rest_framework.exceptions import AuthenticationFailed
+            raise AuthenticationFailed('Authentification requise pour créer un chapitre')
+        serializer = ChapterSerializer(data=request.data)
+        if not serializer.is_valid():
+            return JsonResponse({'success': False, 'error': 'Données invalides', 'details': serializer.errors}, status=400)
+        ch = serializer.save()
+        return JsonResponse({'success': True, 'data': ChapterSerializer(ch).data}, status=201)
+    chapters = Chapter.objects.all().order_by('order')
+    data = [{'id': c.id, 'chapterNumber': c.order, 'title': c.title, 'description': c.description, 'order': c.order, 'is_unlocked': c.is_unlocked, 'required_level': c.required_level, 'gems_reward': c.gems_reward, 'xp_reward': c.xp_reward} for c in chapters]
+    return JsonResponse({'success': True, 'data': data})
+
+
+@api_view(['GET'])
+@permission_classes([AllowAny])
+def chapter_detail(request, pk):
+    ch = get_object_or_404(Chapter, id=pk)
+    data = {'id': ch.id, 'chapterNumber': ch.order, 'title': ch.title, 'description': ch.description, 'textBlocks': [], 'audioUrl': None}
+    return JsonResponse({'success': True, 'data': data})
+
+
+# ---- Progress ----
+@api_view(['GET', 'POST'])
+@permission_classes([IsAuthenticated])
+@authentication_classes([JWTAuthentication])
+def progress_view(request):
+    if request.method == 'GET':
+        progress = UserProgress.objects.filter(user=request.user).select_related('chapter')
+        completed = progress.filter(completed_at__isnull=False)
+        data = {'completedChapters': [{'chapter_id': p.chapter_id, 'stories_completed': p.stories_completed, 'quizzes_completed': p.quizzes_completed} for p in completed], 'isCompleted': completed.count() >= Chapter.objects.count()}
+        return JsonResponse({'success': True, 'data': data})
+    chapter_id = request.data.get('chapter_id')
+    if not chapter_id:
+        return JsonResponse({'success': False, 'error': 'chapter_id requis'}, status=400)
+    chapter = get_object_or_404(Chapter, id=chapter_id)
+    prog, _ = UserProgress.objects.get_or_create(user=request.user, chapter=chapter)
+    prog.stories_completed = request.data.get('stories_completed', prog.stories_completed)
+    prog.quizzes_completed = request.data.get('quizzes_completed', prog.quizzes_completed)
+    prog.total_xp_earned = request.data.get('total_xp_earned', prog.total_xp_earned)
+    prog.gems_earned = request.data.get('gems_earned', prog.gems_earned)
+    if request.data.get('completed'):
+        prog.completed_at = timezone.now()
+    prog.save()
+    return JsonResponse({'success': True, 'data': UserProgressSerializer(prog).data})
+
+
+# ---- Gamification ----
+@api_view(['GET'])
+@permission_classes([IsAuthenticated])
+@authentication_classes([JWTAuthentication])
+def gamification_view(request):
+    profile, _ = UserProfile.objects.get_or_create(user=request.user)
+    badges = UserBadge.objects.filter(user=request.user).select_related('badge')
+    return JsonResponse({
+        'success': True,
+        'data': {
+            'level': profile.level,
+            'xp': profile.xp_points,
+            'badges': [{'id': b.badge.id, 'name': b.badge.name} for b in badges],
+            'dailyStreak': profile.streak_days
+        }
+    })
+
+
+@api_view(['POST'])
+@permission_classes([IsAuthenticated])
+@authentication_classes([JWTAuthentication])
+def earn_xp_view(request):
+    serializer = EarnXPSerializer(data=request.data)
+    if not serializer.is_valid():
+        return JsonResponse({'success': False, 'error': 'Données invalides', 'details': serializer.errors}, status=400)
+    profile, _ = UserProfile.objects.get_or_create(user=request.user)
+    profile.xp_points += serializer.validated_data['amount']
+    profile.save()
+    return JsonResponse({'success': True, 'xp': profile.xp_points})
+
+
+# ---- Wallet ----
+@api_view(['GET'])
+@permission_classes([IsAuthenticated])
+@authentication_classes([JWTAuthentication])
+def wallet_view(request):
+    profile, _ = UserProfile.objects.get_or_create(user=request.user)
+    lifetime = UserProgress.objects.filter(user=request.user).aggregate(s=Sum('gems_earned'))['s'] or 0
+    lifetime += Purchase.objects.filter(user=request.user, item_type='GEMS').count() * 100  # simplistic
+    return JsonResponse({'success': True, 'data': {'gemsBalance': profile.gems, 'lifetimeEarned': lifetime}})
+
+
+# ---- Gems Transactions ----
+@api_view(['GET', 'POST'])
+@permission_classes([IsAuthenticated])
+@authentication_classes([JWTAuthentication])
+def gems_transactions_view(request):
+    if request.method == 'GET':
+        purchases = Purchase.objects.filter(user=request.user, item_type='GEMS').order_by('-purchased_at')[:50]
+        data = [{'id': p.id, 'item_name': p.item_name, 'gems_cost': p.gems_cost, 'purchased_at': p.purchased_at.isoformat()} for p in purchases]
+        return JsonResponse({'success': True, 'data': data})
+    item_name = request.data.get('item_name', 'Gem transaction')
+    gems_cost = request.data.get('gems_cost', 0)
+    txn = Purchase.objects.create(user=request.user, item_name=item_name, item_type='GEMS', gems_cost=gems_cost)
+    return JsonResponse({'success': True, 'data': {'id': txn.id}}, status=201)
+
+
+# ---- IAP ----
+@api_view(['POST'])
+@permission_classes([IsAuthenticated])
+@authentication_classes([JWTAuthentication])
+def iap_purchase_view(request):
+    pack_id = request.data.get('pack_id')
+    amount = request.data.get('amount', 100)
+    txn_id = request.data.get('transaction_id', '')
+    Purchase.objects.create(user=request.user, item_name=f'Gems Pack {pack_id or amount}', item_type='GEMS', gems_cost=amount, transaction_id=txn_id)
+    profile, _ = UserProfile.objects.get_or_create(user=request.user)
+    profile.gems += amount
+    profile.save()
+    return JsonResponse({'success': True, 'gems': profile.gems})
+
+
+@api_view(['GET'])
+@permission_classes([IsAuthenticated])
+@authentication_classes([JWTAuthentication])
+def iap_orders_view(request):
+    orders = Purchase.objects.filter(user=request.user, item_type__in=['GEMS', 'PREMIUM']).order_by('-purchased_at')
+    data = [{'id': p.id, 'item_name': p.item_name, 'gems_cost': p.gems_cost, 'transaction_id': p.transaction_id, 'purchased_at': p.purchased_at.isoformat()} for p in orders]
+    return JsonResponse({'success': True, 'data': data})
+
+
+# ---- Chat ----
+@api_view(['POST'])
+@permission_classes([IsAuthenticated])
+@authentication_classes([JWTAuthentication])
+def chat_post_view(request):
+    msg = request.data.get('message', '')
+    if not msg:
+        return JsonResponse({'success': False, 'error': 'message requis'}, status=400)
+    response_text = f"Réponse à: {msg[:50]}..."  # Placeholder - intégrer IA
+    cm = ChatMessage.objects.create(user=request.user, message=msg, response=response_text)
+    return JsonResponse({'success': True, 'data': {'id': cm.id, 'message': msg, 'response': response_text}})
+
+
+@api_view(['GET'])
+@permission_classes([IsAuthenticated])
+@authentication_classes([JWTAuthentication])
+def chat_history_view(request):
+    messages = ChatMessage.objects.filter(user=request.user).order_by('-created_at')[:50]
+    data = [{'id': m.id, 'message': m.message, 'response': m.response, 'created_at': m.created_at.isoformat()} for m in messages]
+    return JsonResponse({'success': True, 'data': data})
+
+
+@api_view(['GET'])
+@permission_classes([IsAuthenticated])
+@authentication_classes([JWTAuthentication])
+def chat_sessions_view(request):
+    sessions = ChatMessage.objects.filter(user=request.user).values('created_at__date').distinct()
+    data = [{'date': str(s['created_at__date'])} for s in sessions]
+    return JsonResponse({'success': True, 'data': data})
+
+
+# ---- Subscription ----
+@api_view(['GET', 'POST'])
+@permission_classes([IsAuthenticated])
+@authentication_classes([JWTAuthentication])
+def subscription_view(request):
+    sub = Subscription.objects.filter(user=request.user, is_active=True).first()
+    if request.method == 'GET':
+        plan = 'FREE'
+        if sub:
+            plan = sub.plan_type
+        return JsonResponse({'success': True, 'data': {'plan': plan, 'is_active': bool(sub)}})
+    plan_type = request.data.get('plan_type', 'PREMIUM')
+    end = timezone.now() + timezone.timedelta(days=30)
+    Subscription.objects.filter(user=request.user).update(is_active=False)
+    Subscription.objects.create(user=request.user, plan_type=plan_type, end_date=end)
+    return JsonResponse({'success': True, 'data': {'plan': plan_type}})
+
+
+# ---- Family ----
+@api_view(['GET'])
+@permission_classes([IsAuthenticated])
+@authentication_classes([JWTAuthentication])
+def family_view(request):
+    members = FamilyMember.objects.filter(family_owner=request.user).select_related('member')
+    data = [{'id': m.id, 'member_username': m.member.username, 'relationship': m.relationship} for m in members]
+    return JsonResponse({'success': True, 'data': data})
+
+
+@api_view(['POST'])
+@permission_classes([IsAuthenticated])
+@authentication_classes([JWTAuthentication])
+def family_add_child_view(request):
+    username = request.data.get('username')
+    if not username:
+        return JsonResponse({'success': False, 'error': 'username requis'}, status=400)
+    try:
+        child = User.objects.get(username=username)
+        FamilyMember.objects.get_or_create(family_owner=request.user, member=child, defaults={'relationship': 'CHILD'})
+        return JsonResponse({'success': True, 'message': 'Enfant ajouté'})
+    except User.DoesNotExist:
+        return JsonResponse({'success': False, 'error': 'Utilisateur non trouvé'}, status=404)
+
+
+# ---- Paths (Parcours thématiques) ----
+@api_view(['GET'])
+@permission_classes([AllowAny])
+def paths_view(request):
+    paths = Path.objects.filter(is_active=True).select_related('prophet').order_by('order')
+    if not paths.exists():
+        prophets = Prophet.objects.all()[:10]
+        data = [{'id': p.id, 'prophet_id': p.id, 'prophet_name': p.name_en, 'title': p.name_en, 'description': p.short_description or '', 'order': p.order or 0} for p in prophets]
+    else:
+        data = PathSerializer(paths, many=True).data
+    return JsonResponse({'success': True, 'data': data})
 
