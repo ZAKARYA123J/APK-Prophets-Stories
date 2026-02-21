@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:histoires_prophetes/l10n/app_localizations.dart';
 import 'package:histoires_prophetes/widgets/PasswordTemplate.dart';
 import 'package:histoires_prophetes/widgets/SelectableField.dart';
 
@@ -14,20 +15,22 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return PasswordTemplate(
-      title: "Forgot Password",
-      description: "Select which contact details you would like to receive and reset your password.",
+      title: l10n.forgotPassword,
+      description: l10n.selectContactDetailsForReset,
+      buttonText: l10n.continueButton,
       inputWidget: Column(
         children: [
           SelectableField(
-            label: "Email",
+            label: l10n.email,
             icon: Icons.email_outlined,
             isSelected: selectedOption == "email",
             onTap: () => setState(() => selectedOption = "email"),
           ),
           const SizedBox(height: 12),
           SelectableField(
-            label: "Phone Number",
+            label: l10n.phoneNumber,
             icon: Icons.phone_outlined,
             isSelected: selectedOption == "phone",
             onTap: () => setState(() => selectedOption = "phone"),

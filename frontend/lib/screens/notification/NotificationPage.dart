@@ -1,34 +1,19 @@
 import 'package:flutter/material.dart';
-import 'package:histoires_prophetes/widgets/header.dart';
 import 'package:histoires_prophetes/constants/colors.dart';
+import 'package:histoires_prophetes/l10n/app_localizations.dart';
+import 'package:histoires_prophetes/widgets/Header.dart';
 
 class NotificationPage extends StatelessWidget {
   const NotificationPage({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final List<_NotificationItem> notifications = [
-      _NotificationItem(
-        message: "Your Dua of the Day is ready. Take a moment to reflect.",
-        time: "5 min ago",
-        icon: Icons.favorite,
-      ),
-      _NotificationItem(
-        message: "Ready to learn something inspiring today? Continue your story.",
-        time: "30 min ago",
-        icon: Icons.menu_book,
-      ),
-      _NotificationItem(
-        message: "As the day ends, recite your evening dua for peace.",
-        time: "6 hours ago",
-        icon: Icons.nightlight_round,
-      ),
-      _NotificationItem(
-        message: "You're close to your next badge, keep going.",
-        time: "9 hours ago",
-        icon: Icons.emoji_events,
-      ),
-      
+      _NotificationItem(message: l10n.notifDuaReady, time: l10n.time5MinAgo, icon: Icons.favorite),
+      _NotificationItem(message: l10n.notifContinueStory, time: l10n.time30MinAgo, icon: Icons.menu_book),
+      _NotificationItem(message: l10n.notifEveningDua, time: l10n.time6HoursAgo, icon: Icons.nightlight_round),
+      _NotificationItem(message: l10n.notifBadgeClose, time: l10n.time9HoursAgo, icon: Icons.emoji_events),
     ];
 
     return Scaffold(
@@ -37,7 +22,7 @@ class NotificationPage extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Header(
-            title: "Notifications",
+            title: AppLocalizations.of(context)!.notifications,
             subtitle: "",
             onBack: () => Navigator.pop(context),
           ),
@@ -49,7 +34,7 @@ class NotificationPage extends StatelessWidget {
                     child: Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 32),
                       child: Text(
-                        "Your space is quiet for now.\nWhen new dua reminders or updates come in, you'll see them here.",
+                        '${AppLocalizations.of(context)!.yourSpaceQuiet}\n${AppLocalizations.of(context)!.whenNewDuaReminders}',
                         textAlign: TextAlign.center,
                         style: const TextStyle(
                           fontSize: 15,

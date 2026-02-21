@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:histoires_prophetes/constants/colors.dart';
 import 'package:histoires_prophetes/widgets/Header.dart';
 import 'package:histoires_prophetes/models/Duaa/DuaaModel.dart';
+import 'package:histoires_prophetes/screens/duaa/duaa_data.dart';
 import 'package:histoires_prophetes/widgets/DuaaCard.dart';
 
 class DuaaSearchPage extends StatefulWidget {
@@ -15,19 +16,15 @@ class _DuaaSearchPageState extends State<DuaaSearchPage> {
   final TextEditingController _searchController = TextEditingController();
   String keyword = "";
 
-  final List<DuaaModel> allDuaas = [
-    DuaaModel(title: "Dua for Morning", texte: "All praise is due to Allah who gave me life this morning.", category: "Morning"),
-    DuaaModel(title: "Dua for Morning", texte: "In the name of Allah, may nothing harm me today by His permission.", category: "Morning"),
-    DuaaModel(title: "Dua for Evening", texte: "O Allah, thank You for guiding me through this day.", category: "Evening"),
-    DuaaModel(title: "Dua for Protection", texte: "O Allah, shield me from anything that harms me, seen or unseen.", category: "Protection"),
-  ];
+  late final List<DuaaModel> allDuaas = getAllDuaas();
 
-  List<DuaaModel> get filteredDuaas {
+  List<DuaaModel> filteredDuaas(BuildContext context) {
     if (keyword.isEmpty) return [];
+    final locale = Localizations.localeOf(context).languageCode;
     return allDuaas.where((duaa) =>
-      duaa.title.toLowerCase().contains(keyword.toLowerCase()) ||
-      duaa.texte.toLowerCase().contains(keyword.toLowerCase()) ||
-      duaa.category.toLowerCase().contains(keyword.toLowerCase())
+      duaa.getTitle(locale).toLowerCase().contains(keyword.toLowerCase()) ||
+      duaa.getTexte(locale).toLowerCase().contains(keyword.toLowerCase()) ||
+      duaa.categoryKey.toLowerCase().contains(keyword.toLowerCase())
     ).toList();
   }
 
@@ -104,7 +101,7 @@ class _DuaaSearchPageState extends State<DuaaSearchPage> {
 
             const SizedBox(height: 32),
 
-            if (keyword.isNotEmpty && filteredDuaas.isEmpty)
+            if (keyword.isNotEmpty && filteredDuaas(context).isEmpty)
               const Center(
                 child: Text(
                   "No duas found\nTry another keyword or browse categories.",
@@ -113,9 +110,9 @@ class _DuaaSearchPageState extends State<DuaaSearchPage> {
                 ),
               ),
 
-            if (filteredDuaas.isNotEmpty)
+            if (filteredDuaas(context).isNotEmpty)
               Column(
-                children: filteredDuaas.map((duaa) => DuaaCard(duaa: duaa)).toList(),
+                children: filteredDuaas(context).map((duaa) => DuaaCard(duaa: duaa)).toList(),
               ),
           ],
         ),

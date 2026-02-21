@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:histoires_prophetes/widgets/Header.dart';
 import 'package:histoires_prophetes/constants/colors.dart';
+import 'package:histoires_prophetes/l10n/app_localizations.dart';
+import 'package:histoires_prophetes/widgets/Header.dart';
 
 class BackgroundLayersPage extends StatelessWidget {
   const BackgroundLayersPage({super.key});
@@ -12,8 +13,8 @@ class BackgroundLayersPage extends StatelessWidget {
       body: Column(
         children: [
           Header(
-            title: "Background Layers",
-            subtitle: "Customize your experience",
+            title: AppLocalizations.of(context)!.backgroundLayers,
+            subtitle: AppLocalizations.of(context)!.customizeYourExperience,
             onBack: () => Navigator.pop(context),
           ),
           Expanded(
@@ -22,58 +23,53 @@ class BackgroundLayersPage extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 16),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
                     child: Text(
-                      "Choose Background",
-                      style: TextStyle(
+                      AppLocalizations.of(context)!.chooseBackground,
+                      style: const TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
                   ),
                   const SizedBox(height: 8),
-
-                  // ✅ Remplace GridView par GridView.count avec shrinkWrap + physics
                   GridView.count(
                     padding: const EdgeInsets.symmetric(horizontal: 16),
                     crossAxisCount: 2,
                     crossAxisSpacing: 12,
                     mainAxisSpacing: 12,
                     childAspectRatio: 1.1,
-                    shrinkWrap: true, // important
-                    physics: const NeverScrollableScrollPhysics(), // désactive le scroll interne
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
                     children: [
                       _buildBackgroundCard(context,
-                          label: "Light",
+                          label: AppLocalizations.of(context)!.backgroundLight,
                           color: Colors.white,
                           icon: Icons.wb_sunny),
                       _buildBackgroundCard(context,
-                          label: "Sand",
+                          label: AppLocalizations.of(context)!.backgroundSand,
                           color: Colors.amber.shade200,
                           icon: Icons.beach_access),
                       _buildBackgroundCard(context,
-                          label: "Desert",
+                          label: AppLocalizations.of(context)!.backgroundDesert,
                           color: Colors.orange.shade200,
                           icon: Icons.landscape),
                       _buildBackgroundCard(context,
-                          label: "Night Sky",
+                          label: AppLocalizations.of(context)!.backgroundNightSky,
                           color: Colors.pink.shade100,
                           icon: Icons.nightlight_round),
                       _buildBackgroundCard(context,
-                          label: "Oasis Blue",
+                          label: AppLocalizations.of(context)!.backgroundOasisBlue,
                           color: Colors.lightBlue.shade100,
                           icon: Icons.water),
                       _buildBackgroundCard(context,
-                          label: "Masjid",
+                          label: AppLocalizations.of(context)!.backgroundMasjid,
                           color: Colors.grey.shade200,
                           icon: Icons.account_balance),
                     ],
                   ),
-
                   const SizedBox(height: 24),
-
-                  // Bloc Intensity
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 16),
                     child: Container(
@@ -88,12 +84,14 @@ class BackgroundLayersPage extends StatelessWidget {
                         children: [
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: const [
-                              Text("Intensity",
-                                  style: TextStyle(
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.bold)),
-                              Text("30%",
+                            children: [
+                              Text(
+                                AppLocalizations.of(context)!.intensity,
+                                style: const TextStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.bold),
+                              ),
+                              const Text("30%",
                                   style: TextStyle(
                                       fontSize: 14,
                                       fontWeight: FontWeight.w600,
@@ -123,23 +121,24 @@ class BackgroundLayersPage extends StatelessWidget {
                           const SizedBox(height: 8),
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: const [
-                              Text("Subtle",
-                                  style: TextStyle(
-                                      fontSize: 12, color: Colors.black54)),
-                              Text("Strong",
-                                  style: TextStyle(
-                                      fontSize: 12, color: Colors.black54)),
+                            children: [
+                              Text(
+                                AppLocalizations.of(context)!.subtle,
+                                style: const TextStyle(
+                                    fontSize: 12, color: Colors.black54),
+                              ),
+                              Text(
+                                AppLocalizations.of(context)!.strong,
+                                style: const TextStyle(
+                                    fontSize: 12, color: Colors.black54),
+                              ),
                             ],
                           ),
                         ],
                       ),
                     ),
                   ),
-
                   const SizedBox(height: 24),
-
-                  // Boutons
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 16),
                     child: Row(
@@ -152,10 +151,12 @@ class BackgroundLayersPage extends StatelessWidget {
                               padding:
                                   const EdgeInsets.symmetric(vertical: 14),
                             ),
-                            child: const Text("Reset to Default",
-                                style: TextStyle(
-                                    color: Colors.black,
-                                    fontWeight: FontWeight.w600)),
+                            child: Text(
+                              AppLocalizations.of(context)!.resetToDefault,
+                              style: const TextStyle(
+                                  color: Colors.black,
+                                  fontWeight: FontWeight.w600),
+                            ),
                           ),
                         ),
                         const SizedBox(width: 12),
@@ -167,10 +168,12 @@ class BackgroundLayersPage extends StatelessWidget {
                               padding:
                                   const EdgeInsets.symmetric(vertical: 14),
                             ),
-                            child: const Text("Apply Changes",
-                                style: TextStyle(
-                                    color: Colors.white,
-                                    fontWeight: FontWeight.w600)),
+                            child: Text(
+                              AppLocalizations.of(context)!.applyChanges,
+                              style: const TextStyle(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.w600),
+                            ),
                           ),
                         ),
                       ],
@@ -190,8 +193,13 @@ class BackgroundLayersPage extends StatelessWidget {
       {required String label, required Color color, required IconData icon}) {
     return GestureDetector(
       onTap: () {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text("Selected: $label")));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              AppLocalizations.of(context)!.selectedLabel(label),
+            ),
+          ),
+        );
       },
       child: Container(
         decoration: BoxDecoration(

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:histoires_prophetes/l10n/app_localizations.dart';
 import 'package:histoires_prophetes/widgets/GamificationCategorySelector.dart';
 import 'package:histoires_prophetes/widgets/GamificationStoreHeader.dart';
 import 'package:histoires_prophetes/widgets/GamificationItemGrid.dart';
@@ -56,6 +57,7 @@ class _GamificationStorePageState extends State<GamificationStorePage> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final items = itemsByCategory[selectedIndex] ?? [];
 
     return Scaffold(
@@ -65,8 +67,8 @@ class _GamificationStorePageState extends State<GamificationStorePage> {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             GamificationStoreHeader(
-              title: "Spiritual shop",
-              subtitle: "Transform your efforts into blessings.",
+              title: l10n.spiritualShop,
+              subtitle: l10n.transformEffortsIntoBlessings,
               coins: 135,
               onBack: () => Navigator.pop(context),
             ),

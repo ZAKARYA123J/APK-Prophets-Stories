@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:histoires_prophetes/constants/colors.dart';
+import 'package:histoires_prophetes/l10n/app_localizations.dart';
 
 class OfflineCard extends StatelessWidget {
   final String title;
@@ -54,12 +55,14 @@ class OfflineCard extends StatelessWidget {
                     style: const TextStyle(
                         fontSize: 14, color: Colors.black87)),
                 const SizedBox(height: 4),
-                Text("$chapterCount Chapters • ${sizeMB.toStringAsFixed(1)} MB",
+                Text(
+                    AppLocalizations.of(context)!.chaptersCountMb(chapterCount, sizeMB.toStringAsFixed(1)),
                     style: const TextStyle(
                         fontSize: 12, color: Colors.black54)),
                 const SizedBox(height: 8),
-                const Text("Downloaded",
-                    style: TextStyle(
+                Text(
+                    AppLocalizations.of(context)!.downloaded,
+                    style: const TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w500,
                         color: Colors.green)),

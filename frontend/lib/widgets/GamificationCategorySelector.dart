@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:histoires_prophetes/constants/colors.dart';
-
+import 'package:histoires_prophetes/l10n/app_localizations.dart';
 
 class GamificationCategorySelector extends StatefulWidget {
   final int selectedIndex;
@@ -19,15 +19,19 @@ class GamificationCategorySelector extends StatefulWidget {
 
 class _GamificationCategorySelectorState
     extends State<GamificationCategorySelector> {
-  final List<Map<String, dynamic>> categories = [
-    {"icon": Icons.star, "label": "Decorations"},
-    {"icon": Icons.checkroom, "label": "Religious Clothing"},
-    {"icon": Icons.auto_awesome, "label": "Visual Effects"},
-    {"icon": Icons.wb_sunny, "label": "Spiritual Accessories"},
-  ];
+  List<Map<String, dynamic>> _categories(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return [
+      {"icon": Icons.star, "label": l10n.decorations},
+      {"icon": Icons.checkroom, "label": l10n.religiousClothing},
+      {"icon": Icons.auto_awesome, "label": l10n.visualEffects},
+      {"icon": Icons.wb_sunny, "label": l10n.spiritualAccessories},
+    ];
+  }
 
   @override
   Widget build(BuildContext context) {
+    final categories = _categories(context);
     return SizedBox(
       height: 60,
       child: ListView.builder(

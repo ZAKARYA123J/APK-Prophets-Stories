@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:histoires_prophetes/constants/colors.dart';
+import 'package:histoires_prophetes/l10n/app_localizations.dart';
 
 class DuaaDetail extends StatelessWidget {
   final String arabic;
@@ -58,13 +59,13 @@ class DuaaDetail extends StatelessWidget {
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: Row(
-                        mainAxisSize: MainAxisSize.min, 
-                        children: const [
-                          Icon(Icons.play_arrow, color: AppColors.greenColor),
-                          SizedBox(width: 8),
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const Icon(Icons.play_arrow, color: AppColors.greenColor),
+                          const SizedBox(width: 8),
                           Text(
-                            "Play Audio",
-                            style: TextStyle(
+                            AppLocalizations.of(context)!.playAudio,
+                            style: const TextStyle(
                               color: AppColors.greenColor,
                               fontWeight: FontWeight.bold,
                             ),
@@ -105,15 +106,15 @@ class DuaaDetail extends StatelessWidget {
 
               const SizedBox(height: 24),
 
-              _buildCard("Transliteration", transliteration),
+              _buildCard(context, AppLocalizations.of(context)!.transliteration, transliteration),
 
               const SizedBox(height: 16),
 
-              _buildCard("Meaning", translation),
+              _buildCard(context, AppLocalizations.of(context)!.meaning, translation),
 
               const SizedBox(height: 16),
 
-              _buildBenefitsCard("Benefits", benefits),
+              _buildBenefitsCard(context, AppLocalizations.of(context)!.benefits, benefits),
             ],
           ),
         ),
@@ -121,7 +122,7 @@ class DuaaDetail extends StatelessWidget {
     );
   }
 
-  Widget _buildCard(String title, String text) {
+  Widget _buildCard(BuildContext context, String title, String text) {
     return Container(
       width: 380,
       padding: const EdgeInsets.all(16),
@@ -143,7 +144,7 @@ class DuaaDetail extends StatelessWidget {
     );
   }
 
-  Widget _buildBenefitsCard(String title, List<String> benefits) {
+  Widget _buildBenefitsCard(BuildContext context, String title, List<String> benefits) {
     return Container(
       width: 380,
       padding: const EdgeInsets.all(16),
@@ -156,12 +157,14 @@ class DuaaDetail extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
-            children: const [
-              Icon(Icons.star, color: Colors.black),
-              SizedBox(width: 6),
-              Text("Benefits",
-                  style: TextStyle(
-                      fontSize: 16, fontWeight: FontWeight.bold)),
+            children: [
+              const Icon(Icons.star, color: Colors.black),
+              const SizedBox(width: 6),
+              Text(
+                title,
+                style: const TextStyle(
+                    fontSize: 16, fontWeight: FontWeight.bold),
+              ),
             ],
           ),
           const SizedBox(height: 8),

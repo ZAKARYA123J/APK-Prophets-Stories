@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:histoires_prophetes/constants/colors.dart';
+import 'package:histoires_prophetes/l10n/app_localizations.dart';
 
 class PremiumNav extends StatelessWidget {
   final VoidCallback onTap;
@@ -24,19 +25,19 @@ class PremiumNav extends StatelessWidget {
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                children: const [
+                children: [
                   Text(
-                    'Go Premium',
-                    style: TextStyle(
+                    AppLocalizations.of(context)!.goPremium,
+                    style: const TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
                       color: Colors.black87,
                     ),
                   ),
-                  SizedBox(height: 4),
+                  const SizedBox(height: 4),
                   Text(
-                    'Unlock all features & remove ads',
-                    style: TextStyle(
+                    AppLocalizations.of(context)!.unlockAllFeatures,
+                    style: const TextStyle(
                       fontSize: 13,
                       color: Colors.black54,
                     ),

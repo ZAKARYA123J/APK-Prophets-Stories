@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:histoires_prophetes/constants/colors.dart';
-import 'package:histoires_prophetes/widgets/header.dart';
+import 'package:histoires_prophetes/l10n/app_localizations.dart';
+import 'package:histoires_prophetes/widgets/Header.dart';
 
 class FavoriteScreen extends StatefulWidget {
   const FavoriteScreen({super.key});
@@ -25,9 +26,9 @@ class _FavoriteScreenState extends State<FavoriteScreen> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   const Spacer(),
-                  const Text(
-                    "Sort By",
-                    style: TextStyle(
+                  Text(
+                    AppLocalizations.of(context)!.sortBy,
+                    style: const TextStyle(
                       fontWeight: FontWeight.bold,
                       fontSize: 18,
                     ),
@@ -45,7 +46,7 @@ class _FavoriteScreenState extends State<FavoriteScreen> {
                   ListTile(
                     leading: const Icon(Icons.access_time, color: Colors.black),
                     title: Text(
-                      "Newest",
+                      AppLocalizations.of(context)!.newest,
                       style: TextStyle(
                         color: selectedSort == "Newest"
                             ? AppColors.greenColor
@@ -64,7 +65,7 @@ class _FavoriteScreenState extends State<FavoriteScreen> {
                   ListTile(
                     leading: const Icon(Icons.arrow_downward, color: Colors.black),
                     title: Text(
-                      "A-Z",
+                      AppLocalizations.of(context)!.aToZ,
                       style: TextStyle(
                         color: selectedSort == "A-Z"
                             ? AppColors.greenColor
@@ -83,7 +84,7 @@ class _FavoriteScreenState extends State<FavoriteScreen> {
                   ListTile(
                     leading: const Icon(Icons.arrow_upward, color: Colors.black),
                     title: Text(
-                      "Z-A",
+                      AppLocalizations.of(context)!.zToA,
                       style: TextStyle(
                         color: selectedSort == "Z-A"
                             ? AppColors.greenColor
@@ -109,21 +110,29 @@ class _FavoriteScreenState extends State<FavoriteScreen> {
   }
 
 
-  final List<_FavoriteItem> favoriteStories = [
-    _FavoriteItem(title: 'Prophet Nuh (AS)', subtitle: 'The Builder of the Ark', icon: Icons.person, onTap: () {}),
-    _FavoriteItem(title: 'Prophet Hud (AS)', subtitle: 'Messenger to ʿĀd', icon: Icons.person, onTap: () {}),
-    _FavoriteItem(title: 'Prophet Isa (AS)', subtitle: 'The Spirit of Allah', icon: Icons.person, onTap: () {}),
-    _FavoriteItem(title: 'Prophet Ibrahim (AS)', subtitle: 'The Friend of Allah', icon: Icons.person, onTap: () {}),
-    _FavoriteItem(title: 'Prophet Musa (AS)', subtitle: 'The Chosen Messenger', icon: Icons.person, onTap: () {}),
-  ];
+  List<_FavoriteItem> _favoriteStories(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return [
+      _FavoriteItem(title: l10n.prophetNuhAs, subtitle: l10n.builderOfTheArk, icon: Icons.person, onTap: () {}),
+      _FavoriteItem(title: l10n.prophetHudAs, subtitle: l10n.messengerToAd, icon: Icons.person, onTap: () {}),
+      _FavoriteItem(title: l10n.prophetIsaAs, subtitle: l10n.spiritOfAllah, icon: Icons.person, onTap: () {}),
+      _FavoriteItem(title: l10n.prophetIbrahimAs, subtitle: l10n.friendOfAllah, icon: Icons.person, onTap: () {}),
+      _FavoriteItem(title: l10n.prophetMusaAs, subtitle: l10n.chosenMessenger, icon: Icons.person, onTap: () {}),
+    ];
+  }
 
-  final List<_FavoriteItem> favoriteDuas = [
-    _FavoriteItem(title: 'Dua for Patience', subtitle: 'From Surah Al-Baqarah', icon: Icons.favorite_border, onTap: () {}),
-    _FavoriteItem(title: 'Dua for Protection', subtitle: 'From Surah Al-Falaq', icon: Icons.favorite_border, onTap: () {}),
-  ];
+  List<_FavoriteItem> _favoriteDuas(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return [
+      _FavoriteItem(title: l10n.duaForPatience, subtitle: l10n.fromSurahAlBaqarah, icon: Icons.favorite_border, onTap: () {}),
+      _FavoriteItem(title: l10n.duaForProtection, subtitle: l10n.fromSurahAlFalaq, icon: Icons.favorite_border, onTap: () {}),
+    ];
+  }
 
   @override
   Widget build(BuildContext context) {
+    final favoriteStories = _favoriteStories(context);
+    final favoriteDuas = _favoriteDuas(context);
     return Scaffold(
       backgroundColor: Colors.white,
       body: SingleChildScrollView(
@@ -132,8 +141,8 @@ class _FavoriteScreenState extends State<FavoriteScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Header(
-              title: 'Favorites',
-              subtitle: 'Your saved Surahs and Duas',
+              title: AppLocalizations.of(context)!.favorites,
+              subtitle: AppLocalizations.of(context)!.yourSavedSurahsAndDuas,
               onBack: () => Navigator.pop(context),
             ),
 
@@ -144,9 +153,9 @@ class _FavoriteScreenState extends State<FavoriteScreen> {
                 TextButton.icon(
                   onPressed: _showSortDialog,
                   icon: const Icon(Icons.sort, color: Colors.black),
-                  label: const Text(
-                    "Sort By",
-                    style: TextStyle(color: Colors.black),
+                  label: Text(
+                    AppLocalizations.of(context)!.sortBy,
+                    style: const TextStyle(color: Colors.black),
                   ),
                 ),
               ],
@@ -174,7 +183,7 @@ class _FavoriteScreenState extends State<FavoriteScreen> {
             ),
             child: Center(
               child: Text(
-                'Stories',
+                AppLocalizations.of(context)!.stories,
                 style: TextStyle(
                   color: showStories ? Colors.white : Colors.black54,
                   fontWeight: FontWeight.bold,
@@ -195,7 +204,7 @@ class _FavoriteScreenState extends State<FavoriteScreen> {
             ),
             child: Center(
               child: Text(
-                'Duas',
+                AppLocalizations.of(context)!.duas,
                 style: TextStyle(
                   color: !showStories ? Colors.white : Colors.black54,
                   fontWeight: FontWeight.bold,

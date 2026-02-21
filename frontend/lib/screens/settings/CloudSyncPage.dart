@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:histoires_prophetes/constants/colors.dart';
+import 'package:histoires_prophetes/l10n/app_localizations.dart';
 import 'package:histoires_prophetes/widgets/Header.dart';
 import 'package:histoires_prophetes/widgets/ToggleCard.dart';
 
@@ -13,8 +14,8 @@ class CloudSyncPage extends StatelessWidget {
       body: Column(
         children: [
           Header(
-            title: "Cloud Sync",
-            subtitle: "Sync across all devices",
+            title: AppLocalizations.of(context)!.cloudSync,
+            subtitle: AppLocalizations.of(context)!.syncAcrossAllDevices,
             onBack: () => Navigator.pop(context),
           ),
           Expanded(
@@ -36,15 +37,19 @@ class CloudSyncPage extends StatelessWidget {
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
-                          children: const [
-                            Text("Sync Status",
-                                style: TextStyle(
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.bold)),
-                            SizedBox(height: 4),
-                            Text("Last synced: 5 minutes ago",
-                                style: TextStyle(
-                                    fontSize: 13, color: Colors.black54)),
+                          children: [
+                            Text(
+                              AppLocalizations.of(context)!.syncStatus,
+                              style: const TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.bold),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              AppLocalizations.of(context)!.lastSynced5MinAgo,
+                              style: const TextStyle(
+                                  fontSize: 13, color: Colors.black54),
+                            ),
                           ],
                         ),
                       ),
@@ -63,53 +68,46 @@ class CloudSyncPage extends StatelessWidget {
                 ),
 
                 const SizedBox(height: 24),
-
-                const Text(
-                  "Sync Settings",
-                  style: TextStyle(
+                Text(
+                  AppLocalizations.of(context)!.syncSettings,
+                  style: const TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
-
                 const SizedBox(height: 16),
-
                 ToggleCard(
                   icon: Icons.bookmark,
-                  title: "Bookmarks",
-                  description: "Saved verses & stories",
+                  title: AppLocalizations.of(context)!.bookmarks,
+                  description: AppLocalizations.of(context)!.savedVersesAndStories,
                   value: false,
                   onChanged: (val) {},
                 ),
                 const SizedBox(height: 12),
                 ToggleCard(
                   icon: Icons.note_alt,
-                  title: "Notes",
-                  description: "Your personal notes",
+                  title: AppLocalizations.of(context)!.notes,
+                  description: AppLocalizations.of(context)!.yourPersonalNotes,
                   value: false,
                   onChanged: (val) {},
                 ),
                 const SizedBox(height: 12),
                 ToggleCard(
                   icon: Icons.history,
-                  title: "Reading History",
-                  description: "Progress & completed stories",
+                  title: AppLocalizations.of(context)!.readingHistory,
+                  description: AppLocalizations.of(context)!.progressAndCompletedStories,
                   value: false,
                   onChanged: (val) {},
                 ),
-
                 const SizedBox(height: 24),
-
-                const Text(
-                  "Connected Devices",
-                  style: TextStyle(
+                Text(
+                  AppLocalizations.of(context)!.connectedDevices,
+                  style: const TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
-
                 const SizedBox(height: 16),
-
                 Container(
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
@@ -128,9 +126,9 @@ class CloudSyncPage extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(height: 4),
-                      const Text(
-                        "This device",
-                        style: TextStyle(
+                      Text(
+                        AppLocalizations.of(context)!.thisDevice,
+                        style: const TextStyle(
                           fontSize: 13,
                           color: Colors.black54,
                         ),
@@ -139,14 +137,14 @@ class CloudSyncPage extends StatelessWidget {
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                         decoration: BoxDecoration(
-                          color: AppColors.lightYellowColor, 
+                          color: AppColors.lightYellowColor,
                           borderRadius: BorderRadius.circular(20),
                         ),
-                        child: const Text(
-                          "Active",
-                          style: TextStyle(
+                        child: Text(
+                          AppLocalizations.of(context)!.active,
+                          style: const TextStyle(
                             fontSize: 12,
-                            color: AppColors.greenColor, 
+                            color: AppColors.greenColor,
                             fontWeight: FontWeight.w600,
                           ),
                         ),
@@ -154,10 +152,7 @@ class CloudSyncPage extends StatelessWidget {
                     ],
                   ),
                 ),
-
-
                 const SizedBox(height: 12),
-
                 Container(
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
@@ -171,14 +166,18 @@ class CloudSyncPage extends StatelessWidget {
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
-                          children: const [
-                            Text("iPad Air",
-                                style: TextStyle(
-                                    fontSize: 16, fontWeight: FontWeight.bold)),
-                            SizedBox(height: 4),
-                            Text("Last active 2 hours ago",
-                                style: TextStyle(
-                                    fontSize: 13, color: Colors.black54)),
+                          children: [
+                            const Text(
+                              "iPad Air",
+                              style: TextStyle(
+                                  fontSize: 16, fontWeight: FontWeight.bold),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              AppLocalizations.of(context)!.lastActive2HoursAgo,
+                              style: const TextStyle(
+                                  fontSize: 13, color: Colors.black54),
+                            ),
                           ],
                         ),
                       ),
@@ -186,45 +185,44 @@ class CloudSyncPage extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 24),
-
-              Container(
-                padding: const EdgeInsets.all(16),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: Colors.grey.shade300),
+                Container(
+                  padding: const EdgeInsets.all(16),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(color: Colors.grey.shade300),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        AppLocalizations.of(context)!.cloudStorage,
+                        style: const TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(8),
+                        child: LinearProgressIndicator(
+                          value: 15 / 100,
+                          minHeight: 8,
+                          backgroundColor: Colors.grey.shade200,
+                          valueColor: AlwaysStoppedAnimation<Color>(Colors.amber),
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        AppLocalizations.of(context)!.mbOfMbUsed("15", "100"),
+                        style: const TextStyle(
+                          fontSize: 13,
+                          color: Colors.black54,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Text(
-                      "Cloud Storage",
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    const SizedBox(height: 12),
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(8),
-                      child: LinearProgressIndicator(
-                        value: 15 / 100, 
-                        minHeight: 8,
-                        backgroundColor: Colors.grey.shade200,
-                        valueColor: AlwaysStoppedAnimation<Color>(Colors.amber),
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    const Text(
-                      "15 MB of 100 MB used",
-                      style: TextStyle(
-                        fontSize: 13,
-                        color: Colors.black54,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
 
               ],
             ),

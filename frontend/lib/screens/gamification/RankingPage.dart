@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:histoires_prophetes/constants/colors.dart';
+import 'package:histoires_prophetes/l10n/app_localizations.dart';
 import 'package:histoires_prophetes/widgets/GamificationTopLearnerCard.dart';
-import 'package:histoires_prophetes/widgets/header.dart';
+import 'package:histoires_prophetes/widgets/Header.dart';
 
 class RankingPage extends StatefulWidget {
   const RankingPage({super.key});
@@ -21,8 +22,8 @@ class _RankingPageState extends State<RankingPage> {
         child: Column(
           children: [
             Header(
-              title: "Ranking",
-              subtitle: "Continue learning to climb the ranks",
+              title: AppLocalizations.of(context)!.ranking,
+              subtitle: AppLocalizations.of(context)!.continueLearningToClimb,
               onBack: () => Navigator.pop(context),
             ),
 
@@ -41,9 +42,9 @@ class _RankingPageState extends State<RankingPage> {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    _buildFilterButton("Country", Icons.location_on),
-                    _buildFilterButton("Global", Icons.public),
-                    _buildFilterButton("Friends", Icons.group),
+                    _buildFilterButton(context, "Country", AppLocalizations.of(context)!.country, Icons.location_on),
+                    _buildFilterButton(context, "Global", AppLocalizations.of(context)!.global, Icons.public),
+                    _buildFilterButton(context, "Friends", AppLocalizations.of(context)!.friends, Icons.group),
                   ],
                 ),
               ),
@@ -155,8 +156,8 @@ class _RankingPageState extends State<RankingPage> {
     );
   }
 
-  Widget _buildFilterButton(String label, IconData icon) {
-    final bool isActive = selected == label;
+  Widget _buildFilterButton(BuildContext context, String value, String label, IconData icon) {
+    final bool isActive = selected == value;
     final Color bgColor = isActive ? AppColors.greenColor : Colors.white;
     final Color textColor = isActive ? Colors.white : Colors.black;
     final Color iconColor = isActive ? Colors.white : Colors.black;
@@ -164,7 +165,7 @@ class _RankingPageState extends State<RankingPage> {
     return GestureDetector(
       onTap: () {
         setState(() {
-          selected = label;
+          selected = value;
         });
       },
       child: Container(

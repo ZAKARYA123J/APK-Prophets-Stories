@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:histoires_prophetes/l10n/app_localizations.dart';
 import 'package:histoires_prophetes/widgets/Header.dart';
 import 'package:histoires_prophetes/widgets/OfflineCard.dart'; 
 
@@ -15,16 +16,16 @@ class OfflinePage extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Header(
-              title: "Offline Mode",
-              subtitle: "Your downloaded stories",
+              title: AppLocalizations.of(context)!.offlineMode,
+              subtitle: AppLocalizations.of(context)!.yourDownloadedStories,
               onBack: () => Navigator.pop(context),
             ),
 
             const SizedBox(height: 24),
 
             OfflineCard(
-              title: "Prophet Yusuf (AS)",
-              subtitle: "The story of patience, dreams",
+              title: AppLocalizations.of(context)!.prophetYusufAs,
+              subtitle: AppLocalizations.of(context)!.theStoryOfPatienceDreams,
               chapterCount: 12,
               sizeMB: 12.5,
               icon: Icons.menu_book,
@@ -34,8 +35,8 @@ class OfflinePage extends StatelessWidget {
             const SizedBox(height: 12),
 
             OfflineCard(
-              title: "Prophet Ibrahim (AS)",
-              subtitle: "Father of Prophets",
+              title: AppLocalizations.of(context)!.prophetIbrahimAs,
+              subtitle: AppLocalizations.of(context)!.fatherOfProphets,
               chapterCount: 8,
               sizeMB: 12.5,
               icon: Icons.menu_book,

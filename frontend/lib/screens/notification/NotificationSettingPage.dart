@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:histoires_prophetes/widgets/header.dart';
 import 'package:histoires_prophetes/constants/colors.dart';
+import 'package:histoires_prophetes/l10n/app_localizations.dart';
+import 'package:histoires_prophetes/widgets/Header.dart';
 
 class NotificationSettingsPage extends StatefulWidget {
   const NotificationSettingsPage({super.key});
@@ -41,7 +42,7 @@ class _NotificationSettingsPageState extends State<NotificationSettingsPage> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Header(
-            title: "Notification Settings",
+            title: AppLocalizations.of(context)!.notificationSettings,
             subtitle: "",
             onBack: () => Navigator.pop(context),
           ),
@@ -52,48 +53,48 @@ class _NotificationSettingsPageState extends State<NotificationSettingsPage> {
               padding: const EdgeInsets.symmetric(horizontal: 16),
               children: [
                 _buildToggle(
-                  title: "Enable All Notifications",
-                  subtitle: "Turn on all notification types",
+                  title: AppLocalizations.of(context)!.enableAllNotifications,
+                  subtitle: AppLocalizations.of(context)!.turnOnAllNotificationTypes,
                   value: enableAll,
                   onChanged: _toggleEnableAll,
                 ),
                 _buildDivider(),
 
                 _buildToggle(
-                  title: "Dua of the Day",
-                  subtitle: "Daily inspirational reminder",
+                  title: AppLocalizations.of(context)!.duaOfTheDay,
+                  subtitle: AppLocalizations.of(context)!.dailyInspirationalReminder,
                   value: duaOfDay,
                   onChanged: (val) => setState(() => duaOfDay = val),
                 ),
                 _buildDivider(),
 
                 _buildToggle(
-                  title: "Morning Reminder",
-                  subtitle: "Reminder at 7:00 AM",
+                  title: AppLocalizations.of(context)!.morningReminder,
+                  subtitle: AppLocalizations.of(context)!.reminderAt7,
                   value: morningReminder,
                   onChanged: (val) => setState(() => morningReminder = val),
                 ),
                 _buildDivider(),
 
                 _buildToggle(
-                  title: "Evening Reminder",
-                  subtitle: "Reminder at 8:00 PM",
+                  title: AppLocalizations.of(context)!.eveningReminder,
+                  subtitle: AppLocalizations.of(context)!.reminderAt8,
                   value: eveningReminder,
                   onChanged: (val) => setState(() => eveningReminder = val),
                 ),
                 _buildDivider(),
 
                 _buildToggle(
-                  title: "Events Reminder",
-                  subtitle: "Special events notifications",
+                  title: AppLocalizations.of(context)!.eventsReminder,
+                  subtitle: AppLocalizations.of(context)!.specialEventsNotifications,
                   value: eventsReminder,
                   onChanged: (val) => setState(() => eventsReminder = val),
                 ),
                 _buildDivider(),
 
                 const SizedBox(height: 30),
-                const Text(
-                  "Reminder Times",
+                Text(
+                  AppLocalizations.of(context)!.reminderTimes,
                   style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.bold,

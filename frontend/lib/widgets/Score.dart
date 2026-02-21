@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:histoires_prophetes/constants/colors.dart';
+import 'package:histoires_prophetes/l10n/app_localizations.dart';
 
 class Score extends StatelessWidget {
   const Score({super.key});
@@ -16,24 +17,24 @@ class Score extends StatelessWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Expanded(child: _buildStatCard(Icons.menu_book, "28", "Stories Read")),
+                Expanded(child: _buildStatCard(context, Icons.menu_book, "28", AppLocalizations.of(context)!.storiesRead)),
                 const SizedBox(width: 4),
-                Expanded(child: _buildStatCard(Icons.local_fire_department, "7", "Day Streak")),
+                Expanded(child: _buildStatCard(context, Icons.local_fire_department, "7", AppLocalizations.of(context)!.dayStreak)),
                 const SizedBox(width: 4),
-                Expanded(child: _buildStatCard(Icons.favorite, "12", "Favorite")),
+                Expanded(child: _buildStatCard(context, Icons.favorite, "12", AppLocalizations.of(context)!.favorite)),
                 const SizedBox(width: 4),
-                Expanded(child: _buildStatCard(Icons.access_time, "10h 20m", "Total Time")),
+                Expanded(child: _buildStatCard(context, Icons.access_time, "10h 20m", AppLocalizations.of(context)!.totalTime)),
               ],
             ),
           ),
 
           const SizedBox(height: 24),
 
-          const Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
             child: Text(
-              "Your Spiritual Rewards",
-              style: TextStyle(
+              AppLocalizations.of(context)!.yourSpiritualRewards,
+              style: const TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
                 color: Colors.black,
@@ -54,11 +55,11 @@ class Score extends StatelessWidget {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Expanded(child: _buildRewardCard(Icons.monetization_on, "140", "Coins")),
+                  Expanded(child: _buildRewardCard(context, Icons.monetization_on, "140", AppLocalizations.of(context)!.coins)),
                   const SizedBox(width: 8),
-                  Expanded(child: _buildRewardCard(Icons.smart_toy, "100", "AI Coins")),
+                  Expanded(child: _buildRewardCard(context, Icons.smart_toy, "100", AppLocalizations.of(context)!.aiCoins)),
                   const SizedBox(width: 8),
-                  Expanded(child: _buildRewardCard(Icons.emoji_events, "5", "Badges")),
+                  Expanded(child: _buildRewardCard(context, Icons.emoji_events, "5", AppLocalizations.of(context)!.badges)),
                   const SizedBox(width: 8),
                 ],
               ),
@@ -69,7 +70,7 @@ class Score extends StatelessWidget {
     );
   }
 
-  Widget _buildStatCard(IconData icon, String value, String label) {
+  Widget _buildStatCard(BuildContext context, IconData icon, String value, String label) {
   return Container(
     padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
     decoration: BoxDecoration(
@@ -116,38 +117,44 @@ class Score extends StatelessWidget {
 }
 
 
-  Widget _buildRewardCard(IconData icon, String value, String label) {
+  Widget _buildRewardCard(BuildContext context, IconData icon, String value, String label) {
     return Container(
-      padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 14),
+      padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 8),
       decoration: BoxDecoration(
         color: AppColors.greenColor,
         borderRadius: BorderRadius.circular(12),
       ),
       child: Row(
-        mainAxisSize: MainAxisSize.min,
         children: [
           Icon(icon, color: Colors.white, size: 18),
           const SizedBox(width: 6),
-          Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                value,
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.yellowColor,
+          Expanded(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  value,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.yellowColor,
+                  ),
                 ),
-              ),
-              Text(
-                label,
-                style: TextStyle(
-                  fontSize: 11,
-                  color: AppColors.yellowColor,
+                Text(
+                  label,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontSize: 11,
+                    color: AppColors.yellowColor,
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ],
       ),

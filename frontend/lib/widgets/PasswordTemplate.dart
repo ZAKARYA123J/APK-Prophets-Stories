@@ -6,7 +6,8 @@ class PasswordTemplate extends StatelessWidget {
   final String description;
   final Widget inputWidget;
   final VoidCallback onPressed;
-  final VoidCallback? onBack; 
+  final VoidCallback? onBack;
+  final String? buttonText;
 
   const PasswordTemplate({
     super.key,
@@ -15,6 +16,7 @@ class PasswordTemplate extends StatelessWidget {
     required this.inputWidget,
     required this.onPressed,
     this.onBack,
+    this.buttonText,
   });
 
   @override
@@ -78,8 +80,8 @@ class PasswordTemplate extends StatelessWidget {
               const SizedBox(height: 40),
               
               CustomButton(
-                text: "Continue",
-                onPressed :(){},
+                text: buttonText ?? "Continue",
+                onPressed: onPressed,
               ),
               const SizedBox(height: 20),
             ],

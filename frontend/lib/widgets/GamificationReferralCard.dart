@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:histoires_prophetes/constants/colors.dart'; 
+import 'package:histoires_prophetes/constants/colors.dart';
+import 'package:histoires_prophetes/l10n/app_localizations.dart'; 
 
 class GamificationReferralCard extends StatelessWidget {
   const GamificationReferralCard({super.key});
@@ -27,12 +28,12 @@ class GamificationReferralCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
-            children: const [
-              Icon(Icons.card_giftcard, color: Colors.orange, size: 28),
-              SizedBox(width: 8),
+            children: [
+              const Icon(Icons.card_giftcard, color: Colors.orange, size: 28),
+              const SizedBox(width: 8),
               Text(
-                "How does it work?",
-                style: TextStyle(
+                AppLocalizations.of(context)!.howDoesItWork,
+                style: const TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
                 ),
@@ -40,12 +41,9 @@ class GamificationReferralCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 12),
-
-          const Text(
-            "Share your code with your friends. "
-            "When they sign up and read their first Chapter, "
-            "you earn 50 Good Deeds.",
-            style: TextStyle(fontSize: 14, color: Colors.black87),
+          Text(
+            AppLocalizations.of(context)!.shareCodeDescription,
+            style: const TextStyle(fontSize: 14, color: Colors.black87),
           ),
           const SizedBox(height: 20),
 

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:histoires_prophetes/constants/colors.dart';
+import 'package:histoires_prophetes/l10n/app_localizations.dart';
 
 class RecentReadingItem {
   final String title;
@@ -33,15 +34,15 @@ class RecentReading extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            const Text(
-              'Recent Readings',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            Text(
+              AppLocalizations.of(context)!.recentReadings,
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
             GestureDetector(
               onTap: onViewAll,
-              child: const Text(
-                'View All',
-                style: TextStyle(color: AppColors.yellowColor),
+              child: Text(
+                AppLocalizations.of(context)!.viewAll,
+                style: const TextStyle(color: AppColors.yellowColor),
               ),
             ),
           ],

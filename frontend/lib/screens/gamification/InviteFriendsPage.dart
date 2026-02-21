@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:histoires_prophetes/constants/colors.dart';
+import 'package:histoires_prophetes/l10n/app_localizations.dart';
 import 'package:histoires_prophetes/widgets/CustomButton.dart';
 import 'package:histoires_prophetes/widgets/GamificationReferralCard.dart';
 import 'package:histoires_prophetes/widgets/GamificationSpecialRewards.dart';
 import 'package:histoires_prophetes/widgets/GamificationStatCard.dart';
-import 'package:histoires_prophetes/widgets/header.dart';
+import 'package:histoires_prophetes/widgets/Header.dart';
 
 class InviteFriendsPage extends StatelessWidget {
   const InviteFriendsPage({super.key});
@@ -18,37 +19,37 @@ class InviteFriendsPage extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Header(
-              title: "Invite your Friends",
-              subtitle: "Share and earn rewards",
+              title: AppLocalizations.of(context)!.inviteYourFriends,
+              subtitle: AppLocalizations.of(context)!.shareAndEarnRewards,
               onBack: () => Navigator.pop(context),
             ),
             const SizedBox(height: 20),
 
             Row(
-              children: const [
+              children: [
                 GamificationStatCard(
                   color: AppColors.yellowColor,
                   icon: Icons.group,
                   value: "7",
-                  label: "Friends Invited",
+                  label: AppLocalizations.of(context)!.friendsInvited,
                 ),
                 GamificationStatCard(
                   color: AppColors.greenColor,
                   icon: Icons.card_giftcard,
                   value: "250",
-                  label: "Earned Good Deeds",
+                  label: AppLocalizations.of(context)!.earnedGoodDeeds,
                 ),
               ],
             ),
             const SizedBox(height: 20),
 
-            const GamificationReferralCard(),
+            GamificationReferralCard(),
             const SizedBox(height: 20),
 
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: CustomButton(
-                text: "Share Invite Link",
+                text: AppLocalizations.of(context)!.shareInviteLink,
                 onPressed: () {
                 },
               ),

@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:histoires_prophetes/constants/colors.dart';
+import 'package:histoires_prophetes/l10n/app_localizations.dart';
 import 'package:histoires_prophetes/screens/gamification/EarnCoinsPage.dart';
 import 'package:histoires_prophetes/screens/gamification/GamificationChallengePage.dart';
 import 'package:histoires_prophetes/widgets/AchievementCard.dart';
 import 'package:histoires_prophetes/widgets/CustomButton.dart';
-import 'package:histoires_prophetes/widgets/header.dart';
+import 'package:histoires_prophetes/widgets/Header.dart';
 
 class DailyReflectionPage extends StatelessWidget {
   const DailyReflectionPage({super.key});
@@ -17,8 +18,8 @@ class DailyReflectionPage extends StatelessWidget {
         child: Column(
           children: [
             Header(
-              title: "Daily Reflection",
-              subtitle: "Reflect today, grow spiritually",
+              title: AppLocalizations.of(context)!.dailyReflection,
+              subtitle: AppLocalizations.of(context)!.quickReflectionForSpiritualGrowth,
               onBack: () => Navigator.pop(context),
             ),
 
@@ -56,8 +57,8 @@ class DailyReflectionPage extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: 16),
-                    const Text(
-                      "Daily Reflection",
+                    Text(
+                      AppLocalizations.of(context)!.dailyReflection,
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: 18,

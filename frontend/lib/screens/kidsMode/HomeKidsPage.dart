@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:histoires_prophetes/l10n/app_localizations.dart';
 import 'package:histoires_prophetes/widgets/HomeKidsHeader.dart';
 import 'package:histoires_prophetes/widgets/KidsStories.dart';
 import 'package:histoires_prophetes/widgets/kidsLearningProgressCard.dart';
@@ -19,7 +20,7 @@ class HomeKidsPage extends StatelessWidget {
           const SizedBox(height: 40),
 
           KidsLearningProgressCard(
-            title: "Prophet Ibrahim (AS) and the Big Test",
+            title: AppLocalizations.of(context)!.prophetIbrahimAsAndTheBigTest,
             progress: 0.45,
             onTap: () => debugPrint("Continue Ibrahim"),
             leading: Image.asset("assets/images/image13.png", width: 32, height: 27),
@@ -29,7 +30,7 @@ class HomeKidsPage extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: Text(
-              "Recommended stories",
+              AppLocalizations.of(context)!.recommendedStories,
               style: const TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
@@ -42,19 +43,19 @@ class HomeKidsPage extends StatelessWidget {
                 ? Center(
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
-                      children: const [
+                      children: [
                         Text(
-                          "No story yet",
-                          style: TextStyle(
+                          AppLocalizations.of(context)!.noStoryYet,
+                          style: const TextStyle(
                             fontSize: 20,
                             fontWeight: FontWeight.bold,
                             color: Colors.black87,
                           ),
                         ),
-                        SizedBox(height: 8),
+                        const SizedBox(height: 8),
                         Text(
-                          "Tap any story below to begin",
-                          style: TextStyle(
+                          AppLocalizations.of(context)!.tapAnyStoryBelowToBegin,
+                          style: const TextStyle(
                             fontSize: 15,
                             color: Colors.black54,
                           ),

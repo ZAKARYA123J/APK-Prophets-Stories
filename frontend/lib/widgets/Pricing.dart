@@ -1,19 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:histoires_prophetes/constants/colors.dart';
+import 'package:histoires_prophetes/l10n/app_localizations.dart';
 
 class Pricing extends StatelessWidget {
   const Pricing({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start, 
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Padding(
-          padding: EdgeInsets.only(left: 16),
+        Padding(
+          padding: const EdgeInsets.only(left: 16),
           child: Text(
-            "Choose Your Plan",
-            style: TextStyle(
+            l10n.chooseYourPlan,
+            style: const TextStyle(
               fontSize: 22,
               fontWeight: FontWeight.bold,
             ),
@@ -23,21 +25,21 @@ class Pricing extends StatelessWidget {
 
         _buildPlanCard(
           priceMain: "4.99",
-          priceSuffix: "/month",
-          title: "Monthly",
+          priceSuffix: l10n.perMonth,
+          title: l10n.monthly,
         ),
 
         _buildPlanCard(
           priceMain: "20.99",
-          title: "Quarterly",
+          title: l10n.quarterly,
         ),
 
         _buildPlanCard(
           priceMain: "34.99",
-          priceSuffix: "/year",
-          title: "Yearly",
-          badgeText: "Best Value",
-          discountText: "Save 33%",
+          priceSuffix: l10n.perYear,
+          title: l10n.yearly,
+          badgeText: l10n.bestValue,
+          discountText: l10n.savePercent("33"),
           fixedHeight: 140,
         ),
       ],

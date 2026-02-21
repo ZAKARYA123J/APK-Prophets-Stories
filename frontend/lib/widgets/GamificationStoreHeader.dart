@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:histoires_prophetes/constants/colors.dart';
+import 'package:histoires_prophetes/l10n/app_localizations.dart';
 
 class GamificationStoreHeader extends StatelessWidget implements PreferredSizeWidget {
   final String title;
@@ -40,7 +41,7 @@ class GamificationStoreHeader extends StatelessWidget implements PreferredSizeWi
                     const Icon(Icons.monetization_on, color: Colors.yellow),
                     const SizedBox(width: 6),
                     Text(
-                      "$coins Coins",
+                      "$coins ${AppLocalizations.of(context)!.coins}",
                       style: const TextStyle(
                         color: Colors.black87,
                         fontWeight: FontWeight.bold,
@@ -80,7 +81,7 @@ class GamificationStoreHeader extends StatelessWidget implements PreferredSizeWi
           TextField(
             textAlign: TextAlign.center,
             decoration: InputDecoration(
-              hintText: "Search for a spiritual object",
+              hintText: AppLocalizations.of(context)!.searchForSpiritualObject,
               hintStyle: const TextStyle(color: Colors.grey),
               prefixIcon: const Icon(Icons.search, color: Colors.grey),
               filled: true,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:histoires_prophetes/constants/colors.dart';
+import 'package:histoires_prophetes/l10n/app_localizations.dart';
 
 class GamificationDailyReflectionCard extends StatelessWidget {
   final VoidCallback? onTap;
@@ -45,19 +46,19 @@ class GamificationDailyReflectionCard extends StatelessWidget {
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                children: const [
+                children: [
                   Text(
-                    "Daily Reflection",
-                    style: TextStyle(
+                    AppLocalizations.of(context)!.dailyReflection,
+                    style: const TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
                       color: Colors.white,
                     ),
                   ),
-                  SizedBox(height: 4),
+                  const SizedBox(height: 4),
                   Text(
-                    "A quick reflection for spiritual growth.",
-                    style: TextStyle(
+                    AppLocalizations.of(context)!.quickReflectionForSpiritualGrowth,
+                    style: const TextStyle(
                       fontSize: 14,
                       color: Colors.white,
                     ),

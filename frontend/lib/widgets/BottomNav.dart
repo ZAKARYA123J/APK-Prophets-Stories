@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:histoires_prophetes/constants/colors.dart';
+import 'package:histoires_prophetes/l10n/app_localizations.dart';
 import 'package:histoires_prophetes/screens/duaa/duaa_screen.dart';
 import 'package:histoires_prophetes/screens/favorite/favorite_screen.dart';
 import 'package:histoires_prophetes/screens/gamification/gamification_screen.dart';
@@ -35,6 +36,7 @@ class _BottomNavState extends State<BottomNav> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
       body: _pages[_selectedIndex],
       bottomNavigationBar: BottomNavigationBar(
@@ -46,11 +48,11 @@ class _BottomNavState extends State<BottomNav> {
         items: [
           BottomNavigationBarItem(
             icon: Icon(Icons.home, color: _getIconColor(0)),
-            label: 'Home',
+            label: l10n.home,
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.menu_book, color: _getIconColor(1)),
-            label: 'Dua',
+            label: l10n.dua,
           ),
           BottomNavigationBarItem(
             icon: Container(
@@ -68,11 +70,11 @@ class _BottomNavState extends State<BottomNav> {
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.emoji_events, color: _getIconColor(3)),
-            label: 'Gamification',
+            label: l10n.gamification,
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.person, color: _getIconColor(4)),
-            label: 'Profile',
+            label: l10n.profile,
           ),
         ],
       ),

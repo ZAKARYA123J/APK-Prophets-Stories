@@ -19,6 +19,9 @@ class DuaaCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final locale = Localizations.localeOf(context).languageCode;
+    final title = duaa.getTitle(locale);
+    final texte = duaa.getTexte(locale);
     return GestureDetector(
       onTap: () {
         final Map<String, Widget Function()> categoryPages = {
@@ -32,10 +35,10 @@ class DuaaCard extends StatelessWidget {
           "Travel": () => TravelDuaaPage(),
         };
 
-        if (categoryPages.containsKey(duaa.category)) {
+        if (categoryPages.containsKey(duaa.categoryKey)) {
           Navigator.push(
             context,
-            MaterialPageRoute(builder: (_) => categoryPages[duaa.category]!()),
+            MaterialPageRoute(builder: (_) => categoryPages[duaa.categoryKey]!()),
           );
         }
       },
@@ -64,7 +67,7 @@ class DuaaCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    duaa.title,
+                    title,
                     style: const TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.bold,
@@ -72,7 +75,7 @@ class DuaaCard extends StatelessWidget {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    duaa.texte,
+                    texte,
                     style: const TextStyle(
                       fontSize: 13,
                       color: Colors.black87,

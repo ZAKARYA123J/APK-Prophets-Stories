@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:histoires_prophetes/widgets/Header.dart';
 import 'package:histoires_prophetes/constants/colors.dart';
+import 'package:histoires_prophetes/l10n/app_localizations.dart';
+import 'package:histoires_prophetes/widgets/Header.dart';
 import 'package:histoires_prophetes/widgets/QuizResultCard.dart';
 
 class QuizResultPage extends StatelessWidget {
@@ -17,7 +18,7 @@ class QuizResultPage extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Header(
-                title: "Quiz Results",
+                title: AppLocalizations.of(context)!.quizResults,
                 subtitle: "",
                 onBack: () => Navigator.pop(context),
               ),
@@ -26,9 +27,9 @@ class QuizResultPage extends StatelessWidget {
               QuizResultCard(),
               const SizedBox(height: 24),
 
-              const Text(
-                "Review Incorrect Answers",
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+              Text(
+                AppLocalizations.of(context)!.reviewIncorrectAnswers,
+                style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 12),
 
@@ -90,7 +91,7 @@ class QuizResultPage extends StatelessWidget {
                       ),
                       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                     ),
-                    child: const Text("Retry All Quiz"),
+                    child: Text(AppLocalizations.of(context)!.retryAllQuiz),
                   ),
                   const SizedBox(width: 12),
                   OutlinedButton(
@@ -103,7 +104,7 @@ class QuizResultPage extends StatelessWidget {
                       ),
                       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                     ),
-                    child: const Text("Retry Wrong Only"),
+                    child: Text(AppLocalizations.of(context)!.retryWrongOnly),
                   ),
                 ],
               ),

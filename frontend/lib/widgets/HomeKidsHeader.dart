@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:histoires_prophetes/constants/colors.dart';
+import 'package:histoires_prophetes/l10n/app_localizations.dart';
 
 class HomeKidsHeader extends StatelessWidget {
   final int coins;
@@ -25,20 +26,20 @@ class HomeKidsHeader extends StatelessWidget {
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              children: const [
-              SizedBox(height: 30),
+              children: [
+                const SizedBox(height: 30),
                 Text(
-                  "Salam, Little Explorer!",
-                  style: TextStyle(
+                  AppLocalizations.of(context)!.salamLittleExplorer,
+                  style: const TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
                     color: Colors.black,
                   ),
                 ),
-                SizedBox(height: 6),
+                const SizedBox(height: 6),
                 Text(
-                  "Ready for amazing stories today?",
-                  style: TextStyle(
+                  AppLocalizations.of(context)!.readyForAmazingStoriesToday,
+                  style: const TextStyle(
                     fontSize: 13,
                     color: Colors.black,
                   ),
@@ -46,15 +47,14 @@ class HomeKidsHeader extends StatelessWidget {
               ],
             ),
           ),
-    
           Column(
             children: [
-              SizedBox(height: 30),
+              const SizedBox(height: 30),
               _StatCard(icon: Icons.monetization_on, value: coins.toString()),
               const SizedBox(height: 4),
-              const Text(
-                "Coins",
-                style: TextStyle(
+              Text(
+                AppLocalizations.of(context)!.coins,
+                style: const TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.bold,
                   color: Colors.black,

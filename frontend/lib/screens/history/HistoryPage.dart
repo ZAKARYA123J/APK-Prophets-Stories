@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:histoires_prophetes/constants/colors.dart';
-import 'package:histoires_prophetes/widgets/header.dart';
+import 'package:histoires_prophetes/l10n/app_localizations.dart';
+import 'package:histoires_prophetes/widgets/Header.dart';
 
 class HistoryPage extends StatefulWidget {
   const HistoryPage({super.key});
@@ -78,9 +79,9 @@ class _HistoryPageState extends State<HistoryPage> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               const Spacer(),
-              const Text(
-                "Filter History",
-                style: TextStyle(
+              Text(
+                AppLocalizations.of(context)!.filterHistory,
+                style: const TextStyle(
                   fontWeight: FontWeight.bold,
                   fontSize: 18,
                 ),
@@ -95,9 +96,9 @@ class _HistoryPageState extends State<HistoryPage> {
           content: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              _buildFilterOption("All"),
-              _buildFilterOption("Today"),
-              _buildFilterOption("This Week"),
+              _buildFilterOption(context, "All"),
+              _buildFilterOption(context, "Today"),
+              _buildFilterOption(context, "This Week"),
             ],
           ),
         );
@@ -105,11 +106,13 @@ class _HistoryPageState extends State<HistoryPage> {
     );
   }
 
-  Widget _buildFilterOption(String option) {
+  Widget _buildFilterOption(BuildContext context, String option) {
+    final l10n = AppLocalizations.of(context)!;
+    final label = option == "All" ? l10n.all : option == "Today" ? l10n.today : l10n.thisWeek;
     return ListTile(
       leading: const Icon(Icons.filter_list, color: Colors.black),
       title: Text(
-        option,
+        label,
         style: TextStyle(
           color: selectedFilter == option ? AppColors.greenColor : Colors.black,
           fontWeight: FontWeight.w600,
@@ -162,14 +165,29 @@ class _HistoryPageState extends State<HistoryPage> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Header(
-              title: 'History',
+              title: AppLocalizations.of(context)!.history,
               subtitle: '',
               onBack: () => Navigator.pop(context),
             ),
 
             const SizedBox(height: 12),
 
-            Row( mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [ const Text( "Recently viewed stories & duas", style: TextStyle( fontSize: 16, fontWeight: FontWeight.bold, ), ), TextButton( onPressed: () { setState(() { historyStories.clear(); historyDuas.clear(); }); }, child: const Text( "Clear all", style: TextStyle( color: Colors.black, fontWeight: FontWeight.w600, ), ), ), ], ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  AppLocalizations.of(context)!.recentlyViewedStoriesDuas,
+                  style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                ),
+                TextButton(
+                  onPressed: () { setState(() { historyStories.clear(); historyDuas.clear(); }); },
+                  child: Text(
+                    AppLocalizations.of(context)!.clearAll,
+                    style: const TextStyle(color: Colors.black, fontWeight: FontWeight.w600),
+                  ),
+                ),
+              ],
+            ),
 
             const SizedBox(height: 6),
             Row(
@@ -187,7 +205,7 @@ class _HistoryPageState extends State<HistoryPage> {
                   label: Row(
                     children: [
                       Text(
-                        selectedFilter,
+                        selectedFilter == "All" ? AppLocalizations.of(context)!.all : selectedFilter == "Today" ? AppLocalizations.of(context)!.today : AppLocalizations.of(context)!.thisWeek,
                         style: const TextStyle(color: Colors.white),
                       ),
                       const Icon(Icons.arrow_drop_down, color: Colors.white),
@@ -218,7 +236,7 @@ class _HistoryPageState extends State<HistoryPage> {
                         ),
                         child: Center(
                           child: Text(
-                            'Stories',
+                            AppLocalizations.of(context)!.stories,
                             style: TextStyle(
                               color: showStories ? Colors.white : Colors.black54,
                               fontWeight: FontWeight.bold,
@@ -239,7 +257,7 @@ class _HistoryPageState extends State<HistoryPage> {
                         ),
                         child: Center(
                           child: Text(
-                            'Duas',
+                            AppLocalizations.of(context)!.duas,
                             style: TextStyle(
                               color: !showStories ? Colors.white : Colors.black54,
                               fontWeight: FontWeight.bold,

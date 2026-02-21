@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:histoires_prophetes/l10n/app_localizations.dart';
 import 'package:histoires_prophetes/widgets/Header.dart';
 import 'package:histoires_prophetes/widgets/DownloadCard.dart';
 
@@ -19,8 +20,8 @@ class DownloadsPage extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Header(
-              title: "Downloads",
-              subtitle: "Your downloaded stories",
+              title: AppLocalizations.of(context)!.downloads,
+              subtitle: AppLocalizations.of(context)!.yourDownloadedStories,
               onBack: () => Navigator.pop(context),
             ),
             const SizedBox(height: 24),
@@ -28,7 +29,7 @@ class DownloadsPage extends StatelessWidget {
             Column(
               children: [
                 DownloadCard(
-                  title: "Prophet Musa",
+                  title: AppLocalizations.of(context)!.prophetMusaAs,
                   chapterCount: 12,
                   sizeMB: 12.5,
                   isDownloading: true,
@@ -36,7 +37,7 @@ class DownloadsPage extends StatelessWidget {
                   onPause: () => debugPrint("Pause Musa"),
                 ),
                 DownloadCard(
-                  title: "Prophet Yusuf (AS)",
+                  title: AppLocalizations.of(context)!.prophetYusufAs,
                   chapterCount: 12,
                   sizeMB: 12.5,
                   isDownloading: false,
@@ -48,9 +49,9 @@ class DownloadsPage extends StatelessWidget {
 
             const SizedBox(height: 32),
 
-            const Text(
-              "Storage",
-              style: TextStyle(
+            Text(
+              AppLocalizations.of(context)!.storage,
+              style: const TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.bold,
                 color: Colors.black,
@@ -71,11 +72,11 @@ class DownloadsPage extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  "${usedGB.toStringAsFixed(1)} GB used",
+                  AppLocalizations.of(context)!.gbUsed(usedGB.toStringAsFixed(1)),
                   style: const TextStyle(color: Colors.black54),
                 ),
                 Text(
-                  "${totalGB.toStringAsFixed(0)} GB total",
+                  AppLocalizations.of(context)!.gbTotal(totalGB.toStringAsFixed(0)),
                   style: const TextStyle(color: Colors.black54),
                 ),
               ],

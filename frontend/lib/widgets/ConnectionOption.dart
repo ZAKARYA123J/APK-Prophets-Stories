@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:histoires_prophetes/constants/colors.dart';
+import 'package:histoires_prophetes/l10n/app_localizations.dart';
 
 class ConnectionOption extends StatelessWidget {
   final String bottomText;
@@ -15,16 +16,17 @@ class ConnectionOption extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        const Row(
+        Row(
           children: [
-            Expanded(child: Divider(thickness: 1 , color: AppColors.greyColor)),
+            const Expanded(child: Divider(thickness: 1, color: AppColors.greyColor)),
             Padding(
-              padding: EdgeInsets.symmetric(horizontal: 8.0),
-              child: Text("Or",
-              style: TextStyle(fontSize: 16),
+              padding: const EdgeInsets.symmetric(horizontal: 8.0),
+              child: Text(
+                AppLocalizations.of(context)!.orLabel,
+                style: const TextStyle(fontSize: 16),
+              ),
             ),
-            ),
-            Expanded(child: Divider(thickness: 1 , color: AppColors.greyColor)),
+            const Expanded(child: Divider(thickness: 1, color: AppColors.greyColor)),
           ],
         ),
         const SizedBox(height: 20),

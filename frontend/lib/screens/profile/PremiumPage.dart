@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:histoires_prophetes/l10n/app_localizations.dart';
 import 'package:histoires_prophetes/widgets/CustomButton.dart';
 import 'package:histoires_prophetes/widgets/PremiumServices.dart';
-import 'package:histoires_prophetes/widgets/header.dart';
-import 'package:histoires_prophetes/widgets/pricing.dart';
+import 'package:histoires_prophetes/widgets/Header.dart';
+import 'package:histoires_prophetes/widgets/Pricing.dart';
 
 class PremiumPage extends StatelessWidget {
   const PremiumPage({super.key});
@@ -16,8 +17,8 @@ class PremiumPage extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Header(
-              title: "Go Premium",
-              subtitle: "Unlock all features",
+              title: AppLocalizations.of(context)!.goPremium,
+              subtitle: AppLocalizations.of(context)!.goPremiumUnlockAll,
               onBack: () => Navigator.pop(context),
             ),
 
@@ -31,7 +32,7 @@ class PremiumPage extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: CustomButton(
-                text: "Start Free Trial",
+                text: AppLocalizations.of(context)!.startFreeTrial,
                 onPressed: () {
                   // Action du bouton
                 },
@@ -39,12 +40,12 @@ class PremiumPage extends StatelessWidget {
             ),
 
             const SizedBox(height: 16),
-            const Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
               child: Center(
                 child: Text(
-                  "7-day free trial • Cancel anytime",
-                  style: TextStyle(
+                  AppLocalizations.of(context)!.dayFreeTrialCancelAnytime,
+                  style: const TextStyle(
                     fontSize: 14,
                     color: Colors.black,
                   ),

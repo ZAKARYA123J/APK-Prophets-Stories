@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:histoires_prophetes/l10n/app_localizations.dart';
 import 'package:histoires_prophetes/widgets/Header.dart';
 
 class FAQPage extends StatefulWidget {
@@ -9,50 +10,66 @@ class FAQPage extends StatefulWidget {
 }
 
 class _FAQPageState extends State<FAQPage> {
-  final Map<String, String> faqData = {
-    "What is this app for?":
-        "This app helps you learn and save duas, read stories of the prophets, take quizzes, and grow spiritually.",
-    "Do I need an account?":
-        "An account is required to save your progress, favorites, and streaks.",
-    "Is the content authentic?":
-        "We use widely recognized Islamic sources. However, we encourage users to confirm important matters with trusted scholars.",
-    "How can I turn on/off notifications?":
-        "Go to Settings → Notifications and choose the reminders you want.",
-    "Why are my favorites not syncing?":
-        "Make sure you are logged in and have a stable internet connection.",
-    "Is the app free?":
-        "Yes, the app is free. Some optional features may require an upgrade.",
-  };
-
-  final Map<String, bool> expandedState = {};
+  late List<String> _faqKeys;
+  final Map<String, bool> _expandedState = {};
 
   @override
   void initState() {
     super.initState();
-    for (var key in faqData.keys) {
-      expandedState[key] = false;
+    _faqKeys = [
+      'faqWhatIsAppFor',
+      'faqNeedAccount',
+      'faqContentAuthentic',
+      'faqNotifications',
+      'faqFavoritesNotSyncing',
+      'faqAppFree',
+    ];
+    for (var key in _faqKeys) {
+      _expandedState[key] = false;
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
       backgroundColor: Colors.white,
       body: Column(
         children: [
           Header(
-            title: "FAQ",
-            subtitle: "Frenquently Asked Questions ",
+            title: l10n.faq,
+            subtitle: l10n.frequentlyAskedQuestions,
             onBack: () => Navigator.pop(context),
           ),
           Expanded(
             child: ListView.builder(
               padding: const EdgeInsets.all(16),
-              itemCount: faqData.length,
+              itemCount: _faqKeys.length,
               itemBuilder: (context, index) {
-                final question = faqData.keys.elementAt(index);
-                final answer = faqData[question]!;
-                final isExpanded = expandedState[question]!;
+                final questionKey = _faqKeys[index];
+                final question = questionKey == 'faqWhatIsAppFor'
+                    ? l10n.faqWhatIsAppFor
+                    : questionKey == 'faqNeedAccount'
+                        ? l10n.faqNeedAccount
+                        : questionKey == 'faqContentAuthentic'
+                            ? l10n.faqContentAuthentic
+                            : questionKey == 'faqNotifications'
+                                ? l10n.faqNotifications
+                                : questionKey == 'faqFavoritesNotSyncing'
+                                    ? l10n.faqFavoritesNotSyncing
+                                    : l10n.faqAppFree;
+                final answer = questionKey == 'faqWhatIsAppFor'
+                    ? l10n.faqWhatIsAppForAnswer
+                    : questionKey == 'faqNeedAccount'
+                        ? l10n.faqNeedAccountAnswer
+                        : questionKey == 'faqContentAuthentic'
+                            ? l10n.faqContentAuthenticAnswer
+                            : questionKey == 'faqNotifications'
+                                ? l10n.faqNotificationsAnswer
+                                : questionKey == 'faqFavoritesNotSyncing'
+                                    ? l10n.faqFavoritesNotSyncingAnswer
+                                    : l10n.faqAppFreeAnswer;
+                final isExpanded = _expandedState[questionKey]!;
 
                 return Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -60,7 +77,7 @@ class _FAQPageState extends State<FAQPage> {
                     GestureDetector(
                       onTap: () {
                         setState(() {
-                          expandedState[question] = !isExpanded;
+                          _expandedState[questionKey] = !isExpanded;
                         });
                       },
                       child: Container(
@@ -97,7 +114,7 @@ class _FAQPageState extends State<FAQPage> {
                       duration: const Duration(milliseconds: 300),
                       child: isExpanded
                           ? Container(
-                              key: ValueKey(question),
+                              key: ValueKey(questionKey),
                               margin:
                                   const EdgeInsets.only(top: 8, bottom: 16),
                               padding: const EdgeInsets.all(12),
@@ -107,7 +124,7 @@ class _FAQPageState extends State<FAQPage> {
                                 border:
                                     Border.all(color: Colors.grey.shade300),
                                 boxShadow: [
-                                  BoxShadow(
+                                  const BoxShadow(
                                     color: Colors.black12,
                                     blurRadius: 4,
                                     offset: Offset(0, 2),

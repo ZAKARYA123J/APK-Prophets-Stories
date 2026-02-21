@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:histoires_prophetes/l10n/app_localizations.dart';
 import 'package:histoires_prophetes/widgets/Header.dart';
 import 'package:histoires_prophetes/widgets/KidsStories.dart';
 
@@ -13,18 +14,18 @@ class KidsStoriesPage extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Header(
-            title: "Stories",
+            title: AppLocalizations.of(context)!.stories,
             subtitle: "",
             onBack: () => Navigator.pop(context),
           ),
 
           const SizedBox(height: 20),
 
-          const Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
             child: Text(
-              "Pick a story to read",
-              style: TextStyle(
+              AppLocalizations.of(context)!.pickAStoryToRead,
+              style: const TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
                 color: Colors.black87,

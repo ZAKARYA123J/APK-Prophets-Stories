@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:histoires_prophetes/constants/colors.dart';
+import 'package:histoires_prophetes/l10n/app_localizations.dart';
 
 class DuaaCategorySelector extends StatefulWidget {
-  final List<String> categories;
+  final List<String> categoryKeys;
   final Function(String) onSelected;
 
   const DuaaCategorySelector({
     super.key,
-    required this.categories,
+    required this.categoryKeys,
     required this.onSelected,
   });
 
@@ -18,6 +19,32 @@ class DuaaCategorySelector extends StatefulWidget {
 class _DuaaCategorySelectorState extends State<DuaaCategorySelector> {
   String selected = "All";
 
+  String _categoryLabel(BuildContext context, String key) {
+    final l10n = AppLocalizations.of(context)!;
+    switch (key) {
+      case 'All':
+        return l10n.categoryAll;
+      case 'Morning':
+        return l10n.categoryMorning;
+      case 'Evening':
+        return l10n.categoryEvening;
+      case 'Protection':
+        return l10n.categoryProtection;
+      case 'Gratitude':
+        return l10n.categoryGratitude;
+      case 'Forgiveness':
+        return l10n.categoryForgiveness;
+      case 'Parents':
+        return l10n.categoryParents;
+      case 'Anxiety':
+        return l10n.categoryAnxiety;
+      case 'Travel':
+        return l10n.categoryTravel;
+      default:
+        return key;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return SizedBox(
@@ -25,18 +52,18 @@ class _DuaaCategorySelectorState extends State<DuaaCategorySelector> {
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: 16),
-        itemCount: widget.categories.length,
+        itemCount: widget.categoryKeys.length,
         separatorBuilder: (_, __) => const SizedBox(width: 12),
         itemBuilder: (context, index) {
-          final category = widget.categories[index];
-          final isSelected = category == selected;
+          final key = widget.categoryKeys[index];
+          final isSelected = key == selected;
 
           return GestureDetector(
             onTap: () {
               setState(() {
-                selected = category;
+                selected = key;
               });
-              widget.onSelected(category);
+              widget.onSelected(key);
             },
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -47,7 +74,7 @@ class _DuaaCategorySelectorState extends State<DuaaCategorySelector> {
               ),
               child: Center(
                 child: Text(
-                  category,
+                  _categoryLabel(context, key),
                   style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w500,
