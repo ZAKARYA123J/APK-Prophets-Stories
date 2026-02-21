@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:histoires_prophetes/l10n/app_localizations.dart';
 import 'package:histoires_prophetes/widgets/DuaaDetail.dart';
 import 'package:histoires_prophetes/widgets/Header.dart';
 
@@ -7,12 +8,13 @@ class ProtectionDuaaPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
       backgroundColor: Colors.white,
       body: Column(
         children: [
           Header(
-            title: "Duaa of protection",
+            title: l10n.duaaPageTitleProtection,
             subtitle: "",
             onBack: () => Navigator.pop(context),
           ),
@@ -21,12 +23,12 @@ class ProtectionDuaaPage extends StatelessWidget {
             child: DuaaDetail(
               arabic: " اللَّهُمَّ اخْفَظْني مِنْ بَيْنِ يَدَيْ وَمِنْ خَلْفِي وَعَنْ يُمِينِي وَعَنْ شَمَالِي",
               transliteration: "Allāhummā ihfaznī min bayni yadayya wa min khalfī wa ‘an yamīnī wa ‘an shimālī",
-              translation: "O Allah, protect me from in front of me, behind me, on my right, and on my left.",
-              benefits: const [
-                "Protects from harm throughout the day",
-                "Shields from accidents and calamities",
-                "Brings peace of mind",
-                "Recommended in the morning and evening",
+              translation: l10n.translationProtectionDua,
+              benefits: [
+                l10n.benefitProtection1,
+                l10n.benefitProtection2,
+                l10n.benefitProtection3,
+                l10n.benefitProtection4,
               ],
             ),
           ),

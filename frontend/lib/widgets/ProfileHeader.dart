@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:histoires_prophetes/constants/colors.dart';
+import 'package:histoires_prophetes/l10n/app_localizations.dart';
 import 'package:histoires_prophetes/screens/profile/UpdateProfilePage.dart';
 
 class ProfileHeader extends StatelessWidget {
@@ -45,9 +46,9 @@ class ProfileHeader extends StatelessWidget {
                   MaterialPageRoute(builder: (context) => const UpdateProfilePage()),
                 );
               },
-              child: const Text(
-                'Edit Profile',
-                style: TextStyle(
+              child: Text(
+                AppLocalizations.of(context)!.editProfile,
+                style: const TextStyle(
                   fontSize: 14,
                   color: AppColors.greenColor,
                   fontWeight: FontWeight.w500,

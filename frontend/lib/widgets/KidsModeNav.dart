@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:histoires_prophetes/constants/colors.dart';
+import 'package:histoires_prophetes/l10n/app_localizations.dart';
 
 class KidsModeNav extends StatelessWidget {
   final VoidCallback onTap;
@@ -32,19 +33,19 @@ class KidsModeNav extends StatelessWidget {
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                children: const [
+                children: [
                   Text(
-                    'Kids Mode',
-                    style: TextStyle(
+                    AppLocalizations.of(context)!.settingsKidsMode,
+                    style: const TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
                       color: Colors.white,
                     ),
                   ),
-                  SizedBox(height: 4),
+                  const SizedBox(height: 4),
                   Text(
-                    'Fun stories and quizzes for children',
-                    style: TextStyle(
+                    AppLocalizations.of(context)!.kidsModeFunStories,
+                    style: const TextStyle(
                       fontSize: 13,
                       color: Colors.white,
                     ),

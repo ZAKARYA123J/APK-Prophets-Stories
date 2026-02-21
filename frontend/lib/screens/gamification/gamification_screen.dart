@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:histoires_prophetes/constants/colors.dart';
+import 'package:histoires_prophetes/l10n/app_localizations.dart';
 import 'package:histoires_prophetes/screens/gamification/AnalyticsPage.dart';
 import 'package:histoires_prophetes/screens/gamification/BadgeLevelPage.dart';
 import 'package:histoires_prophetes/screens/gamification/DailyRefelectionPage.dart';
@@ -16,6 +17,7 @@ class GamificationScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
       backgroundColor: Colors.white,
       body: SingleChildScrollView(
@@ -23,8 +25,8 @@ class GamificationScreen extends StatelessWidget {
           children: [
             GamificationMainHeader(
               onBack: () => Navigator.pop(context),
-              title: "Your Spiritual Progress",
-              subtitle: "Keep learning and earning rewards",
+              title: l10n.yourSpiritualProgress,
+              subtitle: l10n.keepLearningAndEarningRewards,
             ),
 
             const SizedBox(height: 24),
@@ -83,9 +85,9 @@ class GamificationScreen extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: 4),
-                    const Text(
-                      "Your current balance",
-                      style: TextStyle(
+                    Text(
+                      l10n.yourCurrentBalance,
+                      style: const TextStyle(
                         fontSize: 16,
                         color: Colors.black87,
                       ),
@@ -136,18 +138,18 @@ class GamificationScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
-                "Level 2 – Apprentice Reader",
-                style: TextStyle(
+              Text(
+                l10n.levelApprenticeReader,
+                style: const TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
                   color: Colors.black,
                 ),
               ),
               const SizedBox(height: 8),
-              const Text(
-                "50/200 coins to next level",
-                style: TextStyle(
+              Text(
+                l10n.coinsToNextLevel("50", "200"),
+                style: const TextStyle(
                   fontSize: 14,
                   color: Colors.black54,
                 ),
@@ -187,32 +189,32 @@ Padding(
     children: [
       GamificationMenuCard(
         icon: Icons.leaderboard,
-        title: "Ranking",
-        subtitle: "Compare your progress",
+        title: l10n.ranking,
+        subtitle: l10n.compareYourProgress,
         onTap: () {
            Navigator.push(context, MaterialPageRoute(builder: (_) => RankingPage()));
         },
       ),
       GamificationMenuCard(
         icon: Icons.military_tech,
-        title: "Badges & Levels",
-        subtitle: "Your achievements",
+        title: l10n.badgesAndLevels,
+        subtitle: l10n.yourAchievements,
         onTap: () {
            Navigator.push(context, MaterialPageRoute(builder: (_) => BadgeLevelPage()));
         },
       ),
       GamificationMenuCard(
         icon: Icons.shopping_bag,
-        title: "Spiritual Shop",
-        subtitle: "Beautify your profile",
+        title: l10n.spiritualShop,
+        subtitle: l10n.beautifyYourProfile,
         onTap: () {
            Navigator.push(context, MaterialPageRoute(builder: (_) => GamificationStorePage()));
         },
       ),
       GamificationMenuCard(
         icon: Icons.analytics,
-        title: "Analytics",
-        subtitle: "Track your spiritual journey",
+        title: l10n.analytics,
+        subtitle: l10n.trackYourSpiritualJourney,
         onTap: () {
            Navigator.push(context, MaterialPageRoute(builder: (_) => AnalyticsPage()));
         },

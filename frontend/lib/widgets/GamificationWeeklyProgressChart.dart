@@ -1,21 +1,32 @@
 import 'package:flutter/material.dart';
 import 'package:histoires_prophetes/constants/colors.dart';
+import 'package:histoires_prophetes/l10n/app_localizations.dart';
 
 class GamificationWeeklyProgressChart extends StatelessWidget {
   const GamificationWeeklyProgressChart({super.key});
 
-  final List<_BarData> bars = const [
-    _BarData(day: "Mon", value: 10, color: Colors.blue),
-    _BarData(day: "Tue", value: 9, color: Colors.green),
-    _BarData(day: "Wed", value: 15, color: Colors.yellow),
-    _BarData(day: "Thu", value: 22, color: Colors.red),
-    _BarData(day: "Fri", value: 27, color: Colors.purple),
-    _BarData(day: "Sat", value: 22, color: Colors.pink),
-    _BarData(day: "Sun", value: 25, color: Colors.orange),
+  static const List<({int value, Color color})> _barValues = [
+    (value: 10, color: Colors.blue),
+    (value: 9, color: Colors.green),
+    (value: 15, color: Colors.yellow),
+    (value: 22, color: Colors.red),
+    (value: 27, color: Colors.purple),
+    (value: 22, color: Colors.pink),
+    (value: 25, color: Colors.orange),
   ];
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final dayLabels = [
+      l10n.dayMon,
+      l10n.dayTue,
+      l10n.dayWed,
+      l10n.dayThu,
+      l10n.dayFri,
+      l10n.daySat,
+      l10n.daySun,
+    ];
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
       child: Container(
@@ -28,10 +39,10 @@ class GamificationWeeklyProgressChart extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Center(
+            Center(
               child: Text(
-                "Your Weekly Spiritual Progress",
-                style: TextStyle(
+                l10n.yourWeeklySpiritualProgress,
+                style: const TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
                   color: Colors.black,
@@ -39,20 +50,19 @@ class GamificationWeeklyProgressChart extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 24),
-
-            /// Courbe verticale
             SizedBox(
               height: 160,
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: bars.map((bar) {
+                children: List.generate(7, (i) {
+                  final bar = _barValues[i];
                   return Column(
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
                       Container(
                         width: 16,
-                        height: bar.value * 5.0, // échelle pour 30 max
+                        height: bar.value * 5.0,
                         decoration: BoxDecoration(
                           color: bar.color,
                           borderRadius: BorderRadius.circular(4),
@@ -60,7 +70,7 @@ class GamificationWeeklyProgressChart extends StatelessWidget {
                       ),
                       const SizedBox(height: 6),
                       Text(
-                        bar.day,
+                        dayLabels[i],
                         style: const TextStyle(
                           fontSize: 12,
                           color: Colors.black,
@@ -68,25 +78,22 @@ class GamificationWeeklyProgressChart extends StatelessWidget {
                       ),
                     ],
                   );
-                }).toList(),
+                }),
               ),
             ),
-
             const SizedBox(height: 24),
-
-            /// Total hebdomadaire
-            const Center(
+            Center(
               child: Column(
                 children: [
                   Text(
-                    "Your Weekly Total Coins",
-                    style: TextStyle(
+                    l10n.yourWeeklyTotalCoins,
+                    style: const TextStyle(
                       fontSize: 14,
                       color: Colors.black,
                     ),
                   ),
-                  SizedBox(height: 4),
-                  Text(
+                  const SizedBox(height: 4),
+                  const Text(
                     "135",
                     style: TextStyle(
                       fontSize: 20,
@@ -102,16 +109,4 @@ class GamificationWeeklyProgressChart extends StatelessWidget {
       ),
     );
   }
-}
-
-class _BarData {
-  final String day;
-  final int value;
-  final Color color;
-
-  const _BarData({
-    required this.day,
-    required this.value,
-    required this.color,
-  });
 }

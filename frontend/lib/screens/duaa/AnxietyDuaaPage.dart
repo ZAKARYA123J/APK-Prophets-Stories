@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:histoires_prophetes/l10n/app_localizations.dart';
 import 'package:histoires_prophetes/widgets/DuaaDetail.dart';
 import 'package:histoires_prophetes/widgets/Header.dart';
 
@@ -7,12 +8,13 @@ class AnxietyDuaaPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
       backgroundColor: Colors.white,
       body: Column(
         children: [
           Header(
-            title: "Dua for anxiety & stress",
+            title: l10n.duaaPageTitleAnxiety,
             subtitle: "",
             onBack: () => Navigator.pop(context),
           ),
@@ -20,12 +22,12 @@ class AnxietyDuaaPage extends StatelessWidget {
             child: DuaaDetail(
               arabic: "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الهَمِّ وَالحَزَنِ وَالعَجْزِ وَالكَسَلِ",
               transliteration: "Allāhumma innī a‘ūdhu bika minal-hammi wal-ḥazani wal-‘ajzi wal-kasal",
-              translation: "O Allah, I seek refuge in You from anxiety, grief, helplessness, and laziness.",
-              benefits: const [
-                "Relieves stress and worry",
-                "Brings peace to the heart",
-                "Helps overcome difficulties",
-                "Provides spiritual strength",
+              translation: l10n.translationAnxietyDua,
+              benefits: [
+                l10n.benefitAnxiety1,
+                l10n.benefitAnxiety2,
+                l10n.benefitAnxiety3,
+                l10n.benefitAnxiety4,
               ],
             ),
           ),

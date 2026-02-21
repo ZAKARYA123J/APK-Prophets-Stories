@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:histoires_prophetes/constants/colors.dart';
+import 'package:histoires_prophetes/l10n/app_localizations.dart';
 import 'package:histoires_prophetes/screens/duaa/DuaaOfTheDayPage.dart';
 import 'package:histoires_prophetes/widgets/CustomButton.dart';
 
@@ -22,11 +23,11 @@ class DuaaOfTheDayCard extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Padding(
-          padding: EdgeInsets.only(left: 16, bottom: 8),
+        Padding(
+          padding: const EdgeInsets.only(left: 16, bottom: 8),
           child: Text(
-            "Dua of the Day",
-            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            AppLocalizations.of(context)!.duaOfTheDay,
+            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
           ),
         ),
 
@@ -71,7 +72,17 @@ class DuaaOfTheDayCard extends StatelessWidget {
               ),
               const SizedBox(height: 20),
 
-              CustomButton( text: "View Full Dua", onPressed: () { Navigator.push( context, MaterialPageRoute( builder: (_) => const DuaaOfTheDayPage(), ), ); }, ),
+              CustomButton(
+                text: AppLocalizations.of(context)!.viewFullDua,
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => const DuaaOfTheDayPage(),
+                    ),
+                  );
+                },
+              ),
             ],
           ),
         ),

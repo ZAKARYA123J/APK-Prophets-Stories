@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:histoires_prophetes/constants/colors.dart';
+import 'package:histoires_prophetes/l10n/app_localizations.dart';
 
 class GamificationSpecialRewards extends StatelessWidget {
   const GamificationSpecialRewards({super.key});
@@ -51,15 +52,15 @@ class GamificationSpecialRewards extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Padding(
-          padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
           child: Row(
             children: [
-              Icon(Icons.star, color: AppColors.greenColor, size: 28),
-              SizedBox(width: 8),
+              const Icon(Icons.star, color: AppColors.greenColor, size: 28),
+              const SizedBox(width: 8),
               Text(
-                "Special Rewards",
-                style: TextStyle(
+                AppLocalizations.of(context)!.specialRewards,
+                style: const TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
                   color: AppColors.greenColor,
@@ -68,31 +69,30 @@ class GamificationSpecialRewards extends StatelessWidget {
             ],
           ),
         ),
-
         Container(
           margin: const EdgeInsets.symmetric(horizontal: 16),
           padding: const EdgeInsets.symmetric(vertical: 12),
           decoration: BoxDecoration(
-            color: AppColors.lightYellowColor, 
+            color: AppColors.lightYellowColor,
             borderRadius: BorderRadius.circular(16),
           ),
           child: Column(
             children: [
               rewardCard(
-                title: "Bronze Badge",
-                description: "Refer 5 friends → +100 Good Deeds",
+                title: AppLocalizations.of(context)!.bronzeBadge,
+                description: AppLocalizations.of(context)!.refer5Friends,
                 color: Colors.brown,
                 icon: Icons.emoji_events,
               ),
               rewardCard(
-                title: "Silver Badge",
-                description: "Refer 10 friends → +250 Good Deeds",
+                title: AppLocalizations.of(context)!.silverBadge,
+                description: AppLocalizations.of(context)!.refer10Friends,
                 color: Colors.grey,
                 icon: Icons.emoji_events,
               ),
               rewardCard(
-                title: "Gold Badge",
-                description: "Refer 20 friends → +500 Good Deeds",
+                title: AppLocalizations.of(context)!.goldBadge,
+                description: AppLocalizations.of(context)!.refer20Friends,
                 color: AppColors.yellowColor,
                 icon: Icons.emoji_events,
               ),

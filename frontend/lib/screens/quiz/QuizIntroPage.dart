@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:histoires_prophetes/constants/colors.dart';
+import 'package:histoires_prophetes/l10n/app_localizations.dart';
 import 'package:histoires_prophetes/screens/quiz/QuizQuestionPage.dart';
 import 'package:histoires_prophetes/widgets/Header.dart';
 import 'package:histoires_prophetes/widgets/CustomCard.dart';
@@ -18,22 +19,22 @@ class QuizIntroPage extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Header(
-              title: "Prophet Yusuf Quiz",
-              subtitle: "Test your knowledge",
+              title: AppLocalizations.of(context)!.prophetYusufQuiz,
+              subtitle: AppLocalizations.of(context)!.testYourKnowledge,
               onBack: () => Navigator.pop(context),
             ),
             const SizedBox(height: 24),
 
-            const CustomCard(
+            CustomCard(
               icon: Icons.quiz,
-              title: "Prophet Yusuf Quiz",
-              subtitle: "Test your knowledge about the story of Prophet Yusuf",
+              title: AppLocalizations.of(context)!.prophetYusufQuiz,
+              subtitle: AppLocalizations.of(context)!.testYourKnowledgeAboutStory,
             ),
             const SizedBox(height: 24),
 
-           const Text(
-              "Quiz Information",
-              style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+            Text(
+              AppLocalizations.of(context)!.quizInformation,
+              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 12),
 
@@ -48,15 +49,19 @@ class QuizIntroPage extends StatelessWidget {
                 children: [
                   const Icon(Icons.list_alt, color: AppColors.greenColor, size: 28),
                   const SizedBox(width: 12),
-                  const Expanded(
+                  Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text("Questions",
-                            style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold)),
-                        SizedBox(height: 4),
-                        Text("10 multiple-choice questions",
-                            style: TextStyle(fontSize: 13, color: Colors.black54)),
+                        Text(
+                          AppLocalizations.of(context)!.questions,
+                          style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          AppLocalizations.of(context)!.multipleChoice10,
+                          style: const TextStyle(fontSize: 13, color: Colors.black54),
+                        ),
                       ],
                     ),
                   ),
@@ -76,27 +81,29 @@ class QuizIntroPage extends StatelessWidget {
                 children: [
                   const Icon(Icons.timer, color: AppColors.greenColor, size: 28),
                   const SizedBox(width: 12),
-                  const Expanded(
+                  Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text("Duration",
-                            style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold)),
-                        SizedBox(height: 4),
-                        Text("60 seconds per question",
-                            style: TextStyle(fontSize: 13, color: Colors.black54)),
+                        Text(
+                          AppLocalizations.of(context)!.duration,
+                          style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          AppLocalizations.of(context)!.secondsPerQuestion60,
+                          style: const TextStyle(fontSize: 13, color: Colors.black54),
+                        ),
                       ],
                     ),
                   ),
                 ],
               ),
             ),
-
-
             const SizedBox(height: 32),
 
             CustomButton(
-              text: "Start Quiz →",
+              text: AppLocalizations.of(context)!.startQuiz,
               onPressed: () {
                 Navigator.push(
                   context,

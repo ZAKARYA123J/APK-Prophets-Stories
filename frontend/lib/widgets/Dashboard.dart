@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:histoires_prophetes/constants/colors.dart';
+import 'package:histoires_prophetes/l10n/app_localizations.dart';
 
 class Dashboard extends StatelessWidget {
   final void Function(String route) onItemTap;
@@ -8,6 +9,7 @@ class Dashboard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
@@ -16,27 +18,27 @@ class Dashboard extends StatelessWidget {
       ),
       child: Column(
         children: [
-          _buildItem(Icons.quiz, 'Quiz', () => onItemTap('/QuizIntroPage')),
+          _buildItem(context, Icons.quiz, l10n.quiz, () => onItemTap('/QuizIntroPage')),
           _buildDivider(),
-          _buildItem(Icons.notifications_none, 'Notification', () => onItemTap('/NotificationPage')),
+          _buildItem(context, Icons.notifications_none, l10n.notification, () => onItemTap('/NotificationPage')),
           _buildDivider(),
-          _buildItem(Icons.history, 'History', () => onItemTap('/history')),
+          _buildItem(context, Icons.history, l10n.history, () => onItemTap('/history')),
           _buildDivider(),
-          _buildItem(Icons.favorite_border, 'Favorite', () => onItemTap('/FavoriteScreen')),
+          _buildItem(context, Icons.favorite_border, l10n.favorite, () => onItemTap('/FavoriteScreen')),
           _buildDivider(),
-          _buildItem(Icons.settings, 'Settings', () => onItemTap('/SettingsPage')),
+          _buildItem(context, Icons.settings, l10n.settings, () => onItemTap('/SettingsPage')),
           _buildDivider(),
-          _buildItem(Icons.group_add, 'Invite Your Friends', () => onItemTap('/InviteFriendsPage')),
+          _buildItem(context, Icons.group_add, l10n.inviteYourFriends, () => onItemTap('/InviteFriendsPage')),
           _buildDivider(),
-          _buildItem(Icons.help_outline, 'Help & Support', () => onItemTap('/ContactUsPage')),
+          _buildItem(context, Icons.help_outline, l10n.helpAndSupport, () => onItemTap('/ContactUsPage')),
           _buildDivider(),
-          _buildLogoutItem('Logout', () => onItemTap('/logout')),
+          _buildLogoutItem(context, l10n.logout, () => onItemTap('/logout')),
         ],
       ),
     );
   }
 
-  Widget _buildItem(IconData icon, String label, VoidCallback onTap) {
+  Widget _buildItem(BuildContext context, IconData icon, String label, VoidCallback onTap) {
     return ListTile(
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       leading: Icon(icon, color: AppColors.greyColor),
@@ -49,7 +51,7 @@ class Dashboard extends StatelessWidget {
     );
   }
 
-  Widget _buildLogoutItem(String label, VoidCallback onTap) {
+  Widget _buildLogoutItem(BuildContext context, String label, VoidCallback onTap) {
     return ListTile(
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       leading: const Icon(Icons.chevron_left, color: Colors.red), // icône inversée

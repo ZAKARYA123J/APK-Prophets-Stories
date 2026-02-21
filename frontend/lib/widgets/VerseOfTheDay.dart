@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:histoires_prophetes/l10n/app_localizations.dart';
 import 'package:histoires_prophetes/screens/home/verseOfTheDayPage.dart';
 import 'package:histoires_prophetes/widgets/VerseOfTheDayCard.dart';
 
@@ -23,9 +24,9 @@ class VerseOfTheDay extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
-          'Verse of the Day',
-          style: TextStyle(
+        Text(
+          AppLocalizations.of(context)!.verseOfTheDay,
+          style: const TextStyle(
             fontSize: 18,
             fontWeight: FontWeight.bold,
             color: Colors.black,

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:histoires_prophetes/l10n/app_localizations.dart';
 import 'package:histoires_prophetes/screens/audio/AudioPage.dart';
 import 'package:histoires_prophetes/screens/home/BookMarksPage.dart';
 import 'package:histoires_prophetes/screens/home/DownloadsPage.dart';
@@ -46,21 +47,17 @@ class HomeScreen extends StatelessWidget {
                   const SizedBox(height: 30),
 
                   ContinueReadingCard(
-                    subtitle: 'Story of Prophet Yusuf',
-                    progressText: 'Chapter 3. 45% complete',
+                    subtitle: AppLocalizations.of(context)!.storyOfProphetYusuf,
+                    progressText: AppLocalizations.of(context)!.chapterPercentComplete("3", "45"),
                     progressValue: 0.45,
-                    onPlay: () {
-                      // Action pour lancer la lecture
-                    },
+                    onPlay: () {},
                   ),
-
                   const SizedBox(height: 30),
-
                   VerseOfTheDay(
-                    theme: 'Gratitude',
-                    inspiration: 'Inspired by the story of the Sulaiman (AS)',
-                    verse: 'Indeed, with hardship comes ease.',
-                    reference: 'Surah Ash-Sharh, 94:6',
+                    theme: AppLocalizations.of(context)!.gratitude,
+                    inspiration: AppLocalizations.of(context)!.inspiredBySulaiman,
+                    verse: AppLocalizations.of(context)!.verseWithHardshipEase,
+                    reference: AppLocalizations.of(context)!.surahAshSharh946,
                   ),
                   const SizedBox(height: 24),
                   RecommendedStories(
@@ -79,33 +76,38 @@ class HomeScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 24),
                   RecentReading(
-                  onViewAll: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (context) => const BookmarksPage()),
-                    );
-                  },
-                  items: [
-                    RecentReadingItem(
-                      title: 'Prophet Nuh (AS)',
-                      subtitle: '2 hours ago',
-                      icon: Icons.bookmark,
-                      onTap: () {  Navigator.push( context, MaterialPageRoute(builder: (context) => const StoriesPage()), ); },
-                    ),
-                    RecentReadingItem(
-                      title: 'Prophet Hud (AS)',
-                      subtitle: '1 day ago',
-                      icon: Icons.bookmark_outline,
-                      onTap : (){} ,
-                    ),
-                    RecentReadingItem(
-                      title: 'Prophet Ibrahim (AS)',
-                      subtitle: '3 days ago',
-                      icon: Icons.bookmark_outline,
-                      onTap : (){} ,
-                    ),
-                  ],
-                ),
+                    onViewAll: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (context) => const BookmarksPage()),
+                      );
+                    },
+                    items: [
+                      RecentReadingItem(
+                        title: AppLocalizations.of(context)!.prophetNuhAs,
+                        subtitle: AppLocalizations.of(context)!.timeHoursAgo("2"),
+                        icon: Icons.bookmark,
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(builder: (context) => const StoriesPage()),
+                          );
+                        },
+                      ),
+                      RecentReadingItem(
+                        title: AppLocalizations.of(context)!.prophetHudAs,
+                        subtitle: AppLocalizations.of(context)!.time1DayAgo,
+                        icon: Icons.bookmark_outline,
+                        onTap: () {},
+                      ),
+                      RecentReadingItem(
+                        title: AppLocalizations.of(context)!.prophetIbrahimAs,
+                        subtitle: AppLocalizations.of(context)!.timeDaysAgo("3"),
+                        icon: Icons.bookmark_outline,
+                        onTap: () {},
+                      ),
+                    ],
+                  ),
 
                 ],
               ),

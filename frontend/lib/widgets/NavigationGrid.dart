@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:histoires_prophetes/constants/colors.dart';
+import 'package:histoires_prophetes/l10n/app_localizations.dart';
 
 class NavigationGrid extends StatelessWidget {
   final VoidCallback onBookmarks;
@@ -17,13 +18,14 @@ class NavigationGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        _ActionCard(icon: Icons.bookmark_border, label: 'Bookmarks', onTap: onBookmarks),
-        _ActionCard(icon: Icons.headphones_outlined, label: 'Audio', onTap: onAudio),
-        _ActionCard(icon: Icons.download_outlined, label: 'Download', onTap: onDownload),
-        _ActionCard(icon: Icons.wifi_off_outlined, label: 'Offline', onTap: onOffline),
+        _ActionCard(icon: Icons.bookmark_border, label: l10n.bookmarks, onTap: onBookmarks),
+        _ActionCard(icon: Icons.headphones_outlined, label: l10n.audio, onTap: onAudio),
+        _ActionCard(icon: Icons.download_outlined, label: l10n.download, onTap: onDownload),
+        _ActionCard(icon: Icons.wifi_off_outlined, label: l10n.offline, onTap: onOffline),
       ],
     );
   }

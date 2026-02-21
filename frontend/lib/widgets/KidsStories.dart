@@ -1,26 +1,28 @@
 import 'package:flutter/material.dart';
 import 'package:histoires_prophetes/constants/colors.dart';
+import 'package:histoires_prophetes/l10n/app_localizations.dart';
 
 class KidsStories extends StatelessWidget {
   const KidsStories({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final List<_StoryItem> stories = [
       _StoryItem(
-        title: "Prophet Nuh (AS) and the Ark",
+        title: l10n.prophetNuhAsAndTheArk,
         iconColor: Colors.blue.shade100,
         icon: Icons.directions_boat,
         onPlay: () => debugPrint("Play Nuh"),
       ),
       _StoryItem(
-        title: "Prophet Musa (AS) and the Sea",
+        title: l10n.prophetMusaAsAndTheSea,
         iconColor: Colors.yellow.shade100,
         icon: Icons.child_friendly,
         onPlay: () => debugPrint("Play Musa"),
       ),
       _StoryItem(
-        title: "Prophet Yusuf (AS) The Dream",
+        title: l10n.prophetYusufAsTheDream,
         iconColor: Colors.green.shade100,
         icon: Icons.person,
         onPlay: () => debugPrint("Play Yusuf"),

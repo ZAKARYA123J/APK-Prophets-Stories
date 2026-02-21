@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:histoires_prophetes/l10n/app_localizations.dart';
 import 'package:histoires_prophetes/widgets/Header.dart';
 
 class ContactUsPage extends StatelessWidget {
@@ -12,52 +13,48 @@ class ContactUsPage extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Header(
-            title: "Contact Us",
+            title: AppLocalizations.of(context)!.contactUs,
             subtitle: "",
             onBack: () => Navigator.pop(context),
           ),
-
           Expanded(
             child: SingleChildScrollView(
               padding: const EdgeInsets.all(16),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                children: const [
+                children: [
                   Text(
-                    "We're here to help. If you have questions, suggestions, or need support, reach out to us at:",
-                    style: TextStyle(fontSize: 14, height: 1.5),
+                    AppLocalizations.of(context)!.wereHereToHelp,
+                    style: const TextStyle(fontSize: 14, height: 1.5),
                   ),
-                  SizedBox(height: 20),
-
+                  const SizedBox(height: 20),
                   Row(
                     children: [
-                      Icon(Icons.email, color: Colors.black87),
-                      SizedBox(width: 8),
+                      const Icon(Icons.email, color: Colors.black87),
+                      const SizedBox(width: 8),
                       Text(
-                        "Email: support@prophetsjourney.com",
-                        style: TextStyle(fontSize: 14),
+                        AppLocalizations.of(context)!.emailSupport,
+                        style: const TextStyle(fontSize: 14),
                       ),
                     ],
                   ),
-                  SizedBox(height: 12),
-
+                  const SizedBox(height: 12),
                   Row(
                     children: [
-                      Icon(Icons.language, color: Colors.black87),
-                      SizedBox(width: 8),
+                      const Icon(Icons.language, color: Colors.black87),
+                      const SizedBox(width: 8),
                       Text(
-                        "Website: www.prophetsjourney.com",
-                        style: TextStyle(fontSize: 14),
+                        AppLocalizations.of(context)!.websiteUrl,
+                        style: const TextStyle(fontSize: 14),
                       ),
                     ],
                   ),
-                  SizedBox(height: 20),
-
+                  const SizedBox(height: 20),
                   Text(
-                    "We aim to respond within 24–48 hours.",
-                    style: TextStyle(fontSize: 14, fontStyle: FontStyle.italic),
+                    AppLocalizations.of(context)!.weAimToRespond,
+                    style: const TextStyle(fontSize: 14, fontStyle: FontStyle.italic),
                   ),
-                  SizedBox(height: 30),
+                  const SizedBox(height: 30),
                 ],
               ),
             ),

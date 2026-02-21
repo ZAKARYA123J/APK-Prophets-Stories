@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:histoires_prophetes/constants/colors.dart';
+import 'package:histoires_prophetes/l10n/app_localizations.dart';
 
 class ContinueReadingCard extends StatelessWidget {
   final String subtitle;
@@ -20,9 +21,9 @@ class ContinueReadingCard extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
-          'Continue Reading',
-          style: TextStyle(
+        Text(
+          AppLocalizations.of(context)!.continueReading,
+          style: const TextStyle(
             fontSize: 20,
             fontWeight: FontWeight.bold,
             color: Colors.black,

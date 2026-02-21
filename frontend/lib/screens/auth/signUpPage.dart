@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:country_picker/country_picker.dart';
+import 'package:histoires_prophetes/l10n/app_localizations.dart';
 import 'package:histoires_prophetes/screens/auth/LoginPage.dart';
 import 'package:histoires_prophetes/widgets/BottomNav.dart';
 import 'package:histoires_prophetes/widgets/ConnectionOption.dart';
 import 'package:histoires_prophetes/widgets/CustomButton.dart';
 import 'package:histoires_prophetes/widgets/ErrorDialog.dart';
 import 'package:histoires_prophetes/widgets/textField.dart';
-import 'package:country_picker/country_picker.dart';
 
 
 
@@ -40,10 +41,10 @@ class _SignUpPageState extends State<SignUpPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              const Center(
+              Center(
                 child: Text(
-                  "Create an Account",
-                  style: TextStyle(
+                  AppLocalizations.of(context)!.createAccount,
+                  style: const TextStyle(
                     fontSize: 22,
                     fontWeight: FontWeight.bold,
                   ),
@@ -55,13 +56,13 @@ class _SignUpPageState extends State<SignUpPage> {
                 ErrorDialog(message: generalError!),
 
 
-              textField(label: "Name", icon: Icons.person, controller: nameController, errorText: nameError ),
+              textField(label: AppLocalizations.of(context)!.name, icon: Icons.person, controller: nameController, errorText: nameError ),
               const SizedBox(height: 20),
 
-              textField(label: "Email", icon: Icons.email, controller: emailController, errorText: emailError ),
+              textField(label: AppLocalizations.of(context)!.email, icon: Icons.email, controller: emailController, errorText: emailError ),
               const SizedBox(height: 20),
 
-              textField(label: "Country",icon: Icons.public, controller: TextEditingController(text: country), 
+              textField(label: AppLocalizations.of(context)!.country, icon: Icons.public, controller: TextEditingController(text: country), 
                 readOnly: true, 
                 onTap: () {
                   showCountryPicker(
@@ -78,10 +79,10 @@ class _SignUpPageState extends State<SignUpPage> {
 
               const SizedBox(height: 20),
 
-              textField(label: "Password", icon: Icons.lock, isPassword: true, controller: passwordController, errorText: passwordError ),
+              textField(label: AppLocalizations.of(context)!.password, icon: Icons.lock, isPassword: true, controller: passwordController, errorText: passwordError ),
               const SizedBox(height: 20),
 
-              textField(label: "Confirm Password", icon: Icons.lock_outline, isPassword: true, controller: confirmPasswordController, errorText: confirmPasswordError ),
+              textField(label: AppLocalizations.of(context)!.confirmPassword, icon: Icons.lock_outline, isPassword: true, controller: confirmPasswordController, errorText: confirmPasswordError ),
               const SizedBox(height: 10),
 
               Row(
@@ -95,10 +96,10 @@ class _SignUpPageState extends State<SignUpPage> {
                     },
                     visualDensity: VisualDensity.compact,
                   ),
-                  const Expanded(
+                  Expanded(
                     child: Text(
-                      "I agree to the terms & conditions",
-                      style: TextStyle(fontSize: 12),
+                      AppLocalizations.of(context)!.iAgreeToTerms,
+                      style: const TextStyle(fontSize: 12),
                     ),
                   ),
                 ],
@@ -106,36 +107,34 @@ class _SignUpPageState extends State<SignUpPage> {
               const SizedBox(height: 40),
 
               CustomButton(
-                text: "Sign Up",
+                text: AppLocalizations.of(context)!.signUp,
                 onPressed: () {
+                  final l10n = AppLocalizations.of(context)!;
                   setState(() {
                     emailError = passwordError = nameError = confirmPasswordError = generalError = null;
                     bool hasError = false;
-                    // a changer lors d'integration api 
                     if (nameController.text.isEmpty) {
-                      nameError = "Name is required";
+                      nameError = l10n.nameRequired;
                     }
                     if (emailController.text.isEmpty) {
-                      emailError = "Email is required";
+                      emailError = l10n.emailRequired;
                     } else if (!emailController.text.contains('@')) {
-                      emailError = "Please enter a valid email";
+                      emailError = l10n.validEmail;
                     }
                     if (passwordController.text.isEmpty) {
-                      passwordError = "Password is required";
+                      passwordError = l10n.passwordRequired;
                     }
                     if (confirmPasswordController.text != passwordController.text) {
-                      confirmPasswordError = "Passwords do not match";
+                      confirmPasswordError = l10n.passwordsDoNotMatch;
                     }
-
                     if (!agreeToTerms) {
-                      generalError = "You must agree to the terms & conditions";
+                      generalError = l10n.mustAgreeTerms;
                     }
                     if (!hasError) {
-                      generalError = "Something went wrong, please try again later";
+                      generalError = l10n.somethingWentWrong;
                     }
                   });
-                }
-
+                },
               ),
               const SizedBox(height: 20),
 
@@ -149,7 +148,7 @@ class _SignUpPageState extends State<SignUpPage> {
                   );
                 },
                   child: Text(
-                  "Continue as Guest",
+                  AppLocalizations.of(context)!.continueAsGuest,
                   style: const TextStyle(
                     fontSize: 13,
                     color: Colors.black,
@@ -161,9 +160,12 @@ class _SignUpPageState extends State<SignUpPage> {
               const SizedBox(height: 30),
 
               ConnectionOption(
-                bottomText: "Already have an account? Login",
+                bottomText: AppLocalizations.of(context)!.alreadyHaveAccountLogin,
                 onSignUpTap: () {
-                 LoginPage();
+                  Navigator.pushReplacement(
+                    context,
+                    MaterialPageRoute(builder: (context) => const LoginPage()),
+                  );
                 },
               ),
             ],

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:histoires_prophetes/constants/colors.dart';
+import 'package:histoires_prophetes/l10n/app_localizations.dart';
 import 'package:histoires_prophetes/widgets/GamificationBadgeCard.dart';
 import 'package:histoires_prophetes/widgets/Header.dart';
 
@@ -15,8 +16,8 @@ class BadgeLevelPage extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.center, 
           children: [
             Header(
-              title: "Badges & Levels",
-              subtitle: "Your achievements",
+              title: AppLocalizations.of(context)!.badgesAndLevels,
+              subtitle: AppLocalizations.of(context)!.yourAchievements,
               onBack: () => Navigator.pop(context),
             ),
 
@@ -44,9 +45,9 @@ class BadgeLevelPage extends StatelessWidget {
                   children: [
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: const [
+                      children: [
                         Text(
-                          "Level 2 – Apprentice Reader",
+                          AppLocalizations.of(context)!.levelApprenticeReader,
                           style: TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.bold,
@@ -85,12 +86,12 @@ class BadgeLevelPage extends StatelessWidget {
             Column(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                const Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 16),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
                   child: Text(
-                    "Collect badges as you grow in knowledge",
+                    AppLocalizations.of(context)!.collectBadgesAsYouGrow,
                     textAlign: TextAlign.center,
-                    style: TextStyle(
+                    style: const TextStyle(
                       fontSize: 16,
                       color: Colors.black,
                     ),
@@ -107,16 +108,16 @@ class BadgeLevelPage extends StatelessWidget {
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       mainAxisAlignment: MainAxisAlignment.center,
-                      children: const [
-                        Icon(
+                      children: [
+                        const Icon(
                           Icons.emoji_events,
                           size: 18,
                           color: Colors.white,
                         ),
-                        SizedBox(width: 8),
+                        const SizedBox(width: 8),
                         Text(
-                          "2 of 8 unlocked",
-                          style: TextStyle(
+                          AppLocalizations.of(context)!.ofNUnlockedM(2, 8),
+                          style: const TextStyle(
                             fontSize: 14,
                             color: Colors.white,
                             fontWeight: FontWeight.bold,
@@ -134,62 +135,62 @@ class BadgeLevelPage extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: SizedBox(
-                width: double.infinity, 
+                width: double.infinity,
                 child: GridView.count(
                   crossAxisCount: 2,
                   mainAxisSpacing: 16,
                   crossAxisSpacing: 16,
-                  shrinkWrap: true, 
-                  physics: const NeverScrollableScrollPhysics(), 
-                  children: const [
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  children: [
                     GamificationBadgeCard(
                       icon: Icons.eco,
-                      title: "Beginner",
-                      subtitle: "First Quran story read",
+                      title: AppLocalizations.of(context)!.beginnerBadge,
+                      subtitle: AppLocalizations.of(context)!.firstQuranStoryRead,
                       date: "10 Nov 2025",
                       isUnlocked: true,
                     ),
                     GamificationBadgeCard(
                       icon: Icons.school,
-                      title: "Learner",
-                      subtitle: "10 stories completed",
+                      title: AppLocalizations.of(context)!.learnerBadge,
+                      subtitle: AppLocalizations.of(context)!.storiesCompleted10,
                       date: "15 Nov 2025",
                       isUnlocked: true,
                     ),
                     GamificationBadgeCard(
                       icon: Icons.group_add,
-                      title: "Ambassador",
-                      subtitle: "Invite 3 Friends",
+                      title: AppLocalizations.of(context)!.ambassadorBadge,
+                      subtitle: AppLocalizations.of(context)!.invite3FriendsDesc,
                       isUnlocked: false,
                     ),
                     GamificationBadgeCard(
                       icon: Icons.self_improvement,
-                      title: "Steady Seeker",
-                      subtitle: "7 days of daily reflection",
+                      title: AppLocalizations.of(context)!.steadySeekerBadge,
+                      subtitle: AppLocalizations.of(context)!.daysOfDailyReflection7,
                       isUnlocked: false,
                     ),
                     GamificationBadgeCard(
                       icon: Icons.self_improvement,
-                      title: "Devoted Reader",
-                      subtitle: "14 days of daily reflection",
+                      title: AppLocalizations.of(context)!.devotedReaderBadge,
+                      subtitle: AppLocalizations.of(context)!.daysOfDailyReflection14,
                       isUnlocked: false,
                     ),
                     GamificationBadgeCard(
                       icon: Icons.self_improvement,
-                      title: "Spiritual Pathfinder",
-                      subtitle: "21 days of daily reflection",
+                      title: AppLocalizations.of(context)!.spiritualPathfinderBadge,
+                      subtitle: AppLocalizations.of(context)!.daysOfDailyReflection21,
                       isUnlocked: false,
                     ),
                     GamificationBadgeCard(
                       icon: Icons.brightness_2,
-                      title: "Moonlight Streak",
-                      subtitle: "30-Day Streak",
+                      title: AppLocalizations.of(context)!.moonlightStreakBadge,
+                      subtitle: AppLocalizations.of(context)!.thirtyDayStreak,
                       isUnlocked: false,
                     ),
                     GamificationBadgeCard(
                       icon: Icons.auto_stories,
-                      title: "Illuminated Path",
-                      subtitle: "Qur'an Mastery",
+                      title: AppLocalizations.of(context)!.illuminatedPathBadge,
+                      subtitle: AppLocalizations.of(context)!.quranMastery,
                       isUnlocked: false,
                     ),
                   ],

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:histoires_prophetes/constants/colors.dart';
+import 'package:histoires_prophetes/l10n/app_localizations.dart';
 import 'package:histoires_prophetes/widgets/RecentReading.dart';
 import 'package:histoires_prophetes/widgets/Header.dart';
 
@@ -13,48 +14,41 @@ class BookmarksPage extends StatefulWidget {
 class _BookmarksPageState extends State<BookmarksPage> {
   bool showStories = true;
 
-  final List<RecentReadingItem> bookmarkedStories = [
-    RecentReadingItem(
-      title: 'Story of Prophet Yusuf',
-      subtitle: 'Chapter 3 • 1 day ago',
-      icon: Icons.bookmark_border,
-      onTap: () {
-        debugPrint("Tapped Yusuf Story");
-      },
-    ),
-    RecentReadingItem(
-      title: 'Story of Prophet Musa',
-      subtitle: 'Chapter 1 • 2 days ago',
-      icon: Icons.bookmark_border,
-      onTap: () {
-        debugPrint("Tapped Musa Story");
-      },
-    ),
-    RecentReadingItem(
-      title: 'Story of Prophet Nuh',
-      subtitle: 'Chapter 3 • 3 days ago',
-      icon: Icons.bookmark_border,
-      onTap: () {
-        debugPrint("Tapped Nuh Story");
-      },
-    ),
-    RecentReadingItem(
-      title: 'Story of Prophet Hud',
-      subtitle: 'Chapter 3 • 4 days ago',
-      icon: Icons.bookmark_border,
-      onTap: () {
-        debugPrint("Tapped Hud Story");
-      },
-    ),
-    RecentReadingItem(
-      title: 'Story of Prophet Isa',
-      subtitle: 'Chapter 3 • 6 days ago',
-      icon: Icons.bookmark_border,
-      onTap: () {
-        debugPrint("Tapped Isa Story");
-      },
-    ),
-  ];
+  List<RecentReadingItem> _bookmarkedStories(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return [
+      RecentReadingItem(
+        title: l10n.storyOfProphetYusuf,
+        subtitle: '${l10n.chapter} 3 • ${l10n.time1DayAgo}',
+        icon: Icons.bookmark_border,
+        onTap: () => debugPrint("Tapped Yusuf Story"),
+      ),
+      RecentReadingItem(
+        title: l10n.storyOfProphetMusa,
+        subtitle: '${l10n.chapter} 1 • ${l10n.timeDaysAgo(2)}',
+        icon: Icons.bookmark_border,
+        onTap: () => debugPrint("Tapped Musa Story"),
+      ),
+      RecentReadingItem(
+        title: l10n.storyOfProphetNuh,
+        subtitle: '${l10n.chapter} 3 • ${l10n.timeDaysAgo(3)}',
+        icon: Icons.bookmark_border,
+        onTap: () => debugPrint("Tapped Nuh Story"),
+      ),
+      RecentReadingItem(
+        title: l10n.storyOfProphetHud,
+        subtitle: '${l10n.chapter} 3 • ${l10n.timeDaysAgo(4)}',
+        icon: Icons.bookmark_border,
+        onTap: () => debugPrint("Tapped Hud Story"),
+      ),
+      RecentReadingItem(
+        title: l10n.storyOfProphetIsa,
+        subtitle: '${l10n.chapter} 3 • ${l10n.timeDaysAgo(6)}',
+        icon: Icons.bookmark_border,
+        onTap: () => debugPrint("Tapped Isa Story"),
+      ),
+    ];
+  }
 
   final List<RecentReadingItem> bookmarkedQuestions = [
     RecentReadingItem(
@@ -85,7 +79,7 @@ class _BookmarksPageState extends State<BookmarksPage> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Header(
-              title: 'Bookmarks',
+              title: AppLocalizations.of(context)!.bookmarks,
               subtitle: '',
               onBack: () => Navigator.pop(context),
             ),
@@ -111,7 +105,7 @@ class _BookmarksPageState extends State<BookmarksPage> {
                         ),
                         child: Center(
                           child: Text(
-                            'Stories',
+                            AppLocalizations.of(context)!.stories,
                             style: TextStyle(
                               color: showStories ? Colors.white : Colors.black54,
                               fontWeight: FontWeight.bold,
@@ -132,7 +126,7 @@ class _BookmarksPageState extends State<BookmarksPage> {
                         ),
                         child: Center(
                           child: Text(
-                            'Questions',
+                            AppLocalizations.of(context)!.questions,
                             style: TextStyle(
                               color: !showStories ? Colors.white : Colors.black54,
                               fontWeight: FontWeight.bold,
@@ -148,22 +142,27 @@ class _BookmarksPageState extends State<BookmarksPage> {
             const SizedBox(height: 8),
 
             // List of Bookmarks
-            ListView.separated(
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              itemCount: showStories
-                  ? bookmarkedStories.length
-                  : bookmarkedQuestions.length,
-              separatorBuilder: (_, __) => const SizedBox(height: 12),
-              itemBuilder: (context, index) {
-                final item = showStories
-                    ? bookmarkedStories[index]
-                    : bookmarkedQuestions[index];
-                return _ReadingCard(
-                  title: item.title,
-                  subtitle: item.subtitle,
-                  icon: item.icon,
-                  onTap: item.onTap,
+            Builder(
+              builder: (context) {
+                final stories = _bookmarkedStories(context);
+                return ListView.separated(
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  itemCount: showStories
+                      ? stories.length
+                      : bookmarkedQuestions.length,
+                  separatorBuilder: (_, __) => const SizedBox(height: 12),
+                  itemBuilder: (context, index) {
+                    final item = showStories
+                        ? stories[index]
+                        : bookmarkedQuestions[index];
+                    return _ReadingCard(
+                      title: item.title,
+                      subtitle: item.subtitle,
+                      icon: item.icon,
+                      onTap: item.onTap,
+                    );
+                  },
                 );
               },
             ),

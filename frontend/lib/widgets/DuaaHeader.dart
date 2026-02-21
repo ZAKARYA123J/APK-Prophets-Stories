@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:histoires_prophetes/constants/colors.dart';
+import 'package:histoires_prophetes/l10n/app_localizations.dart';
 import 'package:histoires_prophetes/screens/duaa/DuaaSearchPage.dart';
 import 'package:histoires_prophetes/screens/favorite/favorite_screen.dart';
 import 'package:histoires_prophetes/screens/notification/NotificationPage.dart';
@@ -25,18 +26,18 @@ class Duaaheader extends StatelessWidget {
                     radius: 40,
                   ),
                   const SizedBox(height: 8),
-                  const Text(
-                    'Hello, Amir',
-                    style: TextStyle(
+                  Text(
+                    AppLocalizations.of(context)!.helloAmir,
+                    style: const TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
                       color: Colors.white,
                     ),
                   ),
                   const SizedBox(height: 4),
-                  const Text(
-                    'Discover and Learn',
-                    style: TextStyle(color: Colors.white70),
+                  Text(
+                    AppLocalizations.of(context)!.discoverAndLearn,
+                    style: const TextStyle(color: Colors.white70),
                   ),
                 ],
               ),
@@ -44,26 +45,26 @@ class Duaaheader extends StatelessWidget {
               const Spacer(),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.center,
-                children: const [
-                  SizedBox(height: 24), 
+                children: [
+                  const SizedBox(height: 24), 
                   Row(
                     children: [
                       _StatCard(icon: Icons.monetization_on, value: '0'),
-                      SizedBox(width: 8),
+                      const SizedBox(width: 8),
                       _StatCard(icon: Icons.star, value: '0'),
-                      SizedBox(width: 8),
+                      const SizedBox(width: 8),
                       _StatCard(icon: Icons.savings, value: '0'),
                     ],
                   ),
-                  SizedBox(height: 4),
+                  const SizedBox(height: 4),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Text('Coins', style: TextStyle(color: Colors.white)),
-                      SizedBox(width: 24),
-                      Text('Badges', style: TextStyle(color: Colors.white)),
-                      SizedBox(width: 24),
-                      Text('AI Coins', style: TextStyle(color: Colors.white)),
+                      Text(AppLocalizations.of(context)!.coins, style: const TextStyle(color: Colors.white)),
+                      const SizedBox(width: 24),
+                      Text(AppLocalizations.of(context)!.badges, style: const TextStyle(color: Colors.white)),
+                      const SizedBox(width: 24),
+                      Text(AppLocalizations.of(context)!.aiCoins, style: const TextStyle(color: Colors.white)),
                     ],
                   )
                 ],
@@ -90,7 +91,7 @@ class Duaaheader extends StatelessWidget {
                     decoration: InputDecoration(
                       filled: true,
                       fillColor: Colors.white,
-                      hintText: 'Search for Duaa..',
+                      hintText: AppLocalizations.of(context)!.searchForDuaa,
                       hintStyle: const TextStyle(color: Colors.grey),
                       prefixIcon: const Icon(Icons.search, color: Colors.grey),
                       border: OutlineInputBorder(

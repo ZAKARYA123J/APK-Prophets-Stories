@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:histoires_prophetes/l10n/app_localizations.dart';
 import 'package:histoires_prophetes/widgets/DuaaDetail.dart';
 import 'package:histoires_prophetes/widgets/Header.dart';
 
@@ -7,12 +8,13 @@ class EveningDuaaPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
       backgroundColor: Colors.white,
       body: Column(
         children: [
           Header(
-            title: "Duaa of evening",
+            title: l10n.duaaPageTitleEvening,
             subtitle: "",
             onBack: () => Navigator.pop(context),
           ),
@@ -21,11 +23,11 @@ class EveningDuaaPage extends StatelessWidget {
             child: DuaaDetail(
               arabic: "بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا",
               transliteration: "Bismika Allāhumma amūtu wa ahyā",
-              translation: "In Your name, O Allah, I die and I live.",
-              benefits: const [
-                "Perfect dua before sleep",
-                "Prepares the soul for rest",
-                "Seeks Allah's protection during the night",
+              translation: l10n.translationEveningDua,
+              benefits: [
+                l10n.benefitEvening1,
+                l10n.benefitEvening2,
+                l10n.benefitEvening3,
               ],
             ),
           ),

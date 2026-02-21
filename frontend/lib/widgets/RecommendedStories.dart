@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:histoires_prophetes/constants/colors.dart';
+import 'package:histoires_prophetes/l10n/app_localizations.dart';
 import 'package:histoires_prophetes/screens/home/BookMarksPage.dart';
 
 class RecommendedStories extends StatelessWidget {
@@ -24,9 +25,9 @@ class RecommendedStories extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            const Text(
-              'Recommended Stories',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            Text(
+              AppLocalizations.of(context)!.recommendedStories,
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
             GestureDetector(
               onTap: () {
@@ -35,30 +36,29 @@ class RecommendedStories extends StatelessWidget {
                   MaterialPageRoute(builder: (context) => const BookmarksPage()),
                 );
               },
-              child: const Text(
-                'View All',
-                style: TextStyle(color: AppColors.yellowColor),
+              child: Text(
+                AppLocalizations.of(context)!.viewAll,
+                style: const TextStyle(color: AppColors.yellowColor),
               ),
             ),
           ],
         ),
         const SizedBox(height: 16),
-
         _StoryCard(
-          title: 'Prophet Musa (AS)',
-          subtitle: 'The Chosen Messenger',
+          title: AppLocalizations.of(context)!.prophetMusaAs,
+          subtitle: AppLocalizations.of(context)!.chosenMessenger,
           onTap: onPlayMusa,
         ),
         const SizedBox(height: 12),
         _StoryCard(
-          title: 'Prophet Ibrahim (AS)',
-          subtitle: 'The Friend of Allah',
+          title: AppLocalizations.of(context)!.prophetIbrahimAs,
+          subtitle: AppLocalizations.of(context)!.friendOfAllah,
           onTap: onPlayIbrahim,
         ),
         const SizedBox(height: 12),
         _StoryCard(
-          title: 'Prophet Isa (AS)',
-          subtitle: 'The Spirit of Allah',
+          title: AppLocalizations.of(context)!.prophetIsaAs,
+          subtitle: AppLocalizations.of(context)!.spiritOfAllah,
           onTap: onPlayIsa,
         ),
       ],

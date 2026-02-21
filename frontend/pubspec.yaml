@@ -30,9 +30,13 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  flutter_localizations:
+    sdk: flutter
 
   http: any
   country_picker: ^2.0.15
+  intl: any
+  shared_preferences: ^2.2.2
     
 
   # The following adds the Cupertino Icons font to your application.
@@ -63,6 +67,7 @@ dev_dependencies:
 
 # The following section is specific to Flutter packages.
 flutter:
+  generate: true
 
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in

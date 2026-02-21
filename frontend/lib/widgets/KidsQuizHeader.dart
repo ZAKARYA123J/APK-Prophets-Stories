@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:histoires_prophetes/constants/colors.dart';
+import 'package:histoires_prophetes/l10n/app_localizations.dart';
 
 class KidsQuizHeader extends StatelessWidget {
   final int coins;
@@ -32,9 +33,9 @@ class KidsQuizHeader extends StatelessWidget {
               onPressed: onBack,
             ),
 
-            const Text(
-              "Fun Quiz",
-              style: TextStyle(
+            Text(
+              AppLocalizations.of(context)!.funQuiz,
+              style: const TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.bold,
                 color: Colors.black,
@@ -66,9 +67,9 @@ class KidsQuizHeader extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 4),
-                const Text(
-                  "Coins",
-                  style: TextStyle(
+                Text(
+                  AppLocalizations.of(context)!.coins,
+                  style: const TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.bold,
                     color: Colors.black,

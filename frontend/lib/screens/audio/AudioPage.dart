@@ -1,73 +1,63 @@
 import 'package:flutter/material.dart';
 import 'package:histoires_prophetes/constants/colors.dart';
+import 'package:histoires_prophetes/l10n/app_localizations.dart';
 import 'package:histoires_prophetes/screens/audio/JournalPage.dart';
 import 'package:histoires_prophetes/widgets/Header.dart';
-import 'package:histoires_prophetes/widgets/CustomButton.dart'; // Assure-toi que ce fichier est bien importé
+import 'package:histoires_prophetes/widgets/CustomButton.dart';
 
 class AudioPage extends StatelessWidget {
   const AudioPage({super.key});
 
   void _showLanguageDialog(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     showDialog(
       context: context,
       builder: (BuildContext context) {
         String selectedLanguage = "English";
-
         return StatefulBuilder(
           builder: (context, setState) {
             return AlertDialog(
-              title: const Text("Choose Language"),
+              title: Text(l10n.chooseLanguage),
               content: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   RadioListTile(
-                    title: const Text("Arabic"),
+                    title: Text(l10n.arabic),
                     value: "Arabic",
                     groupValue: selectedLanguage,
                     onChanged: (value) {
-                      setState(() {
-                        selectedLanguage = value!;
-                      });
+                      setState(() => selectedLanguage = value!);
                     },
                   ),
                   RadioListTile(
-                    title: const Text("English"),
+                    title: Text(l10n.english),
                     value: "English",
                     groupValue: selectedLanguage,
                     onChanged: (value) {
-                      setState(() {
-                        selectedLanguage = value!;
-                      });
+                      setState(() => selectedLanguage = value!);
                     },
                   ),
                   RadioListTile(
-                    title: const Text("French"),
+                    title: Text(l10n.french),
                     value: "French",
                     groupValue: selectedLanguage,
                     onChanged: (value) {
-                      setState(() {
-                        selectedLanguage = value!;
-                      });
+                      setState(() => selectedLanguage = value!);
                     },
                   ),
                 ],
               ),
               actions: [
                 TextButton(
-                  child: const Text("Cancel"),
-                  onPressed: () {
-                    Navigator.of(context).pop();
-                  },
+                  child: Text(l10n.cancel),
+                  onPressed: () => Navigator.of(context).pop(),
                 ),
                 ElevatedButton(
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppColors.yellowColor,
                   ),
-                  child: const Text("OK"),
-                  onPressed: () {
-                    Navigator.of(context).pop();
-                    // Tu peux utiliser selectedLanguage ici
-                  },
+                  child: Text(l10n.ok),
+                  onPressed: () => Navigator.of(context).pop(),
                 ),
               ],
             );
@@ -86,11 +76,9 @@ class AudioPage extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Header(
-              title: "Audio Story",
+              title: AppLocalizations.of(context)!.audioStory,
               subtitle: "",
-              onBack: () {
-                Navigator.pop(context);
-              },
+              onBack: () => Navigator.pop(context),
             ),
             const SizedBox(height: 24),
             Padding(
@@ -98,27 +86,27 @@ class AudioPage extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
-                    "Now Playing",
-                    style: TextStyle(
+                  Text(
+                    AppLocalizations.of(context)!.nowPlaying,
+                    style: const TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
                       color: AppColors.yellowColor,
                     ),
                   ),
                   const SizedBox(height: 8),
-                  const Text(
-                    "Story of Prophet Yusuf",
-                    style: TextStyle(
+                  Text(
+                    AppLocalizations.of(context)!.storyOfProphetYusuf,
+                    style: const TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
                       color: Colors.black,
                     ),
                   ),
                   const SizedBox(height: 8),
-                  const Text(
-                    "Chapter 3: The Dream Interpretation",
-                    style: TextStyle(
+                  Text(
+                    AppLocalizations.of(context)!.chapterDreamInterpretation,
+                    style: const TextStyle(
                       fontSize: 14,
                       color: Colors.black,
                     ),
@@ -172,9 +160,9 @@ class AudioPage extends StatelessWidget {
                   const SizedBox(height: 22),
                   GestureDetector(
                     onTap: () => _showLanguageDialog(context),
-                    child: const Text(
-                      "Choose Language",
-                      style: TextStyle(
+                    child: Text(
+                      AppLocalizations.of(context)!.chooseLanguage,
+                      style: const TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w600,
                         color: Colors.black,
@@ -184,21 +172,26 @@ class AudioPage extends StatelessWidget {
                   ),
                   const SizedBox(height: 32),
                   CustomButton(
-                    text: "Download Audio",
-                    onPressed: () {
-                      // Action à définir
-                    },
+                    text: AppLocalizations.of(context)!.downloadAudio,
+                    onPressed: () {},
                   ),
                   const SizedBox(height: 16),
                   SizedBox(
                     width: double.infinity,
                     child: OutlinedButton.icon(
-                      onPressed: () { Navigator.push( context, MaterialPageRoute( builder: (context) => const JournalPage(), ), ); },
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const JournalPage(),
+                          ),
+                        );
+                      },
                       icon: const Icon(Icons.book_outlined,
                           color: AppColors.greenColor),
-                      label: const Text(
-                        "Open Journal",
-                        style: TextStyle(
+                      label: Text(
+                        AppLocalizations.of(context)!.openJournal,
+                        style: const TextStyle(
                           fontSize: 16,
                           color: AppColors.greenColor,
                         ),
