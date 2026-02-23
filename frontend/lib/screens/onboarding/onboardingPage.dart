@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:histoires_prophetes/constants/colors.dart';
 import 'package:histoires_prophetes/screens/auth/LoginPage.dart';
 import 'package:histoires_prophetes/screens/auth/signUpPage.dart';
-import 'package:histoires_prophetes/screens/home/home_screen.dart';
+import 'package:histoires_prophetes/screens/onboarding/splashPage.dart';
 import 'package:histoires_prophetes/widgets/BottomNav.dart';
 import 'package:histoires_prophetes/widgets/Onboarding.dart';
 
@@ -50,10 +50,12 @@ class OnboardingPage extends StatelessWidget {
                               LoginButton:SizedBox(
                                 width: double.infinity,
                                 child: ElevatedButton(
-                                  onPressed: () {
+                                  onPressed: () async {
+                                    await markOnboardingCompleted();
+                                    if (!context.mounted) return;
                                     Navigator.push(
                                       context,
-                                      MaterialPageRoute(builder: (_) => LoginPage()), 
+                                      MaterialPageRoute(builder: (_) => LoginPage()),
                                     );
                                   },
                                   style: ElevatedButton.styleFrom(
@@ -77,14 +79,18 @@ class OnboardingPage extends StatelessWidget {
                               ),
 
                               bottomLinkText: 'Continue as Guest',
-                              onBottomLinkPressed: () {
+                              onBottomLinkPressed: () async {
+                                await markOnboardingCompleted();
+                                if (!context.mounted) return;
                                 Navigator.pushReplacement(
                                   context,
                                   MaterialPageRoute(
                                       builder: (_) => BottomNav()),
                                 );
                               },
-                              onContinue: () {
+                              onContinue: () async {
+                                await markOnboardingCompleted();
+                                if (!context.mounted) return;
                                 Navigator.pushReplacement(
                                   context,
                                   MaterialPageRoute(
@@ -103,7 +109,9 @@ class OnboardingPage extends StatelessWidget {
           ),
         );
       },
-      onSkip: () {
+      onSkip: () async {
+        await markOnboardingCompleted();
+        if (!context.mounted) return;
         Navigator.pushReplacement(
           context,
           MaterialPageRoute(builder: (_) => BottomNav()),

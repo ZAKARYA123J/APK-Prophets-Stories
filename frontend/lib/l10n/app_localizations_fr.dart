@@ -1560,4 +1560,29 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get prophetYusufAsTheDream => 'Le prophète Youssef (AS) – Le Rêve';
+
+  @override
+  String get search => 'Rechercher';
+
+  @override
+  String get searchForStoryProphetsThemes =>
+      'Rechercher une histoire, prophètes, thèmes';
+
+  @override
+  String get popularSearches => 'Recherches populaires';
+
+  @override
+  String get prophetYusuf => 'Le prophète Youssef';
+
+  @override
+  String get miracle => 'Miracle';
+
+  @override
+  String get faith => 'Foi';
+
+  @override
+  String get theGreatFlood => 'Le grand déluge';
+
+  @override
+  String get splittingOfTheSea => 'L\'ouverture de la mer';
 }

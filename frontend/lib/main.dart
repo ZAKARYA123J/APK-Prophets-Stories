@@ -3,8 +3,8 @@ import 'package:histoires_prophetes/constants/colors.dart';
 import 'package:histoires_prophetes/l10n/app_localizations.dart';
 import 'package:histoires_prophetes/providers/locale_provider.dart';
 import 'package:histoires_prophetes/screens/auth/LoginPage.dart';
-import 'package:histoires_prophetes/screens/auth/signUpPage.dart';
 import 'package:histoires_prophetes/screens/favorite/favorite_screen.dart';
+import 'package:histoires_prophetes/screens/onboarding/splashPage.dart';
 import 'package:histoires_prophetes/screens/gamification/InviteFriendsPage.dart';
 import 'package:histoires_prophetes/screens/history/HistoryPage.dart';
 import 'package:histoires_prophetes/screens/notification/NotificationPage.dart';
@@ -53,7 +53,7 @@ class MyApp extends StatelessWidget {
             '/ContactUsPage': (context) => const ContactUsPage(),
             '/logout': (context) => const LoginPage(),
           },
-          home: SignUpPage(),
+          home: const SplashPage(),
           theme: ThemeData(
             colorScheme: ColorScheme.fromSeed(
               seedColor: AppColors.greenColor,

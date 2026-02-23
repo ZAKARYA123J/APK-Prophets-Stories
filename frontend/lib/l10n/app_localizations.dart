@@ -3003,6 +3003,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Prophet Yusuf (AS) The Dream'**
   String get prophetYusufAsTheDream;
+
+  /// No description provided for @search.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get search;
+
+  /// No description provided for @searchForStoryProphetsThemes.
+  ///
+  /// In en, this message translates to:
+  /// **'Search for a Story, Prophets, themes'**
+  String get searchForStoryProphetsThemes;
+
+  /// No description provided for @popularSearches.
+  ///
+  /// In en, this message translates to:
+  /// **'Popular Searches'**
+  String get popularSearches;
+
+  /// No description provided for @prophetYusuf.
+  ///
+  /// In en, this message translates to:
+  /// **'Prophet Yusuf'**
+  String get prophetYusuf;
+
+  /// No description provided for @miracle.
+  ///
+  /// In en, this message translates to:
+  /// **'Miracle'**
+  String get miracle;
+
+  /// No description provided for @faith.
+  ///
+  /// In en, this message translates to:
+  /// **'Faith'**
+  String get faith;
+
+  /// No description provided for @theGreatFlood.
+  ///
+  /// In en, this message translates to:
+  /// **'The great flood'**
+  String get theGreatFlood;
+
+  /// No description provided for @splittingOfTheSea.
+  ///
+  /// In en, this message translates to:
+  /// **'Splitting of the sea'**
+  String get splittingOfTheSea;
 }
 
 class _AppLocalizationsDelegate

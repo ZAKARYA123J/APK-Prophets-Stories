@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:histoires_prophetes/constants/colors.dart';
+import 'package:histoires_prophetes/l10n/app_localizations.dart';
 import 'package:histoires_prophetes/widgets/Header.dart';
 
 class SearchPage extends StatelessWidget {
@@ -7,6 +8,7 @@ class SearchPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
       backgroundColor: Colors.white,
       body: SingleChildScrollView(
@@ -15,7 +17,7 @@ class SearchPage extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Header(
-              title: "Search",
+              title: l10n.search,
               subtitle: "",
               onBack: () => Navigator.pop(context),
             ),
@@ -27,7 +29,7 @@ class SearchPage extends StatelessWidget {
               decoration: InputDecoration(
                 filled: true,
                 fillColor: Colors.grey.shade100,
-                hintText: 'Search for a Story, Prophets, themes',
+                hintText: l10n.searchForStoryProphetsThemes,
                 hintStyle: const TextStyle(color: Colors.grey),
                 prefixIcon: const Icon(Icons.search, color: Colors.grey),
                 border: OutlineInputBorder(
@@ -39,9 +41,10 @@ class SearchPage extends StatelessWidget {
 
             const SizedBox(height: 32),
 
-            const Text(
-              "Popular Searches",
-              style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+            Text(
+              l10n.popularSearches,
+              style: const TextStyle(
+                  fontSize: 16, fontWeight: FontWeight.bold),
             ),
 
             const SizedBox(height: 12),
@@ -49,12 +52,12 @@ class SearchPage extends StatelessWidget {
             Wrap(
               spacing: 8,
               runSpacing: 8,
-              children: const [
-                _SearchTag(label: "Prophet Yusuf"),
-                _SearchTag(label: "Miracle"),
-                _SearchTag(label: "Faith"),
-                _SearchTag(label: "The great flood"),
-                _SearchTag(label: "Splitting of the sea"),
+              children: [
+                _SearchTag(label: l10n.prophetYusuf),
+                _SearchTag(label: l10n.miracle),
+                _SearchTag(label: l10n.faith),
+                _SearchTag(label: l10n.theGreatFlood),
+                _SearchTag(label: l10n.splittingOfTheSea),
               ],
             ),
           ],

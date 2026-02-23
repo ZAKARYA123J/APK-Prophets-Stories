@@ -487,5 +487,13 @@
   "prophetAdamAs": "Prophet Adam",
   "prophetNuhAsAndTheArk": "Prophet Nuh (AS) and the Ark",
   "prophetMusaAsAndTheSea": "Prophet Musa (AS) and the Sea",
-  "prophetYusufAsTheDream": "Prophet Yusuf (AS) The Dream"
+  "prophetYusufAsTheDream": "Prophet Yusuf (AS) The Dream",
+  "search": "Search",
+  "searchForStoryProphetsThemes": "Search for a Story, Prophets, themes",
+  "popularSearches": "Popular Searches",
+  "prophetYusuf": "Prophet Yusuf",
+  "miracle": "Miracle",
+  "faith": "Faith",
+  "theGreatFlood": "The great flood",
+  "splittingOfTheSea": "Splitting of the sea"
 }
