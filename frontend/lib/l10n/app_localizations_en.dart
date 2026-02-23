@@ -1535,4 +1535,29 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get prophetYusufAsTheDream => 'Prophet Yusuf (AS) The Dream';
+
+  @override
+  String get search => 'Search';
+
+  @override
+  String get searchForStoryProphetsThemes =>
+      'Search for a Story, Prophets, themes';
+
+  @override
+  String get popularSearches => 'Popular Searches';
+
+  @override
+  String get prophetYusuf => 'Prophet Yusuf';
+
+  @override
+  String get miracle => 'Miracle';
+
+  @override
+  String get faith => 'Faith';
+
+  @override
+  String get theGreatFlood => 'The great flood';
+
+  @override
+  String get splittingOfTheSea => 'Splitting of the sea';
 }

@@ -1518,4 +1518,28 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get prophetYusufAsTheDream => 'النبي يوسف (عليه السلام) – الحلم';
+
+  @override
+  String get search => 'بحث';
+
+  @override
+  String get searchForStoryProphetsThemes => 'ابحث عن قصة، أنبياء، مواضيع';
+
+  @override
+  String get popularSearches => 'عمليات البحث الشائعة';
+
+  @override
+  String get prophetYusuf => 'النبي يوسف';
+
+  @override
+  String get miracle => 'معجزة';
+
+  @override
+  String get faith => 'إيمان';
+
+  @override
+  String get theGreatFlood => 'الطوفان العظيم';
+
+  @override
+  String get splittingOfTheSea => 'انشقاق البحر';
 }
