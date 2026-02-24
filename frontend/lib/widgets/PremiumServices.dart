@@ -84,14 +84,14 @@ class PremiumServices extends StatelessWidget {
                         color: AppColors.yellowColor, 
                       ),
                       child: Icon(
-                        service['icon'] as IconData,
-                        color: Colors.black, 
+                        (service['icon'] as IconData?) ?? Icons.star,
+                        color: Colors.black,
                         size: 24,
                       ),
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      service['title'] as String,
+                      (service['title'] as String?) ?? '',
                       style: const TextStyle(
                         fontSize: 17,
                         fontWeight: FontWeight.bold,
@@ -100,7 +100,7 @@ class PremiumServices extends StatelessWidget {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      service['description'] as String,
+                      (service['description'] as String?) ?? '',
                       style: const TextStyle(
                         fontSize: 15,
                         color: Colors.black,
