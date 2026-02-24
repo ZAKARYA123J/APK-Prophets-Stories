@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:histoires_prophetes/widgets/CustomButton.dart';
+import 'package:histoires_prophetes/widgets/ErrorDialog.dart';
 
 class PasswordTemplate extends StatelessWidget {
   final String title;
@@ -8,6 +9,8 @@ class PasswordTemplate extends StatelessWidget {
   final VoidCallback onPressed;
   final VoidCallback? onBack;
   final String? buttonText;
+  /// Shown above [inputWidget] as a red-bordered alert (e.g. "Please enter email or phone").
+  final String? topError;
 
   const PasswordTemplate({
     super.key,
@@ -17,6 +20,7 @@ class PasswordTemplate extends StatelessWidget {
     required this.onPressed,
     this.onBack,
     this.buttonText,
+    this.topError,
   });
 
   @override
@@ -74,7 +78,10 @@ class PasswordTemplate extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 30),
-              
+              if (topError != null) ...[
+                ErrorDialog(message: topError!),
+                const SizedBox(height: 16),
+              ],
               inputWidget,
               
               const SizedBox(height: 40),

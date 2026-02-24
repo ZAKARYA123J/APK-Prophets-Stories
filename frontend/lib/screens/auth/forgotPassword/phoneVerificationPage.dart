@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:histoires_prophetes/l10n/app_localizations.dart';
+import 'package:histoires_prophetes/screens/auth/forgotPassword/resetForgetPasswordPage.dart';
 import 'package:histoires_prophetes/widgets/VerificationCode.dart';
 
 class PhoneVerificationPage extends StatefulWidget {
@@ -14,16 +16,26 @@ class _PhoneVerificationPageState extends State<PhoneVerificationPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return VerificationCode(
-      title: "Phone Verification",
-      message: "Please enter the 4 digit code sent to your phone number",
+      title: l10n.phoneVerification,
+      message: l10n.pleaseEnter4DigitCodeSentToPhone,
+      heading: l10n.getYourCode,
+      codeLabel: l10n.enterVerificationCode,
+      verifyButtonText: l10n.verify,
+      resendText: l10n.didntReceiveCodeResendOtp,
       controllers: codeControllers,
       onVerify: () {
-        final code = codeControllers.map((c) => c.text).join();
-        print("Phone code: $code");
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (_) => const ResetForgetPasswordPage(),
+          ),
+        );
       },
-      onResend: () {
-        print("Resend phone OTP");
+      onResend: () async {
+        // TODO: call API to resend OTP; return false on failure
+        return true;
       },
     );
   }

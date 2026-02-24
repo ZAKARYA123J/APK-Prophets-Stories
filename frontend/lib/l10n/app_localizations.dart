@@ -3051,6 +3051,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Splitting of the sea'**
   String get splittingOfTheSea;
+
+  /// No description provided for @emailVerification.
+  ///
+  /// In en, this message translates to:
+  /// **'Email Verification'**
+  String get emailVerification;
+
+  /// No description provided for @phoneVerification.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone Verification'**
+  String get phoneVerification;
+
+  /// No description provided for @getYourCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Get Your Code'**
+  String get getYourCode;
+
+  /// No description provided for @pleaseEnter4DigitCodeSentToEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter the 4 digit code sent to your email address'**
+  String get pleaseEnter4DigitCodeSentToEmail;
+
+  /// No description provided for @pleaseEnter4DigitCodeSentToPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter the 4 digit code sent to your phone number'**
+  String get pleaseEnter4DigitCodeSentToPhone;
+
+  /// No description provided for @enterVerificationCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter Verification code'**
+  String get enterVerificationCode;
+
+  /// No description provided for @verify.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify'**
+  String get verify;
+
+  /// No description provided for @didntReceiveCodeResendOtp.
+  ///
+  /// In en, this message translates to:
+  /// **'Didn\'t receive the code? Resend OTP'**
+  String get didntReceiveCodeResendOtp;
+
+  /// No description provided for @resetPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset Password'**
+  String get resetPassword;
+
+  /// No description provided for @inputYourDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Input your details'**
+  String get inputYourDetails;
+
+  /// No description provided for @congratulations.
+  ///
+  /// In en, this message translates to:
+  /// **'Congratulations'**
+  String get congratulations;
+
+  /// No description provided for @youHaveSuccessfullyResetPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'You have successfully reset your password'**
+  String get youHaveSuccessfullyResetPassword;
+
+  /// No description provided for @enjoyYourExperience.
+  ///
+  /// In en, this message translates to:
+  /// **'Enjoy your experience'**
+  String get enjoyYourExperience;
+
+  /// No description provided for @continueToLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue to Login'**
+  String get continueToLogin;
+
+  /// No description provided for @pleaseEnterPhoneNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your phone number'**
+  String get pleaseEnterPhoneNumber;
+
+  /// No description provided for @pleaseEnterEmailOrPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your email or phone number'**
+  String get pleaseEnterEmailOrPhone;
+
+  /// No description provided for @validPhoneNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid phone number'**
+  String get validPhoneNumber;
+
+  /// No description provided for @pleaseEnterVerificationCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter the verification code'**
+  String get pleaseEnterVerificationCode;
+
+  /// No description provided for @codeSent.
+  ///
+  /// In en, this message translates to:
+  /// **'We have sent the code to your contact'**
+  String get codeSent;
+
+  /// No description provided for @failedToSendCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to send code. Please try again.'**
+  String get failedToSendCode;
+
+  /// No description provided for @pleaseWaitBeforeResend.
+  ///
+  /// In en, this message translates to:
+  /// **'Please wait {time} before requesting again'**
+  String pleaseWaitBeforeResend(Object time);
+
+  /// No description provided for @passwordMustContainCapitalAndNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Password must contain at least one capital letter and one number'**
+  String get passwordMustContainCapitalAndNumber;
 }
 
 class _AppLocalizationsDelegate

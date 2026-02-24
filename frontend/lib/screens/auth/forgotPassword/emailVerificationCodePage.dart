@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:histoires_prophetes/l10n/app_localizations.dart';
+import 'package:histoires_prophetes/screens/auth/forgotPassword/resetForgetPasswordPage.dart';
 import 'package:histoires_prophetes/widgets/VerificationCode.dart';
 
 class EmailVerificationPage extends StatefulWidget {
@@ -14,16 +16,26 @@ class _EmailVerificationPageState extends State<EmailVerificationPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return VerificationCode(
-      title: "Email Verification",
-      message: "Please enter the 4 digit code sent to your email address",
+      title: l10n.emailVerification,
+      message: l10n.pleaseEnter4DigitCodeSentToEmail,
+      heading: l10n.getYourCode,
+      codeLabel: l10n.enterVerificationCode,
+      verifyButtonText: l10n.verify,
+      resendText: l10n.didntReceiveCodeResendOtp,
       controllers: codeControllers,
       onVerify: () {
-        final code = codeControllers.map((c) => c.text).join();
-        print("Email code: $code");
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (_) => const ResetForgetPasswordPage(),
+          ),
+        );
       },
-      onResend: () {
-        print("Resend email OTP");
+      onResend: () async {
+        // TODO: call API to resend OTP; return false on failure
+        return true;
       },
     );
   }

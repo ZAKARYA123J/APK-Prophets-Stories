@@ -1560,4 +1560,79 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get splittingOfTheSea => 'Splitting of the sea';
+
+  @override
+  String get emailVerification => 'Email Verification';
+
+  @override
+  String get phoneVerification => 'Phone Verification';
+
+  @override
+  String get getYourCode => 'Get Your Code';
+
+  @override
+  String get pleaseEnter4DigitCodeSentToEmail =>
+      'Please enter the 4 digit code sent to your email address';
+
+  @override
+  String get pleaseEnter4DigitCodeSentToPhone =>
+      'Please enter the 4 digit code sent to your phone number';
+
+  @override
+  String get enterVerificationCode => 'Enter Verification code';
+
+  @override
+  String get verify => 'Verify';
+
+  @override
+  String get didntReceiveCodeResendOtp =>
+      'Didn\'t receive the code? Resend OTP';
+
+  @override
+  String get resetPassword => 'Reset Password';
+
+  @override
+  String get inputYourDetails => 'Input your details';
+
+  @override
+  String get congratulations => 'Congratulations';
+
+  @override
+  String get youHaveSuccessfullyResetPassword =>
+      'You have successfully reset your password';
+
+  @override
+  String get enjoyYourExperience => 'Enjoy your experience';
+
+  @override
+  String get continueToLogin => 'Continue to Login';
+
+  @override
+  String get pleaseEnterPhoneNumber => 'Please enter your phone number';
+
+  @override
+  String get pleaseEnterEmailOrPhone =>
+      'Please enter your email or phone number';
+
+  @override
+  String get validPhoneNumber => 'Please enter a valid phone number';
+
+  @override
+  String get pleaseEnterVerificationCode =>
+      'Please enter the verification code';
+
+  @override
+  String get codeSent => 'We have sent the code to your contact';
+
+  @override
+  String get failedToSendCode => 'Failed to send code. Please try again.';
+
+  @override
+  String pleaseWaitBeforeResend(Object time) {
+    return 'Please wait $time before requesting again';
+  }
+
+  @override
+  String get passwordMustContainCapitalAndNumber =>
+      'Password must contain at least one capital letter and one number';
 }
