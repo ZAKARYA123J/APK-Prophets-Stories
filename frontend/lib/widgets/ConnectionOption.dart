@@ -18,7 +18,9 @@ class ConnectionOption extends StatelessWidget {
       children: [
         Row(
           children: [
-            const Expanded(child: Divider(thickness: 1, color: AppColors.greyColor)),
+            const Expanded(
+              child: Divider(thickness: 1, color: AppColors.greyColor),
+            ),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 8.0),
               child: Text(
@@ -26,7 +28,9 @@ class ConnectionOption extends StatelessWidget {
                 style: const TextStyle(fontSize: 16),
               ),
             ),
-            const Expanded(child: Divider(thickness: 1, color: AppColors.greyColor)),
+            const Expanded(
+              child: Divider(thickness: 1, color: AppColors.greyColor),
+            ),
           ],
         ),
         const SizedBox(height: 20),
@@ -40,25 +44,21 @@ class ConnectionOption extends StatelessWidget {
                 // Action Google
               },
             ),
-            const SizedBox(width: 20),
-            IconButton(
-              icon: Image.asset('assets/images/apple_image.png'),
-              iconSize: 40,
-              onPressed: () {
-                // Action Apple
-              },
-            ),
+            // todo: add apple login later
+            // const SizedBox(width: 20),
+            // IconButton(
+            //   icon: Image.asset('assets/images/apple_image.png'),
+            //   iconSize: 40,
+            //   onPressed: () {
+            //     // Action Apple
+            //   },
+            // ),
           ],
         ),
         const SizedBox(height: 20),
         GestureDetector(
           onTap: onSignUpTap,
-          child: Text(
-            bottomText,
-            style: const TextStyle(
-              color: Colors.black,
-            ),
-          ),
+          child: Text(bottomText, style: const TextStyle(color: Colors.black)),
         ),
       ],
     );

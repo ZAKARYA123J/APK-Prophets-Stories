@@ -1585,4 +1585,82 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get splittingOfTheSea => 'L\'ouverture de la mer';
+
+  @override
+  String get emailVerification => 'Vérification par e-mail';
+
+  @override
+  String get phoneVerification => 'Vérification par téléphone';
+
+  @override
+  String get getYourCode => 'Obtenez votre code';
+
+  @override
+  String get pleaseEnter4DigitCodeSentToEmail =>
+      'Veuillez entrer le code à 4 chiffres envoyé à votre adresse e-mail';
+
+  @override
+  String get pleaseEnter4DigitCodeSentToPhone =>
+      'Veuillez entrer le code à 4 chiffres envoyé à votre numéro de téléphone';
+
+  @override
+  String get enterVerificationCode => 'Entrez le code de vérification';
+
+  @override
+  String get verify => 'Vérifier';
+
+  @override
+  String get didntReceiveCodeResendOtp =>
+      'Vous n\'avez pas reçu le code ? Renvoyer le code';
+
+  @override
+  String get resetPassword => 'Réinitialiser le mot de passe';
+
+  @override
+  String get inputYourDetails => 'Saisissez vos informations';
+
+  @override
+  String get congratulations => 'Félicitations';
+
+  @override
+  String get youHaveSuccessfullyResetPassword =>
+      'Vous avez réinitialisé votre mot de passe avec succès';
+
+  @override
+  String get enjoyYourExperience => 'Profitez de votre expérience';
+
+  @override
+  String get continueToLogin => 'Continuer vers la connexion';
+
+  @override
+  String get pleaseEnterPhoneNumber =>
+      'Veuillez entrer votre numéro de téléphone';
+
+  @override
+  String get pleaseEnterEmailOrPhone =>
+      'Veuillez entrer votre e-mail ou numéro de téléphone';
+
+  @override
+  String get validPhoneNumber =>
+      'Veuillez entrer un numéro de téléphone valide';
+
+  @override
+  String get pleaseEnterVerificationCode =>
+      'Veuillez entrer le code de vérification';
+
+  @override
+  String get codeSent => 'Nous avons envoyé le code à votre contact';
+
+  @override
+  String get failedToSendCode =>
+      'Échec de l\'envoi du code. Veuillez réessayer.';
+
+  @override
+  String pleaseWaitBeforeResend(Object time) {
+    return 'Veuillez attendre $time avant de demander à nouveau';
+  }
+
+  @override
+  String get passwordMustContainCapitalAndNumber =>
+      'Le mot de passe doit contenir au moins une majuscule et un chiffre';
 }

@@ -1542,4 +1542,77 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get splittingOfTheSea => 'انشقاق البحر';
+
+  @override
+  String get emailVerification => 'التحقق من البريد الإلكتروني';
+
+  @override
+  String get phoneVerification => 'التحقق من الهاتف';
+
+  @override
+  String get getYourCode => 'احصل على رمزك';
+
+  @override
+  String get pleaseEnter4DigitCodeSentToEmail =>
+      'يرجى إدخال الرمز المكون من 4 أرقام المرسل إلى بريدك الإلكتروني';
+
+  @override
+  String get pleaseEnter4DigitCodeSentToPhone =>
+      'يرجى إدخال الرمز المكون من 4 أرقام المرسل إلى رقم هاتفك';
+
+  @override
+  String get enterVerificationCode => 'أدخل رمز التحقق';
+
+  @override
+  String get verify => 'تحقق';
+
+  @override
+  String get didntReceiveCodeResendOtp => 'لم تستلم الرمز؟ إعادة إرسال الرمز';
+
+  @override
+  String get resetPassword => 'إعادة تعيين كلمة المرور';
+
+  @override
+  String get inputYourDetails => 'أدخل بياناتك';
+
+  @override
+  String get congratulations => 'تهانينا';
+
+  @override
+  String get youHaveSuccessfullyResetPassword =>
+      'لقد أعدت تعيين كلمة المرور بنجاح';
+
+  @override
+  String get enjoyYourExperience => 'استمتع بتجربتك';
+
+  @override
+  String get continueToLogin => 'المتابعة لتسجيل الدخول';
+
+  @override
+  String get pleaseEnterPhoneNumber => 'يرجى إدخال رقم هاتفك';
+
+  @override
+  String get pleaseEnterEmailOrPhone =>
+      'يرجى إدخال بريدك الإلكتروني أو رقم هاتفك';
+
+  @override
+  String get validPhoneNumber => 'يرجى إدخال رقم هاتف صحيح';
+
+  @override
+  String get pleaseEnterVerificationCode => 'يرجى إدخال رمز التحقق';
+
+  @override
+  String get codeSent => 'لقد أرسلنا الرمز إلى جهة اتصالك';
+
+  @override
+  String get failedToSendCode => 'فشل إرسال الرمز. يرجى المحاولة مرة أخرى.';
+
+  @override
+  String pleaseWaitBeforeResend(Object time) {
+    return 'يرجى الانتظار $time قبل الطلب مرة أخرى';
+  }
+
+  @override
+  String get passwordMustContainCapitalAndNumber =>
+      'يجب أن تحتوي كلمة المرور على حرف كبير واحد على الأقل ورقم واحد';
 }
