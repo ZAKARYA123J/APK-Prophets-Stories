@@ -13,4 +13,9 @@ class UserStore extends ChangeNotifier {
   QuizStatsModel quizStats = QuizStatsModel();
   GamificationModel gamification = GamificationModel();
   KidsStatsModel kidsStats = KidsStatsModel();
+
+  void setUser(UserModel? newUser) {
+    user = newUser;
+    notifyListeners();
+  }
 }

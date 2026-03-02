@@ -6,6 +6,12 @@ import 'package:histoires_prophetes/screens/auth/signUpPage.dart';
 import 'package:histoires_prophetes/widgets/ConnectionOption.dart';
 import 'package:histoires_prophetes/widgets/CustomButton.dart';
 import 'package:histoires_prophetes/widgets/textField.dart';
+import 'package:histoires_prophetes/services/AuthService.dart';
+import 'package:histoires_prophetes/models/UserModel.dart';
+import 'package:histoires_prophetes/providers/userProvider.dart';
+import 'package:histoires_prophetes/widgets/BottomNav.dart';
+import 'package:histoires_prophetes/widgets/ErrorDialog.dart';
+import 'package:provider/provider.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -21,7 +27,8 @@ class _LoginPageState extends State<LoginPage> {
   String? passwordError;
   String? generalError;
   bool rememberMe = false;
-
+  bool isLoading = false;
+//
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -99,40 +106,60 @@ class _LoginPageState extends State<LoginPage> {
               ),
               const SizedBox(height:  40),
 
+              if (generalError != null)
+                ErrorDialog(message: generalError!),
+
               CustomButton(
                 text: AppLocalizations.of(context)!.login,
-                onPressed: () {
+                onPressed: () async {
                   final l10n = AppLocalizations.of(context)!;
                   setState(() {
                     emailError = passwordError = generalError = null;
-                    bool hasError = false;
-                    if (emailController.text.isEmpty) {
-                      emailError = l10n.pleaseEnterEmail;
-                      hasError = true;
-                    } else if (!emailController.text.contains('@')) {
-                      emailError = l10n.validEmail;
-                      hasError = true;
-                    }
-                    if (passwordController.text.isEmpty) {
-                      passwordError = l10n.passwordCantBeEmpty;
-                      hasError = true;
-                    }
-                    if (!hasError) {
-                      if (emailController.text == "wrong@email.com") {
-                        generalError = l10n.incorrectEmailOrPassword;
-                      } else if (emailController.text == "blocked@email.com") {
-                        generalError = l10n.tooManyAttempts;
-                      } else if (emailController.text == "offline@email.com") {
-                        generalError = l10n.cantConnectCheckInternet;
-                      } else if (emailController.text == "notfound@email.com") {
-                        generalError = l10n.noAccountFoundWithEmail;
+                  });
+
+                  bool hasError = false;
+                  if (emailController.text.isEmpty) {
+                    setState(() => emailError = l10n.pleaseEnterEmail);
+                    hasError = true;
+                  }
+                  if (passwordController.text.isEmpty) {
+                    setState(() => passwordError = l10n.passwordCantBeEmpty);
+                    hasError = true;
+                  }
+
+                  if (!hasError) {
+                    setState(() => isLoading = true);
+                    
+                    final result = await AuthService.login(
+                      emailController.text.split('@')[0], // Using username part of email as per backend requirement
+                      passwordController.text,
+                    );
+
+                    if (mounted) {
+                      setState(() => isLoading = false);
+                      if (result['success'] == true) {
+                        final userProvider = Provider.of<UserStore>(context, listen: false);
+                        userProvider.setUser(UserModel.fromJson(result['user']));
+                        
+                        Navigator.pushReplacement(
+                          context,
+                          MaterialPageRoute(builder: (context) => BottomNav()),
+                        );
                       } else {
-                        generalError = null;
+                        setState(() {
+                          generalError = result['error'] ?? l10n.incorrectEmailOrPassword;
+                        });
                       }
                     }
-                  });
+                  }
                 },
               ),
+
+              if (isLoading)
+                const Padding(
+                  padding: EdgeInsets.only(top: 10),
+                  child: CircularProgressIndicator(),
+                ),
 
               const SizedBox(height: 30),
 

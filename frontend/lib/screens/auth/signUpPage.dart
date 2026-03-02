@@ -7,6 +7,8 @@ import 'package:histoires_prophetes/widgets/ConnectionOption.dart';
 import 'package:histoires_prophetes/widgets/CustomButton.dart';
 import 'package:histoires_prophetes/widgets/ErrorDialog.dart';
 import 'package:histoires_prophetes/widgets/textField.dart';
+import 'package:histoires_prophetes/services/AuthService.dart';
+import 'package:histoires_prophetes/screens/auth/EmailVerificationPage.dart';
 
 
 
@@ -28,6 +30,7 @@ class _SignUpPageState extends State<SignUpPage> {
   String? passwordError;
   String? confirmPasswordError;
   String? generalError;
+  bool isLoading = false;
 
   bool agreeToTerms = false;
 
@@ -108,34 +111,71 @@ class _SignUpPageState extends State<SignUpPage> {
 
               CustomButton(
                 text: AppLocalizations.of(context)!.signUp,
-                onPressed: () {
+                onPressed: () async {
                   final l10n = AppLocalizations.of(context)!;
                   setState(() {
                     emailError = passwordError = nameError = confirmPasswordError = generalError = null;
-                    bool hasError = false;
-                    if (nameController.text.isEmpty) {
-                      nameError = l10n.nameRequired;
-                    }
-                    if (emailController.text.isEmpty) {
-                      emailError = l10n.emailRequired;
-                    } else if (!emailController.text.contains('@')) {
-                      emailError = l10n.validEmail;
-                    }
-                    if (passwordController.text.isEmpty) {
-                      passwordError = l10n.passwordRequired;
-                    }
-                    if (confirmPasswordController.text != passwordController.text) {
-                      confirmPasswordError = l10n.passwordsDoNotMatch;
-                    }
-                    if (!agreeToTerms) {
-                      generalError = l10n.mustAgreeTerms;
-                    }
-                    if (!hasError) {
-                      generalError = l10n.somethingWentWrong;
-                    }
                   });
+
+                  bool hasError = false;
+                  if (nameController.text.isEmpty) {
+                    setState(() => nameError = l10n.nameRequired);
+                    hasError = true;
+                  }
+                  if (emailController.text.isEmpty) {
+                    setState(() => emailError = l10n.emailRequired);
+                    hasError = true;
+                  } else if (!emailController.text.contains('@')) {
+                    setState(() => emailError = l10n.validEmail);
+                    hasError = true;
+                  }
+                  if (passwordController.text.isEmpty) {
+                    setState(() => passwordError = l10n.passwordRequired);
+                    hasError = true;
+                  }
+                  if (confirmPasswordController.text != passwordController.text) {
+                    setState(() => confirmPasswordError = l10n.passwordsDoNotMatch);
+                    hasError = true;
+                  }
+                  if (!agreeToTerms) {
+                    setState(() => generalError = l10n.mustAgreeTerms);
+                    hasError = true;
+                  }
+
+                  if (!hasError) {
+                    setState(() => isLoading = true);
+                    
+                    final result = await AuthService.register(
+                      username: emailController.text.split('@')[0], // Simple username generation
+                      email: emailController.text,
+                      password: passwordController.text,
+                      confirmPassword: confirmPasswordController.text,
+                      firstName: nameController.text,
+                    );
+
+                    if (mounted) {
+                      setState(() => isLoading = false);
+                      if (result['success'] == true) {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => EmailVerificationPage(email: emailController.text),
+                          ),
+                        );
+                      } else {
+                        setState(() {
+                          generalError = result['error'] ?? l10n.somethingWentWrong;
+                        });
+                      }
+                    }
+                  }
                 },
               ),
+              if (isLoading)
+                const Padding(
+                  padding: EdgeInsets.only(top: 10),
+                  child: CircularProgressIndicator(),
+                ),
               const SizedBox(height: 20),
 
               GestureDetector(
