@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:histoires_prophetes/constants/colors.dart';
+import 'package:flutter/services.dart';
 import 'package:histoires_prophetes/l10n/app_localizations.dart';
 import 'package:histoires_prophetes/providers/locale_provider.dart';
 import 'package:histoires_prophetes/screens/auth/LoginPage.dart';
@@ -15,6 +16,16 @@ import 'package:provider/provider.dart';
 import 'providers/userProvider.dart';
 
 void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  PaintingBinding.instance.imageCache.maximumSize = 100;
+  PaintingBinding.instance.imageCache.maximumSizeBytes = 50 << 20; // 50 MB
+    SystemChrome.setSystemUIOverlayStyle(
+    const SystemUiOverlayStyle(
+      statusBarColor: Colors.transparent,
+      statusBarIconBrightness: Brightness.light,
+      statusBarBrightness: Brightness.dark,
+    ),
+  );
   runApp(
     MultiProvider(
       providers: [
