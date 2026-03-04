@@ -117,7 +117,7 @@ class _EmailVerificationPageState extends State<EmailVerificationPage> {
                 style: const TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
-                  color: AppColors.primaryColor,
+                  color: AppColors.greenColor,
                 ),
               ),
               const SizedBox(height: 40),
@@ -142,7 +142,7 @@ class _EmailVerificationPageState extends State<EmailVerificationPage> {
                 child: Text(
                   l10n.didntReceiveCodeResendOtp,
                   style: const TextStyle(
-                    color: AppColors.primaryColor,
+                    color: AppColors.greenColor,
                     fontWeight: FontWeight.bold,
                   ),
                 ),

@@ -21,6 +21,7 @@ class AuthService {
         return {
           'success': false,
           'error': data['error'] ?? 'Erreur lors de la connexion',
+          'details': data['details'] ?? data['errors'],
         };
       }
     } catch (e) {
@@ -40,17 +41,20 @@ class AuthService {
     String? lastName,
   }) async {
     try {
+      final Map<String, dynamic> body = {
+        'username': username,
+        'email': email,
+        'password': password,
+        'confirm_password': confirmPassword,
+      };
+
+      if (firstName != null && firstName.isNotEmpty) body['first_name'] = firstName;
+      if (lastName != null && lastName.isNotEmpty) body['last_name'] = lastName;
+
       final response = await http.post(
         Uri.parse(ApiConfig.registerUrl),
         headers: {'Content-Type': 'application/json'},
-        body: jsonEncode({
-          'username': username,
-          'email': email,
-          'password': password,
-          'confirm_password': confirmPassword,
-          'first_name': firstName ?? '',
-          'last_name': lastName ?? '',
-        }),
+        body: jsonEncode(body),
       );
 
       final data = jsonDecode(response.body);
@@ -60,7 +64,7 @@ class AuthService {
         return {
           'success': false,
           'error': data['error'] ?? 'Erreur lors de l\'inscription',
-          'details': data['details'],
+          'details': data['details'] ?? data['errors'],
         };
       }
     } catch (e) {

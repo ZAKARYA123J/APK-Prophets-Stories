@@ -15,6 +15,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get home => 'Accueil';
 
   @override
+  String get explore => 'Explorer';
+
+  @override
   String get continueButton => 'Continuer';
 
   @override

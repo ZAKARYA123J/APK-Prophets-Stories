@@ -15,6 +15,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get home => 'Home';
 
   @override
+  String get explore => 'Explore';
+
+  @override
   String get continueButton => 'Continue';
 
   @override

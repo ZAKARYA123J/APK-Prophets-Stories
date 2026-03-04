@@ -147,7 +147,16 @@ class _LoginPageState extends State<LoginPage> {
                         );
                       } else {
                         setState(() {
-                          generalError = result['error'] ?? l10n.incorrectEmailOrPassword;
+                          String errorMessage = result['error'] ?? l10n.incorrectEmailOrPassword;
+                          if (result['details'] != null && result['details'] is Map) {
+                            final details = result['details'] as Map;
+                            if (details.isNotEmpty) {
+                              final firstKey = details.keys.first;
+                              final firstError = details[firstKey];
+                              errorMessage = '$firstKey: ${firstError is List ? firstError[0] : firstError}';
+                            }
+                          }
+                          generalError = errorMessage;
                         });
                       }
                     }

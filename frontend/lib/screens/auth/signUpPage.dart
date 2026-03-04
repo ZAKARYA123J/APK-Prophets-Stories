@@ -146,7 +146,7 @@ class _SignUpPageState extends State<SignUpPage> {
                     setState(() => isLoading = true);
                     
                     final result = await AuthService.register(
-                      username: emailController.text.split('@')[0], // Simple username generation
+                      username: emailController.text.split('@')[0].replaceAll(' ', '_') + DateTime.now().millisecond.toString(), 
                       email: emailController.text,
                       password: passwordController.text,
                       confirmPassword: confirmPasswordController.text,
@@ -164,7 +164,20 @@ class _SignUpPageState extends State<SignUpPage> {
                         );
                       } else {
                         setState(() {
-                          generalError = result['error'] ?? l10n.somethingWentWrong;
+                          String errorMessage = result['error'] ?? l10n.somethingWentWrong;
+                          if (result['details'] != null && result['details'] is Map) {
+                            final details = result['details'] as Map;
+                            if (details.isNotEmpty) {
+                              final firstKey = details.keys.first;
+                              final firstError = details[firstKey];
+                              if (firstError is List && firstError.isNotEmpty) {
+                                errorMessage = '$firstKey: ${firstError[0]}';
+                              } else {
+                                errorMessage = '$firstKey: $firstError';
+                              }
+                            }
+                          }
+                          generalError = errorMessage;
                         });
                       }
                     }

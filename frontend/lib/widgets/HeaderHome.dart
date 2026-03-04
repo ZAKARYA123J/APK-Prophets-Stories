@@ -10,63 +10,93 @@ class HeaderHome extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final topPadding = MediaQuery.of(context).padding.top;
+
     return Container(
-      color: AppColors.greenColor,
-      padding: const EdgeInsets.all(16),
+      decoration: const BoxDecoration(
+        color: AppColors.greenColor,
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            AppColors.greenColor,
+            Color(0xFF2E7D32),
+          ],
+        ),
+        borderRadius: BorderRadius.only(
+          bottomLeft: Radius.circular(32),
+          bottomRight: Radius.circular(32),
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black26,
+            blurRadius: 10,
+            offset: Offset(0, 4),
+          ),
+        ],
+      ),
+      padding: EdgeInsets.fromLTRB(20, topPadding + 10, 20, 24),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const CircleAvatar(
-                    radius: 40,
+                  Container(
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      border: Border.all(color: Colors.white, width: 2),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black12,
+                          blurRadius: 8,
+                          offset: Offset(0, 2),
+                        ),
+                      ],
+                    ),
+                    child: const CircleAvatar(
+                      radius: 35,
+                      backgroundColor: Colors.white,
+                      child: Icon(Icons.person, size: 40, color: AppColors.greenColor),
+                    ),
                   ),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: 12),
                   Text(
                     AppLocalizations.of(context)!.helloAmir,
                     style: const TextStyle(
-                      fontSize: 18,
+                      fontSize: 22,
                       fontWeight: FontWeight.bold,
                       color: Colors.white,
+                      letterSpacing: 0.5,
                     ),
                   ),
                   const SizedBox(height: 4),
                   Text(
                     AppLocalizations.of(context)!.discoverAndLearn,
-                    style: const TextStyle(color: Colors.white70),
+                    style: TextStyle(
+                      color: Colors.white.withOpacity(0.9),
+                      fontSize: 14,
+                      fontWeight: FontWeight.w400,
+                    ),
                   ),
                 ],
               ),
 
-              const Spacer(),
               Column(
-                crossAxisAlignment: CrossAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
-                  const SizedBox(height: 24), 
                   Row(
                     children: [
-                      _StatCard(icon: Icons.monetization_on, value: '0'),
+                      _StatCard(icon: Icons.monetization_on, value: '120', label: AppLocalizations.of(context)!.coins),
                       const SizedBox(width: 8),
-                      _StatCard(icon: Icons.star, value: '0'),
-                      const SizedBox(width: 8),
-                      _StatCard(icon: Icons.savings, value: '0'),
+                      _StatCard(icon: Icons.star, value: '12', label: AppLocalizations.of(context)!.badges),
                     ],
                   ),
-                  const SizedBox(height: 4),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(AppLocalizations.of(context)!.coins, style: const TextStyle(color: Colors.white)),
-                      const SizedBox(width: 24),
-                      Text(AppLocalizations.of(context)!.badges, style: const TextStyle(color: Colors.white)),
-                      const SizedBox(width: 24),
-                      Text(AppLocalizations.of(context)!.aiCoins, style: const TextStyle(color: Colors.white)),
-                    ],
-                  )
+                  const SizedBox(height: 8),
+                  _StatCard(icon: Icons.savings, value: '500', label: AppLocalizations.of(context)!.aiCoins, isFullWidth: true),
                 ],
               ),
             ],
@@ -75,52 +105,86 @@ class HeaderHome extends StatelessWidget {
           const SizedBox(height: 24),
 
           Row(
-          children: [
-            Expanded(
-              flex: 6,
-              child: GestureDetector(
-                onTap: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (_) => const SearchPage()),
-                  );
-                },
-                child: AbsorbPointer(
-                  child: TextField(
-                    style: const TextStyle(color: Colors.grey),
-                    decoration: InputDecoration(
-                      filled: true,
-                      fillColor: Colors.white,
-                      hintText: AppLocalizations.of(context)!.searchForStoryProphets,
-                      hintStyle: const TextStyle(color: Colors.grey),
-                      prefixIcon: const Icon(Icons.search, color: Colors.grey),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12),
-                        borderSide: BorderSide.none,
-                      ),
+            children: [
+              Expanded(
+                child: GestureDetector(
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (_) => const SearchPage()),
+                    );
+                  },
+                  child: Container(
+                    height: 50,
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(16),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black12,
+                          blurRadius: 6,
+                          offset: Offset(0, 3),
+                        ),
+                      ],
+                    ),
+                    child: Row(
+                      children: [
+                        const SizedBox(width: 16),
+                        const Icon(Icons.search, color: Colors.grey),
+                        const SizedBox(width: 12),
+                        Text(
+                          AppLocalizations.of(context)!.searchForStoryProphets,
+                          style: const TextStyle(color: Colors.grey, fontSize: 15),
+                        ),
+                      ],
                     ),
                   ),
                 ),
               ),
-            ),
-            const SizedBox(width: 6),
-            Expanded(
-              flex: 1,
-              child: IconButton(
-                icon: const Icon(Icons.favorite_border, color: Colors.white, size: 24),
-                onPressed: () { Navigator.push( context, MaterialPageRoute( builder: (context) => const FavoriteScreen(), ), ); },
+              const SizedBox(width: 12),
+              _HeaderIconButton(
+                icon: Icons.favorite_border,
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => const FavoriteScreen()),
+                  );
+                },
               ),
-            ),
-            Expanded(
-              flex: 1,
-              child: IconButton(
-                icon: const Icon(Icons.notifications_none, color: Colors.white, size: 24),
-                onPressed: () { Navigator.push( context, MaterialPageRoute( builder: (context) => const NotificationPage(), ), ); },
+              const SizedBox(width: 8),
+              _HeaderIconButton(
+                icon: Icons.notifications_none,
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => const NotificationPage()),
+                  );
+                },
               ),
-            ),
-          ],
-        ),
+            ],
+          ),
         ],
+      ),
+    );
+  }
+}
+
+class _HeaderIconButton extends StatelessWidget {
+  final IconData icon;
+  final VoidCallback onTap;
+
+  const _HeaderIconButton({required this.icon, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white.withOpacity(0.2),
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: IconButton(
+        icon: Icon(icon, color: Colors.white, size: 24),
+        onPressed: onTap,
       ),
     );
   }
@@ -129,29 +193,56 @@ class HeaderHome extends StatelessWidget {
 class _StatCard extends StatelessWidget {
   final IconData icon;
   final String value;
+  final String label;
+  final bool isFullWidth;
 
-  const _StatCard({required this.icon, required this.value});
+  const _StatCard({
+    required this.icon,
+    required this.value,
+    required this.label,
+    this.isFullWidth = false,
+  });
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 12),
+      padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 10),
+      constraints: isFullWidth ? const BoxConstraints(minWidth: 120) : null,
       decoration: BoxDecoration(
-        color: const Color(0xFFF5F5DC),
+        color: const Color(0xFFFFFDE7).withOpacity(0.9),
         borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: Colors.amber.withOpacity(0.3)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, color: Colors.amber, size: 20),
-          const SizedBox(width: 4),
-          Text(
-            value,
-            style: const TextStyle(
-                fontSize: 18, fontWeight: FontWeight.bold, color: Colors.amber),
+          Icon(icon, color: Colors.amber[700], size: 18),
+          const SizedBox(width: 6),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                value,
+                style: TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.amber[900],
+                ),
+              ),
+              Text(
+                label,
+                style: TextStyle(
+                  fontSize: 10,
+                  color: Colors.amber[800],
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+            ],
           ),
         ],
       ),
     );
   }
 }
+

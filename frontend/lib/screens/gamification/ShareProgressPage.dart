@@ -11,51 +11,90 @@ class ShareProgressPage extends StatelessWidget {
       backgroundColor: Colors.white,
       body: SingleChildScrollView(
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Header(
               title: "Share My Progress",
               subtitle: "",
               onBack: () => Navigator.pop(context),
             ),
-
             const SizedBox(height: 24),
 
-            /// Titre principal
+            /// Section: Titre principal
             const Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16),
-              child: Align(
-                alignment: Alignment.centerLeft,
-                child: Text(
-                  "My Learning Progress",
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.black,
+              padding: EdgeInsets.symmetric(horizontal: 24),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    "My Learning Progress",
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.black87,
+                    ),
                   ),
-                ),
+                  SizedBox(height: 4),
+                  Text(
+                    "This Week",
+                    style: TextStyle(
+                      fontSize: 14,
+                      color: Colors.black54,
+                    ),
+                  ),
+                ],
               ),
             ),
 
             const SizedBox(height: 16),
 
-            /// Carte blanche avec bordure grise
+            /// ✅ Carte de progression (Progress Card)
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
+              padding: const EdgeInsets.symmetric(horizontal: 24),
               child: Container(
                 width: double.infinity,
-                padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 16),
+                padding: const EdgeInsets.all(24),
                 decoration: BoxDecoration(
                   color: Colors.white,
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: Colors.grey.shade300),
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(color: Colors.grey.withOpacity(0.2)),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withOpacity(0.04),
+                      blurRadius: 10,
+                      offset: const Offset(0, 4),
+                    ),
+                  ],
                 ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                child: Column(
                   children: const [
-                    _ProgressItem(icon: Icons.monetization_on, label: "Coins", value: "135"),
-                    _ProgressItem(icon: Icons.menu_book, label: "Verses", value: "35"),
-                    _ProgressItem(icon: Icons.workspace_premium, label: "Badges", value: "2"),
-                    _ProgressItem(icon: Icons.local_fire_department, label: "Streak", value: "7"),
+                    _ProgressDetailItem(
+                      icon: Icons.savings,
+                      iconColor: Colors.orange,
+                      label: "Coins Earned",
+                      value: "135",
+                    ),
+                    SizedBox(height: 20),
+                    _ProgressDetailItem(
+                      icon: Icons.menu_book,
+                      iconColor: Colors.orangeAccent,
+                      label: "Verses Read",
+                      value: "35",
+                    ),
+                    SizedBox(height: 20),
+                    _ProgressDetailItem(
+                      icon: Icons.military_tech_outlined,
+                      iconColor: Colors.orange,
+                      label: "Badge Earned",
+                      value: "2",
+                    ),
+                    SizedBox(height: 20),
+                    _ProgressDetailItem(
+                      icon: Icons.local_fire_department,
+                      iconColor: Colors.orange,
+                      label: "Current Streak",
+                      value: "7",
+                    ),
                   ],
                 ),
               ),
@@ -63,30 +102,109 @@ class ShareProgressPage extends StatelessWidget {
 
             const SizedBox(height: 24),
 
-            /// Citation
-            const Text(
-              "“Small steps, done consistently.”",
-              style: TextStyle(
-                fontSize: 14,
-                fontStyle: FontStyle.italic,
-                color: Colors.black87,
+            /// ✅ Citation & Signature
+            Center(
+              child: Column(
+                children: const [
+                  Text(
+                    "“Small steps, done consistently.”",
+                    style: TextStyle(
+                      fontSize: 14,
+                      fontStyle: FontStyle.italic,
+                      color: Colors.black87,
+                    ),
+                  ),
+                  SizedBox(height: 8),
+                  Text(
+                    "Shared from Prophets’ Journey",
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: Colors.black38,
+                    ),
+                  ),
+                ],
               ),
-              textAlign: TextAlign.center,
             ),
 
-            const SizedBox(height: 12),
+            const SizedBox(height: 48),
 
-            /// Signature
-            const Text(
-              "Shared from Prophets’ Journey",
-              style: TextStyle(
-                fontSize: 12,
-                color: Colors.black45,
+            /// ✅ Section: Quick Share
+            const Divider(color: Colors.black12, thickness: 1),
+            const Padding(
+              padding: EdgeInsets.fromLTRB(24, 20, 24, 16),
+              child: Text(
+                "Quick Share",
+                style: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.black87,
+                ),
               ),
-              textAlign: TextAlign.center,
             ),
 
-            const SizedBox(height: 32),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 24),
+              child: Column(
+                children: [
+                  /// Première ligne de partage
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: const [
+                      _BrandShareItem(
+                        label: "Instagram",
+                        gradient: LinearGradient(
+                          colors: [Color(0xFF833AB4), Color(0xFFFD1D1D), Color(0xFFFCB045)],
+                          begin: Alignment.topRight,
+                          end: Alignment.bottomLeft,
+                        ),
+                        icon: Icons.camera_alt,
+                      ),
+                      _BrandShareItem(
+                        label: "Facebook",
+                        color: Color(0xFF1877F2),
+                        icon: Icons.facebook,
+                      ),
+                      _BrandShareItem(
+                        label: "X",
+                        color: Colors.black,
+                        icon: Icons.close, // Approximating X logo if Icons.x not available
+                      ),
+                      _BrandShareItem(
+                        label: "WhatsApp",
+                        color: Color(0xFF25D366),
+                        icon: Icons.chat_bubble,
+                      ),
+                      _BrandShareItem(
+                        label: "MessageS",
+                        color: Color(0xFF007AFF),
+                        icon: Icons.question_answer,
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 24),
+
+                  /// Deuxième ligne: Save & More
+                  Row(
+                    children: const [
+                      _BrandShareItem(
+                        label: "Save Image",
+                        color: Color(0xFFEFEFEF),
+                        iconColor: Colors.black87,
+                        icon: Icons.download,
+                      ),
+                      SizedBox(width: 24),
+                      _BrandShareItem(
+                        label: "More",
+                        color: Color(0xFFEFEFEF),
+                        iconColor: Colors.black87,
+                        icon: Icons.more_horiz,
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 40),
           ],
         ),
       ),
@@ -94,121 +212,100 @@ class ShareProgressPage extends StatelessWidget {
   }
 }
 
-/// ✅ Widget pour chaque métrique
-class _ProgressItem extends StatelessWidget {
+/// ✅ Composant pour une ligne de métrique dans la carte
+class _ProgressDetailItem extends StatelessWidget {
   final IconData icon;
+  final Color iconColor;
   final String label;
   final String value;
 
-  const _ProgressItem({
+  const _ProgressDetailItem({
     required this.icon,
+    required this.iconColor,
     required this.label,
     required this.value,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Column(
+    return Row(
       children: [
-        Container(
-          padding: const EdgeInsets.all(10),
-          decoration: const BoxDecoration(
-            shape: BoxShape.circle,
-            color: AppColors.yellowColor,
+        Icon(icon, color: iconColor, size: 28),
+        const SizedBox(width: 16),
+        Expanded(
+          child: Text(
+            label,
+            style: const TextStyle(
+              fontSize: 16,
+              color: Colors.black87,
+              fontWeight: FontWeight.w500,
+            ),
           ),
-          child: Icon(icon, color: Colors.white, size: 24),
         ),
-        const SizedBox(height: 6),
         Text(
           value,
           style: const TextStyle(
-            fontSize: 15,
+            fontSize: 17,
             fontWeight: FontWeight.bold,
             color: Colors.black,
           ),
         ),
-        Text(
-          label,
-          style: const TextStyle(
-            fontSize: 13,
-            color: Colors.black54,
-          ),
-        ),
-
-        SizedBox(height: 44),
-        const Padding(
-          padding: EdgeInsets.symmetric(horizontal: 16, vertical: 24),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                "Quick Share",
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.black,
-                ),
-              ),
-              SizedBox(height: 16),
-
-              /// ✅ Première ligne
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  _ShareOption(icon: Icons.camera_alt, label: "Instagram"),
-                  _ShareOption(icon: Icons.facebook, label: "Facebook"),
-                  _ShareOption(icon: Icons.share, label: "X"),
-                ],
-              ),
-
-              SizedBox(height: 16),
-
-              /// ✅ Deuxième ligne
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  _ShareOption(icon: Icons.message, label: "Messages"),
-                  _ShareOption(icon: Icons.save_alt, label: "Save Image"),
-                  _ShareOption(icon: Icons.more_horiz, label: "More"),
-                  SizedBox(width: 48), // pour équilibrer la ligne
-                ],
-              ),
-            ],
-          ),
-        ),
-
       ],
     );
   }
 }
 
-class _ShareOption extends StatelessWidget {
-  final IconData icon;
+/// ✅ Composant pour une icône de partage social
+class _BrandShareItem extends StatelessWidget {
   final String label;
+  final Color? color;
+  final LinearGradient? gradient;
+  final IconData icon;
+  final Color iconColor;
 
-  const _ShareOption({
-    required this.icon,
+  const _BrandShareItem({
     required this.label,
+    this.color,
+    this.gradient,
+    required this.icon,
+    this.iconColor = Colors.white,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Container(
-          padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: Colors.grey.shade200,
+    return SizedBox(
+      width: 64,
+      child: Column(
+        children: [
+          Container(
+            width: 50,
+            height: 50,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: color,
+              gradient: gradient,
+              boxShadow: color == null && gradient == null
+                  ? null
+                  : [
+                      BoxShadow(
+                        color: (color ?? Colors.grey).withOpacity(0.2),
+                        blurRadius: 8,
+                        offset: const Offset(0, 2),
+                      ),
+                    ],
+            ),
+            child: Icon(icon, color: iconColor, size: 26),
           ),
-          child: Icon(icon, color: Colors.black, size: 24),
-        ),
-        const SizedBox(height: 6),
-        Text(
-          label,
-          style: const TextStyle(fontSize: 12, color: Colors.black),
-        ),
-      ],
+          const SizedBox(height: 8),
+          Text(
+            label,
+            style: const TextStyle(fontSize: 11, color: Colors.black54),
+            textAlign: TextAlign.center,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ],
+      ),
     );
   }
 }

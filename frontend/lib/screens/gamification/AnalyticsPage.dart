@@ -7,6 +7,8 @@ import 'package:histoires_prophetes/widgets/GamificationAnalyticsTile.dart';
 import 'package:histoires_prophetes/widgets/GamificationWeeklyProgressChart.dart';
 import 'package:histoires_prophetes/widgets/Header.dart';
 
+import 'package:histoires_prophetes/screens/gamification/ShareProgressPage.dart';
+
 class AnalyticsPage extends StatelessWidget {
   const AnalyticsPage({super.key});
 
@@ -116,7 +118,12 @@ class AnalyticsPage extends StatelessWidget {
               child: CustomButton(
                 text: AppLocalizations.of(context)!.shareMyProgress,
                 onPressed: () {
-                  // 👉 Action à définir (ex: partage, navigation, snackbar)
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const ShareProgressPage(),
+                    ),
+                  );
                 },
               ),
             ),

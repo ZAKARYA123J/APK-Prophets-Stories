@@ -6,30 +6,22 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 # Check if PostgreSQL is available, otherwise use SQLite
 import os
-if os.getenv('DJANGO_ENV') == 'production' or os.getenv('USE_POSTGRES'):
-    DATABASES = {
-        'default': {
-            'ENGINE': 'django.db.backends.postgresql',
-            'NAME': 'prophets_stories',
-            'USER': 'postgres',
-            'PASSWORD': 'root123',
-            'HOST': 'localhost',
-            'PORT': '5432',
-        }
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': 'prophets_stories',
+        'USER': 'ocean_dev1',
+        'PASSWORD': '',
+        'HOST': 'localhost',
+        'PORT': '5432',
     }
-else:
-    DATABASES = {
-        'default': {
-            'ENGINE': 'django.db.backends.sqlite3',
-            'NAME': BASE_DIR / 'db.sqlite3',
-        }
-    }
+}
 
 SECRET_KEY = 'django-insecure-*42ybor@m)2n5&99hj+4*r%_b7+=_1v4z7qxsfmf5zp1qc27oi'
 
 DEBUG = True
 
-ALLOWED_HOSTS = ['localhost', '127.0.0.1']
+ALLOWED_HOSTS = ['localhost', '127.0.0.1', '10.0.2.2', '*']
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -103,11 +95,13 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES': [
+        'rest_framework_simplejwt.authentication.JWTAuthentication',
+        'rest_framework.authentication.TokenAuthentication',
         'rest_framework.authentication.SessionAuthentication',
         'rest_framework.authentication.BasicAuthentication',
     ],
     'DEFAULT_PERMISSION_CLASSES': [
-        'rest_framework.permissions.IsAuthenticated',
+        'rest_framework.permissions.AllowAny', # Change to IsAuthenticated in production
     ],
     'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
     'EXCEPTION_HANDLER': 'prophets_app.utils.custom_exception_handler',

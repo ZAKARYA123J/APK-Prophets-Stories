@@ -21,60 +21,89 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: const Color(0xFFF8F9FA), // Slightly off-white for premium feel
       body: SingleChildScrollView(
+        physics: const BouncingScrollPhysics(), // Better feel on iOS and Android
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const HeaderHome(),
 
             Padding(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.symmetric(horizontal: 20),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const SizedBox(height: 24),
+                  _SectionHeader(title: AppLocalizations.of(context)!.explore),
+                  const SizedBox(height: 16),
                   KidsModeNav(
-                    onTap: () {  Navigator.push( context, MaterialPageRoute(builder: (context) =>const KidsBottomNav()), ); },
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (context) => const KidsBottomNav()),
+                      );
+                    },
                   ),
-                  const SizedBox(height: 30),
+                  const SizedBox(height: 24),
                   NavigationGrid(
-                    onBookmarks: () { Navigator.push( context, MaterialPageRoute(builder: (context) => const BookmarksPage()),);},
-                    onAudio: () { Navigator.push( context, MaterialPageRoute(builder: (context) => const AudioPage()),);},
-                    onDownload: () { Navigator.push( context, MaterialPageRoute(builder: (context) => const DownloadsPage()),);},
-                    onOffline: () { Navigator.push( context, MaterialPageRoute(builder: (context) => const OfflinePage()),);},
+                    onBookmarks: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (context) => const BookmarksPage()),
+                      );
+                    },
+                    onAudio: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (context) => const AudioPage()),
+                      );
+                    },
+                    onDownload: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (context) => const DownloadsPage()),
+                      );
+                    },
+                    onOffline: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (context) => const OfflinePage()),
+                      );
+                    },
                   ),
-                  const SizedBox(height: 30),
-
+                  const SizedBox(height: 32),
+                  _SectionHeader(title: AppLocalizations.of(context)!.continueReading),
+                  const SizedBox(height: 16),
                   ContinueReadingCard(
                     subtitle: AppLocalizations.of(context)!.storyOfProphetYusuf,
                     progressText: AppLocalizations.of(context)!.chapterPercentComplete("3", "45"),
                     progressValue: 0.45,
                     onPlay: () {},
                   ),
-                  const SizedBox(height: 30),
+                  const SizedBox(height: 32),
                   VerseOfTheDay(
                     theme: AppLocalizations.of(context)!.gratitude,
                     inspiration: AppLocalizations.of(context)!.inspiredBySulaiman,
                     verse: AppLocalizations.of(context)!.verseWithHardshipEase,
                     reference: AppLocalizations.of(context)!.surahAshSharh946,
                   ),
-                  const SizedBox(height: 24),
+                  const SizedBox(height: 32),
                   RecommendedStories(
                     onViewAll: () {
-                      debugPrint('View All cliqué (page à venir)');
+                      debugPrint('View All cliqué');
                     },
                     onPlayMusa: () {
-                      debugPrint('Musa cliqué (page à venir)');
+                      debugPrint('Musa cliqué');
                     },
                     onPlayIbrahim: () {
-                      debugPrint('Ibrahim cliqué (page à venir)');
+                      debugPrint('Ibrahim cliqué');
                     },
                     onPlayIsa: () {
-                      debugPrint('Isa cliqué (page à venir)');
+                      debugPrint('Isa cliqué');
                     },
                   ),
-                  const SizedBox(height: 24),
+                  const SizedBox(height: 32),
                   RecentReading(
                     onViewAll: () {
                       Navigator.push(
@@ -108,7 +137,7 @@ class HomeScreen extends StatelessWidget {
                       ),
                     ],
                   ),
-
+                  const SizedBox(height: 40), // Bottom padding for comfortable scroll
                 ],
               ),
             ),
@@ -118,3 +147,23 @@ class HomeScreen extends StatelessWidget {
     );
   }
 }
+
+class _SectionHeader extends StatelessWidget {
+  final String title;
+
+  const _SectionHeader({required this.title});
+
+  @override
+  Widget build(BuildContext context) {
+    return Text(
+      title,
+      style: const TextStyle(
+        fontSize: 20,
+        fontWeight: FontWeight.bold,
+        color: Color(0xFF2D3436),
+        letterSpacing: 0.5,
+      ),
+    );
+  }
+}
+

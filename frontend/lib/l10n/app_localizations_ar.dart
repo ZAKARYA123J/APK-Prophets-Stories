@@ -15,6 +15,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get home => 'الرئيسية';
 
   @override
+  String get explore => 'استكشاف';
+
+  @override
   String get continueButton => 'متابعة';
 
   @override

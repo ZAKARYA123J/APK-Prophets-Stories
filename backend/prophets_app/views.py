@@ -559,7 +559,7 @@ def submit_quiz(request):
                 return JsonResponse({
                     'success': False,
                     'error': 'Données invalides',
-                    'details': serializer.errors
+                    'errors': serializer.errors
                 }, status=400)
             
             data = serializer.validated_data
@@ -850,7 +850,7 @@ def add_favorite(request):
                 return JsonResponse({
                     'success': False,
                     'error': 'Données invalides',
-                    'details': serializer.errors
+                    'errors': serializer.errors
                 }, status=400)
             
             data = serializer.validated_data
@@ -982,7 +982,7 @@ def register_user(request):
                 return JsonResponse({
                     'success': False,
                     'error': 'Données invalides',
-                    'details': serializer.errors
+                    'errors': serializer.errors
                 }, status=400)
             
             data = serializer.validated_data
@@ -1062,7 +1062,7 @@ def verify_otp(request):
             return JsonResponse({
                 'success': False,
                 'error': 'Données invalides',
-                'details': serializer.errors
+                'errors': serializer.errors
             }, status=400)
         
         data = serializer.validated_data
@@ -1253,12 +1253,20 @@ def login_user(request):
                 return JsonResponse({
                     'success': False,
                     'error': 'Données invalides',
-                    'details': serializer.errors
+                    'errors': serializer.errors
                 }, status=400)
             
             data = serializer.validated_data
-            username = escape(data['username'])
+            username = data['username'] # No escape for username as it might contain @
             password = data['password']
+            
+            # Allow login with email
+            if '@' in username:
+                try:
+                    user_obj = User.objects.get(email=username)
+                    username = user_obj.username
+                except User.DoesNotExist:
+                    pass
             
             user = authenticate(request, username=username, password=password)
             

@@ -9,6 +9,7 @@ class textField extends StatelessWidget {
   final VoidCallback? onTap;
   final bool readOnly;
   final String? errorText;
+  final TextInputType? keyboardType;
 
   const textField({
     required this.label,
@@ -18,6 +19,7 @@ class textField extends StatelessWidget {
     this.onTap,
     this.readOnly = false,
     this.errorText,
+    this.keyboardType,
     super.key,
   });
 
@@ -31,6 +33,7 @@ class textField extends StatelessWidget {
           obscureText: isPassword,
           readOnly: readOnly,
           onTap: onTap,
+          keyboardType: keyboardType,
           decoration: InputDecoration(
             suffixIcon: Icon(icon, color: AppColors.greyColor), 
             labelText: label,
