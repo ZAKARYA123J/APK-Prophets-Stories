@@ -7,6 +7,7 @@ class GamificationStoreHeader extends StatelessWidget implements PreferredSizeWi
   final String subtitle;
   final int coins;
   final VoidCallback onBack;
+  final ValueChanged<String>? onSearch;
 
   const GamificationStoreHeader({
     Key? key,
@@ -14,13 +15,14 @@ class GamificationStoreHeader extends StatelessWidget implements PreferredSizeWi
     required this.subtitle,
     required this.coins,
     required this.onBack,
+    this.onSearch,
   }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return Container(
       color: AppColors.greenColor,
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      padding: const EdgeInsets.only(top: 40, bottom: 20, left: 16, right: 16),
       child: Column(
         children: [
           Row(
@@ -38,13 +40,14 @@ class GamificationStoreHeader extends StatelessWidget implements PreferredSizeWi
                 ),
                 child: Row(
                   children: [
-                    const Icon(Icons.monetization_on, color: Colors.yellow),
-                    const SizedBox(width: 6),
+                    const Icon(Icons.monetization_on, color: AppColors.yellowColor, size: 20),
+                    const SizedBox(width: 8),
                     Text(
                       "$coins ${AppLocalizations.of(context)!.coins}",
                       style: const TextStyle(
-                        color: Colors.black87,
+                        color: Colors.black,
                         fontWeight: FontWeight.bold,
+                        fontSize: 16,
                       ),
                     ),
                   ],
@@ -53,45 +56,55 @@ class GamificationStoreHeader extends StatelessWidget implements PreferredSizeWi
             ],
           ),
 
-          const SizedBox(height: 12),
+          const SizedBox(height: 10),
 
           Text(
             title,
             textAlign: TextAlign.center,
             style: const TextStyle(
-              fontSize: 22,
+              fontSize: 24,
               fontWeight: FontWeight.bold,
               color: Colors.white,
             ),
           ),
 
-          const SizedBox(height: 4),
+          const SizedBox(height: 8),
 
           Text(
             subtitle,
             textAlign: TextAlign.center,
             style: const TextStyle(
               fontSize: 14,
-              color: Colors.white,
+              color: Colors.white70,
             ),
           ),
 
-          const SizedBox(height: 12),
+          const SizedBox(height: 20),
 
-          TextField(
-            textAlign: TextAlign.center,
-            decoration: InputDecoration(
-              hintText: AppLocalizations.of(context)!.searchForSpiritualObject,
-              hintStyle: const TextStyle(color: Colors.grey),
-              prefixIcon: const Icon(Icons.search, color: Colors.grey),
-              filled: true,
-              fillColor: Colors.white,
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-                borderSide: BorderSide.none,
-              ),
+          Container(
+            height: 50,
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(10),
             ),
-            style: const TextStyle(color: Colors.black87),
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Row(
+              children: [
+                const Icon(Icons.search, color: Colors.grey),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: TextField(
+                    onChanged: onSearch,
+                    decoration: InputDecoration(
+                      hintText: AppLocalizations.of(context)!.searchForSpiritualObject,
+                      hintStyle: const TextStyle(color: Colors.grey),
+                      border: InputBorder.none,
+                    ),
+                    style: const TextStyle(color: Colors.black87),
+                  ),
+                ),
+              ],
+            ),
           ),
         ],
       ),
@@ -99,5 +112,5 @@ class GamificationStoreHeader extends StatelessWidget implements PreferredSizeWi
   }
 
   @override
-  Size get preferredSize => const Size.fromHeight(180);
+  Size get preferredSize => const Size.fromHeight(220);
 }
